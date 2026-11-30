@@ -48,7 +48,7 @@ export default async function PaginaComoComprar() {
       </ul>
 
       <h2>Entrega</h2>
-      <p>Entregamos para todo o Brasil pelas transportadoras disponíveis para o seu CEP, como Correios e Jadlog. O prazo começa a contar depois da confirmação do pagamento.</p>
+      <p>Você pode retirar o pedido na loja (Av. Jorge Amado, 475 - Jardim São João) ou receber em casa em Francisco Morato. Também atendemos pelo app 99. O preparo começa depois da confirmação do pagamento.</p>
       <p>Quando houver a opção, você também pode <strong>retirar na loja</strong>, sem custo de entrega. A equipe combina o dia e o horário pelo WhatsApp.</p>
 
       <h2>Cupom de desconto</h2>

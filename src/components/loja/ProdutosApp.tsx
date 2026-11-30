@@ -336,15 +336,15 @@ function Seta() {
   );
 }
 
-const VANTAGENS_ENTREGA = ["Envio com código de rastreio", "Frete calculado na hora pelo CEP", "Pagamento por Pix ou pelo WhatsApp"];
+const VANTAGENS_ENTREGA = ["Retirada grátis na Av. Jorge Amado, 475", "Delivery pelo app 99", "Pix, débito e crédito"];
 
 function CartaoEntrega() {
   return (
     <div className="pd-entrega">
-      <span className="pd-entrega-selo">27 estados</span>
+      <span className="pd-entrega-selo">Jd. São João</span>
       <img src="/banners/entrega-brasil.webp" alt="Van de entrega sobre o mapa do Brasil, cercada de caixas" loading="lazy" />
       <b className="pd-entrega-titulo">
-        Entregamos para <em>todo o Brasil</em>
+        Entregamos em <em>Francisco Morato</em>
       </b>
       <ul>
         {VANTAGENS_ENTREGA.map((t) => (

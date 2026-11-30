@@ -1,3 +1,5 @@
+import { PRODUTOS_KELECK } from "./catalogo-keleck";
+
 /**
  * Produtos de exemplo do modelo: aparecem só enquanto a loja não tem catálogo salvo, para mostrar
  * o layout completo. Exclua ou edite no painel (Produtos) e cadastre os produtos reais do cliente.
@@ -26,8 +28,7 @@ export const PRODUTOS: Produto[] = [
   { slug: "pirulito-espiral", nome: "Pirulito espiral gigante", descricao: D("Pirulito colorido de frutas."), preco: 450, categoria: "Balas e doces", imagem: "/produtos/pirulito.svg" },
   { slug: "balas-sortidas", nome: "Balas de goma sortidas 100 g", descricao: D("Balas de goma de vários sabores."), preco: 650, precoPromo: 550, categoria: "Balas e doces", imagem: "/produtos/balas.svg", destaque: true },
   { slug: "chicletes-sortidos", nome: "Chicletes sortidos", descricao: D("Chicletes de hortelã, tutti-frutti e menta."), preco: 300, categoria: "Chicletes", imagem: "/produtos/chiclete.svg" },
-  { slug: "salgadinho-crocante", nome: "Salgadinho crocante 120 g", descricao: D("Salgadinho de milho sabor queijo."), preco: 890, categoria: "Salgadinhos", imagem: "/produtos/salgadinho.svg", destaque: true },
   { slug: "refrigerante-lata", nome: "Refrigerante lata 350 ml gelado", descricao: D("Refrigerante bem gelado."), preco: 600, categoria: "Bebidas", imagem: "/produtos/refrigerante.svg" },
-  { slug: "biscoito-cookie", nome: "Cookies com gotas de chocolate", descricao: D("Pacote de cookies crocantes."), preco: 750, categoria: "Biscoitos", imagem: "/produtos/biscoito.svg" },
   { slug: "cesta-presente", nome: "Cesta de doces para presente", descricao: "Cesta montada com chocolates, balas e mimos. Preço combinado pelo WhatsApp conforme os itens escolhidos.", preco: null, categoria: "Presentes", imagem: "/produtos/presente.svg" },
+  ...PRODUTOS_KELECK,
 ];

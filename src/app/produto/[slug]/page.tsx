@@ -117,7 +117,7 @@ export default async function PaginaProduto({ params }: Params) {
           <CompraProduto p={p} lojaAberta={v.config.lojaAberta} pixDesconto={v.config.pixDesconto} />
           <ul className="pp-vantagens">
             <li>
-              <b>Entrega para todo o Brasil</b> com frete calculado pelo CEP no carrinho.
+              <b>Retire na loja ou receba em Francisco Morato</b>: frete calculado pelo CEP no carrinho.
             </li>
             <li>
               <b>Retirada na loja</b> sem custo, quando disponível para o seu CEP.

@@ -23,7 +23,7 @@
       "ativo": true,
       "banners": [
         { "id": "b1", "selo": "Balas e doces", "titulo": "Balas, pirulitos e gomas", "botao": "Comprar", "link": "/categoria/balas-e-doces", "imagem": "/produtos/balas.svg", "cor": "azul" },
-        { "id": "b2", "selo": "Salgadinhos", "titulo": "Petiscos crocantes", "botao": "Comprar", "link": "/categoria/salgadinhos", "imagem": "/produtos/salgadinho.svg", "cor": "navy" },
+        { "id": "b2", "selo": "Salgadinhos", "titulo": "Petiscos crocantes", "botao": "Comprar", "link": "/categoria/salgadinhos", "imagem": "/produtos/keleck/salgadinho-keleck-queijo-70g.webp", "cor": "navy" },
         { "id": "b3", "selo": "Sorvetes", "titulo": "Picolés e casquinhas", "botao": "Comprar", "link": "/categoria/sorvetes", "imagem": "/produtos/sorvete.svg", "cor": "creme" }
       ]
     },

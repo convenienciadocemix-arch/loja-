@@ -23,7 +23,7 @@ async function carregar(slug: string) {
 }
 
 const texto = (nome: string, descricao: string | undefined, qtd: number) =>
-  descricao?.trim() || `${qtd} ${qtd === 1 ? "opção" : "opções"} de ${nome.toLowerCase()} na loja, com entrega para todo o Brasil e desconto no Pix.`;
+  descricao?.trim() || `${qtd} ${qtd === 1 ? "opção" : "opções"} de ${nome.toLowerCase()} na Doce Mix, com retirada na loja, entrega em Francisco Morato e pagamento por Pix.`;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = await carregar((await params).slug);

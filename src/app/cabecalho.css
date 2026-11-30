@@ -1,10 +1,10 @@
 /* ===== Cabeçalho da loja: faixa azul topo, barra azul principal + busca branca, faixa amarela da logo ===== */
-.lc { position: sticky; top: 0; z-index: 45; background: #0066cc; transition: box-shadow 0.2s ease; }
+.lc { position: sticky; top: 0; z-index: 45; background: #0b4fd1; transition: box-shadow 0.2s ease; }
 .lc.rolado { box-shadow: 0 10px 28px rgb(6 26 74 / 0.26); }
 .lc svg, .lc-topo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* faixa de cima (azul mais escuro no topo) */
-.lc-topo { background: #0052b4; border-bottom: 1px solid rgb(255 255 255 / 0.14); font-size: 0.85rem; color: #fff; }
+.lc-topo { background: #0142c2; border-bottom: 1px solid rgb(255 255 255 / 0.14); font-size: 0.85rem; color: #fff; }
 .lc-topo-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; }
 .lc-links { display: flex; align-items: center; gap: 4px 20px; flex-wrap: wrap; }
 .lc-links a { display: inline-flex; align-items: center; gap: 6px; color: #e8f2ff; text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
@@ -26,14 +26,14 @@
 }
 
 /* logo, busca e carrinho (azul royal principal) */
-.lc-meio { position: relative; z-index: 2; background: #0066cc; color: #fff; }
+.lc-meio { position: relative; z-index: 2; background: #0b4fd1; color: #fff; }
 .lc-meio-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px 28px; padding: 15px 0; transition: padding 0.2s ease; }
 .lc.rolado .lc-meio-in { padding: 10px 0; }
-/* Logo: em texto (duas partes, a segunda em amarelo) ou imagem enviada em Marca e rodapé */
+/* Logo: em texto (duas partes, a segunda em laranja) ou imagem enviada em Marca e rodapé */
 .lc-marca { display: inline-flex; align-items: center; padding: 2px 0; text-decoration: none; color: #fff; transition: opacity 0.15s ease, transform 0.15s ease; }
 .lc-marca:hover { opacity: 0.94; transform: translateY(-1px); }
-.lc-marca-txt { font-family: var(--font-marca-prime), var(--font-nunito), system-ui, sans-serif; font-weight: 900; font-style: italic; font-size: 1.92rem; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: #fff; white-space: nowrap; text-shadow: 0 2px 8px rgb(4 22 72 / 0.2); transition: font-size 0.2s ease; }
-.lc-marca-s { font-style: italic; color: var(--ouro); }
+.lc-marca-txt { font-family: var(--font-marca-prime), var(--font-nunito), system-ui, sans-serif; font-weight: 400; font-style: normal; font-size: 2.2rem; line-height: 1; letter-spacing: 0; color: #fff; white-space: nowrap; text-shadow: 0 2px 8px rgb(4 22 72 / 0.2); transition: font-size 0.2s ease; }
+.lc-marca-s { font-style: normal; color: var(--ouro); -webkit-text-stroke: 1px #fff; paint-order: stroke fill; }
 .lc.rolado .lc-marca-txt { font-size: 1.68rem; }
 .lc-marca-img { display: block; height: var(--logo-h, 44px); width: auto; max-width: min(240px, 42vw); object-fit: contain; transition: height 0.2s ease; }
 .lc.rolado .lc-marca-img { height: calc(var(--logo-h, 44px) * 0.85); }
@@ -44,7 +44,7 @@
 .lc-busca-wrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .lc-hamb { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer; flex: none; transition: background 0.16s ease, transform 0.14s ease; animation: lc-hamb-in 0.18s ease-out; }
 .lc-hamb:hover { background: rgb(255 255 255 / 0.16); }
-.lc-hamb.ativo { background: rgb(255 201 40 / 0.22); }
+.lc-hamb.ativo { background: rgb(254 137 0 / 0.22); }
 .lc-hamb span { display: block; width: 26px; height: 2.8px; border-radius: 2px; background: #fff; transition: background 0.16s ease; }
 .lc-hamb.ativo span { background: var(--ouro); }
 @keyframes lc-hamb-in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
@@ -53,9 +53,9 @@
 .lc-busca input { flex: 1; min-width: 0; height: 100%; padding: 0 8px 0 0; border: 0; outline: 0; background: transparent; color: var(--tinta); font-size: 0.96rem; }
 .lc-busca input::placeholder { color: #7a8191; }
 .lc-busca button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: #2b3447; cursor: pointer; flex: none; transition: background 0.15s ease, color 0.15s ease; }
-.lc-busca button:hover { background: #eaf1ff; color: #0066cc; }
+.lc-busca button:hover { background: #eaf1ff; color: #0b4fd1; }
 .lc-busca button svg { width: 21px; height: 21px; stroke-width: 2; }
-.lc-busca:focus-within { border-color: var(--ouro); box-shadow: 0 0 0 4px rgb(255 201 40 / 0.3); }
+.lc-busca:focus-within { border-color: var(--ouro); box-shadow: 0 0 0 4px rgb(254 137 0 / 0.3); }
 
 .lc-acoes { display: flex; align-items: center; gap: 18px; }
 .lc-acao { display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; color: #fff; text-decoration: none; text-align: left; }
@@ -139,8 +139,8 @@
 .lc-cart-rem:hover { background: #fee4e2; color: #b42318; }
 .lc-cart-resumo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linha); font-size: 0.92rem; color: var(--tinta-2); }
 .lc-cart-resumo strong { font: 900 1.02rem var(--font-nunito); color: var(--noite); }
-.lc-cart-cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 14px; padding: 0 18px; border-radius: 8px; background: #0066cc; color: #fff; font: 900 0.96rem var(--font-nunito); text-decoration: none; transition: background 0.15s, color 0.15s, transform 0.12s; }
-.lc-cart-cta:hover { background: #0052b4; color: var(--ouro); }
+.lc-cart-cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 14px; padding: 0 18px; border-radius: 8px; background: #0b4fd1; color: #fff; font: 900 0.96rem var(--font-nunito); text-decoration: none; transition: background 0.15s, color 0.15s, transform 0.12s; }
+.lc-cart-cta:hover { background: #0142c2; color: var(--ouro); }
 .lc-cart-vazio { text-align: center; padding: 8px 4px 2px; }
 .lc-cart-vazio p { margin: 0 0 4px; color: var(--tinta-2); font-size: 0.9rem; }
 
@@ -187,29 +187,29 @@
 }
 @media (max-width: 359px) { .lc-carrinho > span:not(.lc-carrinho-ic) { display: none; } }
 
-/* faixa de categorias (amarelo dourado da logo com ícones e fontes no azul do menu de cima) */
-.lc-menu { background: linear-gradient(180deg, #ffd13b 0%, #f7bc0c 100%); border-top: 1px solid rgb(255 255 255 / 0.35); border-bottom: 1px solid #d99f00; color: #0052b4; }
+/* faixa de categorias (laranja da logo com ícones e fontes no azul do menu de cima) */
+.lc-menu { background: linear-gradient(180deg, #ffd13b 0%, #ec7400 100%); border-top: 1px solid rgb(255 255 255 / 0.35); border-bottom: 1px solid #d99f00; color: #0142c2; }
 .lc.rolado .lc-menu { position: absolute; left: 0; right: 0; top: 100%; z-index: 44; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-8px); box-shadow: 0 14px 28px rgb(6 26 74 / 0.22); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease; }
 .lc.rolado.cats-abertas .lc-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
 .lc-menu-in { display: flex; align-items: center; gap: 8px 24px; min-height: 54px; }
 .lc-todas { position: relative; flex: none; }
-.lc-todas > button { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 20px 0 0; border: 0; border-right: 1px solid rgb(0 82 180 / 0.22); background: none; color: #0052b4; font: 900 1rem var(--font-nunito); transition: color 0.15s ease, opacity 0.15s ease; }
+.lc-todas > button { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 20px 0 0; border: 0; border-right: 1px solid rgb(1 66 194 / 0.22); background: none; color: #0142c2; font: 900 1rem var(--font-nunito); transition: color 0.15s ease, opacity 0.15s ease; }
 .lc-todas > button:hover { color: #003e8a; }
-.lc-todas > button svg { width: 22px; height: 22px; stroke-width: 2.3; color: #0052b4; }
+.lc-todas > button svg { width: 22px; height: 22px; stroke-width: 2.3; color: #0142c2; }
 .lc-cats { position: absolute; top: 100%; left: 0; z-index: 50; min-width: 260px; margin: 0; padding: 8px; list-style: none; background: #fff; border: 1px solid var(--linha); border-radius: 0 0 14px 14px; box-shadow: 0 18px 40px rgb(11 38 104 / 0.2); }
 .lc-cats a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border-radius: 10px; color: var(--tinta); font-weight: 600; text-decoration: none; }
 .lc-cats a:hover, .lc-cats a[aria-current] { background: var(--nevoa); color: var(--manto); }
 .lc-cats small { min-width: 24px; padding: 1px 7px; border-radius: 999px; background: var(--nevoa); color: var(--tinta-3); font-size: 0.75rem; text-align: center; }
 .lc-nav { display: flex; align-items: center; gap: 4px 18px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .lc-nav::-webkit-scrollbar { display: none; }
-.lc-nav a { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 7px 10px; border-radius: 999px; color: #0052b4; font: 800 0.98rem var(--font-nunito); text-decoration: none; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease; }
-.lc-nav a:hover { background: rgb(0 82 180 / 0.12); color: #003e8a; }
+.lc-nav a { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 7px 10px; border-radius: 999px; color: #0142c2; font: 800 0.98rem var(--font-nunito); text-decoration: none; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease; }
+.lc-nav a:hover { background: rgb(1 66 194 / 0.12); color: #003e8a; }
 
 /* Botão "Ouvir rádio" (mesmo padrão do portal, no azul do menu principal, com play/equalizador ao vivo) */
-.lc-radio-btn { display: inline-flex; align-items: center; gap: 9px; flex: none; margin-left: auto; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #0066cc; color: #fff; font: 900 0.9rem var(--font-nunito); white-space: nowrap; box-shadow: 0 6px 16px rgb(0 82 180 / 0.28); transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
-.lc-radio-btn:hover { background: #0052b4; transform: translateY(-1px); box-shadow: 0 8px 20px rgb(0 82 180 / 0.34); }
+.lc-radio-btn { display: inline-flex; align-items: center; gap: 9px; flex: none; margin-left: auto; height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #0b4fd1; color: #fff; font: 900 0.9rem var(--font-nunito); white-space: nowrap; box-shadow: 0 6px 16px rgb(1 66 194 / 0.28); transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+.lc-radio-btn:hover { background: #0142c2; transform: translateY(-1px); box-shadow: 0 8px 20px rgb(1 66 194 / 0.34); }
 .lc-radio-btn:active { transform: scale(0.97); }
-.lc-radio-btn.tocando { background: #0052b4; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.55), 0 8px 20px rgb(0 82 180 / 0.34); }
+.lc-radio-btn.tocando { background: #0142c2; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.55), 0 8px 20px rgb(1 66 194 / 0.34); }
 .lc-radio-play { width: 16px !important; height: 16px !important; fill: var(--ouro) !important; stroke: none !important; flex: none; }
 .lc-radio-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 15px; color: var(--ouro); }
 .lc-radio-eq i { width: 3px; height: 30%; background: currentColor; border-radius: 2px; animation: lc-radio-eq 0.9s ease-in-out infinite; }
@@ -284,7 +284,7 @@
   .ba > a, .ba > button { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 4px 0 3px; border: 0; background: none; color: #3d4659; font: 600 0.68rem/1.15 var(--font-nunito); text-decoration: none; letter-spacing: -0.01em; -webkit-tap-highlight-color: transparent; cursor: pointer; white-space: nowrap; }
   .ba-ic { position: relative; display: grid; place-items: center; width: 48px; height: 30px; border-radius: 999px; transition: background 0.18s ease; }
   .ba svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .ba .ativo { color: #0052b4; font-weight: 800; }
+  .ba .ativo { color: #0142c2; font-weight: 800; }
   .ba .ativo .ba-ic { background: #e3eeff; }
   .ba .ativo svg { stroke-width: 2; }
   .ba > :active .ba-ic { transform: scale(0.94); }
@@ -349,7 +349,7 @@ html.ba-travado, html.ba-travado body { overflow: hidden; }
   .lg-fechar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid var(--linha); border-radius: 50%; background: #fff; color: var(--noite); transition: transform 0.3s ease; }
   .lg-fechar:active { transform: rotate(90deg) scale(0.92); }
 
-  .lg-radio { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 16px 16px 18px; border: 0; border-radius: 22px; background: linear-gradient(135deg, #0a3a8c 0%, #0066cc 60%, #2f86ff 100%); color: #fff; text-align: left; overflow: hidden; box-shadow: 0 14px 30px rgb(0 82 180 / 0.32); }
+  .lg-radio { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 16px 16px 18px; border: 0; border-radius: 22px; background: linear-gradient(135deg, #012f8f 0%, #0b4fd1 60%, #2f86ff 100%); color: #fff; text-align: left; overflow: hidden; box-shadow: 0 14px 30px rgb(1 66 194 / 0.32); }
   .lg-radio::after { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.14); box-shadow: 0 0 0 18px rgb(255 255 255 / 0.05), 0 0 0 38px rgb(255 255 255 / 0.03); pointer-events: none; }
   .lg-radio-txt { display: grid; gap: 2px; }
   .lg-radio em { display: inline-flex; align-items: center; gap: 6px; font: 900 0.68rem var(--font-nunito); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.85); }
@@ -357,10 +357,10 @@ html.ba-travado, html.ba-travado body { overflow: hidden; }
   @keyframes lg-pulso { to { box-shadow: 0 0 0 8px rgb(255 77 77 / 0); } }
   .lg-radio b { font: 900 1.02rem var(--font-nunito); }
   .lg-radio small { color: rgb(255 255 255 / 0.78); font-size: 0.8rem; }
-  .lg-radio-play { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--ouro); color: #0a3a8c; box-shadow: 0 8px 18px rgb(0 0 0 / 0.2); transition: transform 0.2s ease; }
+  .lg-radio-play { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--ouro); color: #012f8f; box-shadow: 0 8px 18px rgb(0 0 0 / 0.2); transition: transform 0.2s ease; }
   .lg-radio:active .lg-radio-play { transform: scale(0.92); }
   .lg-radio-play svg { width: 22px; height: 22px; margin-left: 3px; fill: currentColor; stroke: none; }
-  .lg-radio .lc-radio-eq { color: #0a3a8c; height: 18px; }
+  .lg-radio .lc-radio-eq { color: #012f8f; height: 18px; }
 
   .lg-tit { margin: 4px 0 -4px; color: var(--tinta-3); font: 800 0.72rem var(--font-nunito); letter-spacing: 0.12em; text-transform: uppercase; }
   .lg-cats { margin: 0; padding: 0; list-style: none; }

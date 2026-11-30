@@ -3,8 +3,8 @@
 .pi-trilha a { color: var(--manto); text-decoration: none; font-weight: 700; }
 .pi-trilha a:hover { text-decoration: underline; }
 
-.pi-topo { position: relative; overflow: hidden; padding: clamp(24px, 4vw, 40px); border-radius: 24px; background: radial-gradient(120% 160% at 100% 0%, #1f86ec 0%, transparent 55%), linear-gradient(115deg, #003f8f, #0052b4 50%, #0066cc); color: #fff; }
-.pi-topo::after { content: ""; position: absolute; right: -70px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; border: 34px solid rgb(255 201 40 / 0.13); pointer-events: none; }
+.pi-topo { position: relative; overflow: hidden; padding: clamp(24px, 4vw, 40px); border-radius: 24px; background: radial-gradient(120% 160% at 100% 0%, #3a78f0 0%, transparent 55%), linear-gradient(115deg, #012f8f, #0142c2 50%, #0b4fd1); color: #fff; }
+.pi-topo::after { content: ""; position: absolute; right: -70px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; border: 34px solid rgb(254 137 0 / 0.13); pointer-events: none; }
 .pi-kicker { display: inline-block; margin-bottom: 10px; padding: 5px 12px; border-radius: 999px; background: rgb(255 255 255 / 0.12); border: 1px solid rgb(255 255 255 / 0.22); font: 800 0.75rem var(--font-nunito); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ouro); }
 .pi-topo h1 { position: relative; margin: 0; font: 900 clamp(1.7rem, 3.6vw, 2.5rem)/1.1 var(--font-nunito); color: #fff; }
 .pi-topo p { position: relative; max-width: 680px; margin: 10px 0 0; font-size: 1.02rem; line-height: 1.55; color: #dbe9ff; }
@@ -39,14 +39,14 @@
 .pi-texto strong { color: var(--tinta); }
 
 .pi-destaque { display: flex; gap: 12px; margin: 16px 0; padding: 14px 16px; border-radius: 14px; background: var(--nevoa); border-left: 4px solid var(--manto); }
-.pi-destaque.ouro { background: #fff6e0; border-left-color: #f5b301; }
+.pi-destaque.ouro { background: #fff6e0; border-left-color: #fe8900; }
 .pi-destaque.verde { background: #e9f9ef; border-left-color: #1aa251; }
 .pi-destaque p { margin: 0; }
 
 .pi-passos { display: grid; gap: 14px; margin: 18px 0 8px; padding: 0; list-style: none; counter-reset: passo; }
 @media (min-width: 720px) { .pi-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pi-passos li { position: relative; margin: 0; padding: 18px 18px 18px 64px; border: 1px solid var(--linha); border-radius: 16px; background: linear-gradient(135deg, #fff 55%, var(--nevoa)); counter-increment: passo; }
-.pi-passos li::before { content: counter(passo); position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(140deg, #3d8bff, #0052b4); color: #fff; font: 900 1rem var(--font-nunito); }
+.pi-passos li::before { content: counter(passo); position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(140deg, #4d86f5, #0142c2); color: #fff; font: 900 1rem var(--font-nunito); }
 .pi-passos b { display: block; font: 900 1rem var(--font-nunito); color: var(--tinta); }
 .pi-passos p { margin: 4px 0 0; font-size: 0.93rem; line-height: 1.55; }
 
@@ -60,8 +60,8 @@
 @media (min-width: 720px) { .pi-contatos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pi-contato { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--linha); border-radius: 16px; color: inherit; text-decoration: none; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
 .pi-texto a.pi-contato { color: inherit; font-weight: 400; }
-a.pi-contato:hover { border-color: #b9d2f3; transform: translateY(-2px); box-shadow: 0 12px 26px -16px rgb(0 82 180 / 0.5); }
-.pi-contato > span:first-child { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(140deg, #3d8bff, #0052b4); color: #fff; }
+a.pi-contato:hover { border-color: #b9d2f3; transform: translateY(-2px); box-shadow: 0 12px 26px -16px rgb(1 66 194 / 0.5); }
+.pi-contato > span:first-child { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(140deg, #4d86f5, #0142c2); color: #fff; }
 .pi-contato.zap > span:first-child { background: linear-gradient(140deg, #25d366, #128c4a); }
 .pi-contato svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .pi-contato small { display: block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinta-3); }
@@ -71,7 +71,7 @@ a.pi-contato:hover { border-color: #b9d2f3; transform: translateY(-2px); box-sha
 .pi-form label { display: grid; gap: 5px; font: 800 0.88rem var(--font-nunito); color: var(--tinta); }
 .pi-form input, .pi-form select, .pi-form textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--linha); border-radius: 11px; background: #fff; color: var(--tinta); font-weight: 400; }
 .pi-form textarea { min-height: 120px; resize: vertical; }
-.pi-form input:focus, .pi-form select:focus, .pi-form textarea:focus { outline: none; border-color: var(--manto); box-shadow: 0 0 0 3px rgb(0 102 204 / 0.15); }
+.pi-form input:focus, .pi-form select:focus, .pi-form textarea:focus { outline: none; border-color: var(--manto); box-shadow: 0 0 0 3px rgb(11 79 209 / 0.15); }
 .pi-form button { justify-self: start; padding: 12px 24px; border: 0; border-radius: 999px; background: #1aa251; color: #fff; font: 900 0.95rem var(--font-nunito); }
 .pi-form button:hover:not(:disabled) { background: #128c4a; }
 .pi-form button:disabled { opacity: 0.6; cursor: default; }
@@ -81,12 +81,12 @@ a.pi-contato:hover { border-color: #b9d2f3; transform: translateY(-2px); box-sha
 .nf { margin-top: 10px; }
 .nf-acoes { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .nf-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.3); color: #fff; font: 900 0.95rem var(--font-nunito); text-decoration: none; }
-.nf-btn.ouro { background: var(--ouro); border-color: var(--ouro); color: #0a3a7a; }
+.nf-btn.ouro { background: var(--ouro); border-color: var(--ouro); color: #012f8f; }
 
 /* quem somos: equipe */
 .pi-equipe { display: grid; gap: 12px; margin: 14px 0 22px; padding: 0; list-style: none; }
 .pi-equipe li { display: flex; gap: 14px; margin: 0; padding: 16px; border: 1px solid var(--linha); border-radius: 16px; background: linear-gradient(135deg, #fff 55%, var(--nevoa)); }
-.pi-equipe li > span { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(140deg, #3d8bff, #0052b4); color: #fff; font: 900 1.05rem var(--font-nunito); }
+.pi-equipe li > span { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(140deg, #4d86f5, #0142c2); color: #fff; font: 900 1.05rem var(--font-nunito); }
 .pi-equipe b { display: block; font: 900 1.02rem var(--font-nunito); color: var(--tinta); }
 .pi-equipe small { display: block; font-size: 0.8rem; font-weight: 800; color: var(--manto); }
 .pi-equipe p { margin: 6px 0 0; font-size: 0.93rem; line-height: 1.55; }

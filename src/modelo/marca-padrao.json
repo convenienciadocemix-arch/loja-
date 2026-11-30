@@ -1,43 +1,46 @@
 {
-  "nome": "Minha Loja",
-  "descricao": "Loja virtual com pagamento por Pix, entrega para todo o Brasil e atendimento pelo WhatsApp.",
+  "nome": "Conveniência Doce Mix",
+  "descricao": "Doces, chocolates, sorvetes, açaí, salgadinhos e bebidas no Jardim São João, em Francisco Morato. Peça pelo WhatsApp, pague com Pix e receba pelo app 99.",
   "logo": {
-    "tipo": "texto",
-    "texto": "MINHA",
-    "destaque": "LOJA",
-    "imagem": "",
-    "altura": 44
+    "tipo": "imagem",
+    "texto": "Doce",
+    "destaque": "mix",
+    "imagem": "/marca/logo.png",
+    "altura": 72
   },
-  "logoRodape": "",
-  "favicon": "",
-  "previa": "",
+  "logoRodape": "/marca/logo.png",
+  "favicon": "/marca/favicon.png",
+  "previa": "/marca/previa.jpg",
   "contato": {
-    "telefone": "",
-    "local": "",
-    "whatsapp": "",
+    "telefone": "(11) 94778-0740",
+    "local": "Jardim São João · Francisco Morato - SP",
+    "whatsapp": "(11) 94778-0740",
     "whatsapp2": "",
     "email": "",
-    "horario": "seg a sex das 9h às 18h",
-    "endereco": "",
+    "horario": "Atendimento todos os dias",
+    "endereco": "Av. Jorge Amado, 475 - Jardim São João, Francisco Morato - SP, CEP 07934-360",
     "documento": ""
   },
   "redes": {
-    "instagram": "",
+    "instagram": "https://www.instagram.com/docemix_conveniencia/",
     "facebook": "",
     "youtube": "",
     "tiktok": "",
     "x": ""
   },
   "topo": {
-    "textoRedes": "Siga nossas redes sociais",
-    "links": []
+    "textoRedes": "Siga a Doce Mix",
+    "links": [
+      { "nome": "Quem somos", "link": "/quem-somos" },
+      { "nome": "Fale conosco", "link": "/fale-conosco" }
+    ]
   },
   "rodape": {
     "newsletter": true,
     "newsletterTitulo": "Cadastre-se e ganhe",
-    "newsletterDestaque": "10% de desconto!",
-    "newsletterTexto": "Receba lançamentos, promoções e novidades da loja.",
-    "pagamentos": ["Pix", "WhatsApp"],
+    "newsletterDestaque": "10% no primeiro pedido!",
+    "newsletterTexto": "Receba promoções de doces, sorvetes e açaí da Doce Mix.",
+    "pagamentos": ["Pix", "Débito", "Crédito", "WhatsApp"],
     "seguranca": true,
     "textoLegal": "© {ano} {nome}. Todos os direitos reservados.",
     "creditoTexto": "MKTCenter Digital",
@@ -45,7 +48,7 @@
   },
   "sobre": {
     "titulo": "Quem somos",
-    "texto": "Conte aqui a história da loja: quando começou, o que vende, quem faz parte da equipe e por que os clientes podem confiar.\n\nEste texto é editado no painel, em Marca e rodapé > Quem somos."
+    "texto": "A Conveniência Doce Mix nasceu no Jardim São João, em Francisco Morato, para deixar o seu dia mais gostoso: aqui tem sabor em todos os momentos!\n\n## O que você encontra\n\n- Salgadinhos e biscoitos\n- Bebidas geladas\n- Chocolates, balas, doces e chicletes\n- Sorvetes, picolés e açaí\n- Presentes para todas as ocasiões\n\n## Como comprar\n\n- Venha nos visitar na Av. Jorge Amado, 475 - Jardim São João, Francisco Morato - SP\n- Peça pelo WhatsApp (11) 94778-0740\n- Delivery pelo app 99\n- Pagamento por Pix, débito e crédito\n\nAtendimento todos os dias. Siga @docemix_conveniencia no Instagram."
   },
   "radio": {
     "ativo": false,

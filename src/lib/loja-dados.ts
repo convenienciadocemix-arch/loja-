@@ -47,17 +47,17 @@ export function configPadrao(): ConfigLoja {
   return {
     geral: {
       nome: MARCA_PADRAO.nome,
-      endereco: "",
-      cidade: "",
-      uf: "",
-      cep: "",
+      endereco: "Av. Jorge Amado, 475 - Jardim São João",
+      cidade: "Francisco Morato",
+      uf: "SP",
+      cep: "07934-360",
       email: "",
-      whatsapp: "",
+      whatsapp: "(11) 94778-0740",
       moeda: "BRL",
       lojaAberta: true,
       avisoLoja: "",
-      vendaPara: "todo-brasil",
-      estadosVenda: [],
+      vendaPara: "estados",
+      estadosVenda: ["SP"],
     },
     produtos: {
       unidadePeso: "kg",
@@ -75,9 +75,9 @@ export function configPadrao(): ConfigLoja {
       exigirEndereco: true,
       enviarParaOutroEndereco: false,
       frenet: {
-        ativo: true,
+        ativo: false,
         token: "",
-        cepOrigem: "",
+        cepOrigem: "07934-360",
         incluirCorreios: true,
         pesoPadraoKg: 0.3,
         alturaPadraoCm: 6,
@@ -87,11 +87,14 @@ export function configPadrao(): ConfigLoja {
       zonas: [
         {
           id: "local",
-          nome: "Retirada na loja",
-          regioes: [],
-          metodos: [{ id: "retirada-loja", tipo: "retirada", nome: "Retirar na loja", valor: 0, prazo: "Combinar pelo WhatsApp", ativo: false }],
+          nome: "Francisco Morato e região",
+          regioes: ["07900-07999"],
+          metodos: [
+            { id: "retirada-loja", tipo: "retirada", nome: "Retirar na loja (Av. Jorge Amado, 475)", valor: 0, prazo: "Pronto em até 30 minutos", ativo: true },
+            { id: "entrega-local", tipo: "fixo", nome: "Entrega em Francisco Morato", valor: 700, minimo: 6000, prazo: "No mesmo dia · grátis acima de R$ 60", ativo: true },
+          ],
         },
-        { id: "brasil", nome: "Todo o Brasil", regioes: [], metodos: [] },
+        { id: "brasil", nome: "Outras regiões", regioes: [], metodos: [] },
       ],
     },
     pagamentos: {

@@ -16,13 +16,13 @@ export async function GET(request: NextRequest) {
   }
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 36, padding: 80, background: "linear-gradient(135deg, #0a63c7 0%, #0052b4 55%, #06327a 100%)", color: "#fff", textAlign: "center" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 36, padding: 80, background: "linear-gradient(135deg, #0a63c7 0%, #0142c2 55%, #06327a 100%)", color: "#fff", textAlign: "center" }}>
         {logo ? (
           <img src={logo} alt="" style={{ maxWidth: 760, maxHeight: 260, objectFit: "contain" }} />
         ) : (
           <div style={{ display: "flex", fontSize: 110, fontWeight: 900, letterSpacing: -2 }}>
             {m.logo.texto || m.nome}
-            {m.logo.destaque && <span style={{ color: "#fcce0e", fontStyle: "italic" }}>{m.logo.destaque}</span>}
+            {m.logo.destaque && <span style={{ color: "#fe8900", fontStyle: "italic" }}>{m.logo.destaque}</span>}
           </div>
         )}
         <div style={{ display: "flex", maxWidth: 900, fontSize: 38, lineHeight: 1.3, color: "rgba(255,255,255,0.88)" }}>{m.descricao}</div>

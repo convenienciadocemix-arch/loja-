@@ -26,18 +26,18 @@
 .ct-campo { display: grid; gap: 5px; min-width: 0; }
 .ct-campo span { font-size: 0.84rem; font-weight: 700; color: var(--noite); }
 .ct-campo input { width: 100%; min-width: 0; box-sizing: border-box; height: 44px; padding: 0 14px; border: 1.5px solid var(--linha); border-radius: 10px; background: #fff; color: var(--tinta); outline: 0; transition: border-color 0.15s, box-shadow 0.15s; }
-.ct-campo input:focus { border-color: var(--manto-2); box-shadow: 0 0 0 3px rgb(30 95 216 / 0.14); }
+.ct-campo input:focus { border-color: var(--manto-2); box-shadow: 0 0 0 3px rgb(42 98 224 / 0.14); }
 .ct-campo input.invalido { border-color: #dc2626; background: #fef2f2; }
 .ct-campo-erro { font-size: 0.78rem; font-weight: 700; color: #b42318; }
 .ct-campo-ok { font-size: 0.78rem; font-weight: 700; color: #15803d; }
 
-.ct-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: #0066cc; color: #fff; font: 800 0.95rem var(--font-nunito); text-decoration: none; cursor: pointer; transition: background 0.15s, transform 0.12s; }
-.ct-btn:hover { background: #0052b4; }
+.ct-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px; background: #0b4fd1; color: #fff; font: 800 0.95rem var(--font-nunito); text-decoration: none; cursor: pointer; transition: background 0.15s, transform 0.12s; }
+.ct-btn:hover { background: #0142c2; }
 .ct-btn:disabled { opacity: 0.6; cursor: wait; }
-.ct-btn.ouro { background: var(--ouro); color: #0052b4; }
-.ct-btn.ouro:hover { background: #ffd64f; }
-.ct-btn.claro { background: #fff; color: #0052b4; border: 1.5px solid var(--linha); }
-.ct-btn.claro:hover { border-color: #0066cc; color: #0066cc; }
+.ct-btn.ouro { background: var(--ouro); color: #0142c2; }
+.ct-btn.ouro:hover { background: #ffa53a; }
+.ct-btn.claro { background: #fff; color: #0142c2; border: 1.5px solid var(--linha); }
+.ct-btn.claro:hover { border-color: #0b4fd1; color: #0b4fd1; }
 .ct-btn.sm { min-height: 36px; padding: 0 14px; font-size: 0.84rem; border-radius: 8px; }
 
 .ct-alerta { padding: 11px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; }
@@ -62,13 +62,13 @@
 
 .ct-nav { display: grid; gap: 4px; background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 12px; }
 .ct-nav-perfil { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; margin-bottom: 6px; border-bottom: 1px solid var(--linha); }
-.ct-nav-bola { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0066cc; color: var(--ouro); font: 900 1rem var(--font-nunito); flex: none; overflow: hidden; }
+.ct-nav-bola { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #0b4fd1; color: var(--ouro); font: 900 1rem var(--font-nunito); flex: none; overflow: hidden; }
 .ct-nav-bola img { width: 100%; height: 100%; object-fit: cover; }
-.ct-nav-perfil strong { display: block; font-size: 0.94rem; color: #0052b4; line-height: 1.2; }
+.ct-nav-perfil strong { display: block; font-size: 0.94rem; color: #0142c2; line-height: 1.2; }
 .ct-nav-perfil small { display: block; font-size: 0.76rem; color: var(--tinta-3); word-break: break-all; }
 .ct-nav button, .ct-nav a { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: none; color: var(--tinta); font: 700 0.92rem var(--font-nunito); text-align: left; text-decoration: none; }
-.ct-nav button:hover, .ct-nav a:hover { background: var(--nevoa); color: #0066cc; }
-.ct-nav button[aria-current="page"] { background: #0066cc; color: #fff; }
+.ct-nav button:hover, .ct-nav a:hover { background: var(--nevoa); color: #0b4fd1; }
+.ct-nav button[aria-current="page"] { background: #0b4fd1; color: #fff; }
 .ct-nav .ct-sair { margin-top: 8px; border-top: 1px solid var(--linha); border-radius: 0; padding-top: 12px; color: #b42318; }
 .ct-nav .ct-sair:hover { background: #fef2f2; border-radius: 10px; color: #b42318; }
 
@@ -116,7 +116,7 @@
 }
 
 /* ===== Rastreamento (/rastrear) ===== */
-.rt-caixa { background: linear-gradient(135deg, #0052b4 0%, #0066cc 60%, #1a82eb 100%); border-radius: 20px; padding: clamp(22px, 3.6vw, 38px); color: #fff; box-shadow: 0 18px 40px rgb(0 82 180 / 0.22); }
+.rt-caixa { background: linear-gradient(135deg, #0142c2 0%, #0b4fd1 60%, #1a82eb 100%); border-radius: 20px; padding: clamp(22px, 3.6vw, 38px); color: #fff; box-shadow: 0 18px 40px rgb(1 66 194 / 0.22); }
 .rt-caixa h1 { margin: 0 0 8px; font: 900 clamp(1.45rem, 3vw, 2.2rem)/1.12 var(--font-nunito); }
 .rt-caixa > p { margin: 0 0 20px; color: #dbe7ff; max-width: 62ch; font-size: 0.98rem; }
 
@@ -124,7 +124,7 @@
 .rt-input-wrap { position: relative; flex: 1 1 280px; }
 .rt-input-wrap input { width: 100%; height: 54px; padding: 0 18px; border: 2px solid transparent; border-radius: 12px; background: #fff; color: var(--noite); font: 800 1.05rem var(--font-nunito); letter-spacing: 0.04em; text-transform: uppercase; outline: 0; }
 .rt-input-wrap input::placeholder { text-transform: none; font-weight: 500; letter-spacing: 0; color: #7a8399; }
-.rt-input-wrap input:focus { border-color: var(--ouro); box-shadow: 0 0 0 4px rgb(255 201 40 / 0.25); }
+.rt-input-wrap input:focus { border-color: var(--ouro); box-shadow: 0 0 0 4px rgb(254 137 0 / 0.25); }
 .rt-form button { height: 54px; padding: 0 28px; border: 0; border-radius: 12px; background: var(--ouro); color: var(--noite); font: 900 1rem var(--font-nunito); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.15s, transform 0.12s; }
 .rt-form button:hover { background: var(--ouro-2); transform: translateY(-1px); }
 .rt-form button:disabled { opacity: 0.7; cursor: wait; }
@@ -145,7 +145,7 @@
 .rt-etapas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 8px; }
 .rt-etapa { text-align: center; padding: 10px 8px; border-radius: 10px; background: var(--nevoa); color: var(--tinta-3); font: 800 0.8rem var(--font-nunito); border: 1px solid var(--linha); }
 .rt-etapa.ativa { background: #e8f1ff; border-color: var(--manto-2); color: var(--noite); }
-.rt-etapa.atual { background: #0066cc; border-color: #0066cc; color: var(--ouro); }
+.rt-etapa.atual { background: #0b4fd1; border-color: #0b4fd1; color: var(--ouro); }
 @media (max-width: 560px) { .rt-etapas { grid-template-columns: repeat(2, 1fr); } }
 
 /* Linha do tempo */

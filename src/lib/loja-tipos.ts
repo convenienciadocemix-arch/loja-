@@ -65,7 +65,7 @@ export type Categoria = { id: string; nome: string; slug: string; descricao: str
 export type StatusPedido = "pendente" | "aguardando" | "processando" | "enviado" | "concluido" | "cancelado" | "reembolsado" | "falhou";
 
 export const STATUS_PEDIDO: Record<StatusPedido, { nome: string; cor: string; texto: string }> = {
-  pendente: { nome: "Pagamento pendente", cor: "#9a6b00", texto: "Pedido recebido, aguardando o pagamento." },
+  pendente: { nome: "Pagamento pendente", cor: "#b45309", texto: "Pedido recebido, aguardando o pagamento." },
   aguardando: { nome: "Aguardando confirmação", cor: "#7a4bc4", texto: "Pagamento informado, aguardando a conferência da equipe." },
   processando: { nome: "Processando", cor: "#1d63d8", texto: "Pagamento confirmado: o pedido está sendo separado." },
   enviado: { nome: "Enviado", cor: "#0f7a8a", texto: "O pedido saiu para entrega." },
@@ -259,12 +259,12 @@ export type CorBloco = "navy" | "azul" | "ouro" | "nevoa" | "creme" | "vinho";
  * `fundo` precisa ser cor sólida (entra em degradês do CSS); `degrade` pinta o banner; `escuro` é o texto do selo e do botão brancos.
  */
 export const CORES_BLOCO: Record<CorBloco, { nome: string; fundo: string; degrade: string; texto: string; escuro: string }> = {
-  navy: { nome: "Verde esmeralda", fundo: "#059669", degrade: "linear-gradient(135deg, #34d399 0%, #10b981 45%, #047857 100%)", texto: "#ffffff", escuro: "#065f46" },
-  azul: { nome: "Rosa pink", fundo: "#db2777", degrade: "linear-gradient(135deg, #f472b6 0%, #ec4899 45%, #be185d 100%)", texto: "#ffffff", escuro: "#9d174d" },
-  ouro: { nome: "Vermelho cereja", fundo: "#e11d48", degrade: "linear-gradient(135deg, #fb7185 0%, #f43f5e 45%, #be123c 100%)", texto: "#ffffff", escuro: "#9f1239" },
-  nevoa: { nome: "Roxo violeta", fundo: "#7c3aed", degrade: "linear-gradient(135deg, #c084fc 0%, #9333ea 45%, #6d28d9 100%)", texto: "#ffffff", escuro: "#5b21b6" },
-  creme: { nome: "Coral", fundo: "#f2552c", degrade: "linear-gradient(135deg, #ff9466 0%, #f9633b 45%, #e0401f 100%)", texto: "#ffffff", escuro: "#b42d12" },
-  vinho: { nome: "Vinho", fundo: "#9f1239", degrade: "linear-gradient(135deg, #e11d48 0%, #a3123f 50%, #6b0f2b 100%)", texto: "#ffffff", escuro: "#7a0f30" },
+  navy: { nome: "Verde chiclete", fundo: "#16a34a", degrade: "linear-gradient(135deg, #4ade80 0%, #16a34a 45%, #166534 100%)", texto: "#ffffff", escuro: "#14532d" },
+  azul: { nome: "Rosa balas", fundo: "#db2777", degrade: "linear-gradient(135deg, #f472b6 0%, #ec4899 45%, #be185d 100%)", texto: "#ffffff", escuro: "#9d174d" },
+  ouro: { nome: "Chocolate", fundo: "#6b3a1e", degrade: "linear-gradient(135deg, #a0602f 0%, #7a4220 45%, #4a250f 100%)", texto: "#ffffff", escuro: "#3f1f0b" },
+  nevoa: { nome: "Roxo açaí", fundo: "#6d28d9", degrade: "linear-gradient(135deg, #a78bfa 0%, #7c3aed 45%, #5b21b6 100%)", texto: "#ffffff", escuro: "#4c1d95" },
+  creme: { nome: "Azul sorvete", fundo: "#0891b2", degrade: "linear-gradient(135deg, #67e8f9 0%, #06b6d4 45%, #0e7490 100%)", texto: "#ffffff", escuro: "#155e75" },
+  vinho: { nome: "Vermelho presente", fundo: "#c81e1e", degrade: "linear-gradient(135deg, #f87171 0%, #dc2626 50%, #991b1b 100%)", texto: "#ffffff", escuro: "#7f1d1d" },
 };
 
 export const ICONES_LOJA = {

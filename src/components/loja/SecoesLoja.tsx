@@ -11,7 +11,7 @@ export type CartaoProps = { p: ProdutoV };
 
 type Tom = { degrade: string; fundo: string; escuro: string };
 
-/** Paleta dos banners (sem o azul e o amarelo do cabeçalho). As 6 primeiras são as cores que o painel oferece. */
+/** Paleta dos banners (sem o azul e o laranja do cabeçalho). As 6 primeiras são as cores que o painel oferece. */
 const TONS_PAINEL: Record<CorBloco, Tom> = Object.fromEntries(Object.entries(CORES_BLOCO).map(([k, v]) => [k, { degrade: v.degrade, fundo: v.fundo, escuro: v.escuro }])) as Record<CorBloco, Tom>;
 const TONS_EXTRAS: Tom[] = [
   { fundo: "#0f766e", degrade: "linear-gradient(135deg, #2dd4bf 0%, #0d9488 45%, #115e59 100%)", escuro: "#134e4a" },
@@ -357,7 +357,7 @@ function Oferta({ s, v, Cartao }: { s: Extract<Secao, { tipo: "oferta" }>; v: Vi
   );
 }
 
-/** Destaca em amarelo o trecho entre *asteriscos* do título (ou, sem asteriscos, a última palavra). */
+/** Destaca em laranja o trecho entre *asteriscos* do título (ou, sem asteriscos, a última palavra). */
 function tituloComDestaque(t: string) {
   const m = t.match(/^(.*?)\*(.+)\*(.*)$/);
   if (m)

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Exo_2, Inter, Nunito, Poppins, Source_Serif_4 } from "next/font/google";
+import { Inter, Lobster, Nunito, Poppins, Source_Serif_4 } from "next/font/google";
 import { AvisoPrivacidade } from "@/components/loja/AvisoPrivacidade";
 import { MarcaProvider } from "@/components/loja/MarcaContexto";
 import { lerMarca } from "@/lib/loja-dados";
@@ -10,7 +10,8 @@ import "./globals.css";
 
 const nunito = Nunito({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-nunito", display: "swap" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["700"], variable: "--font-marca", display: "swap" });
-const exo2 = Exo_2({ subsets: ["latin"], weight: ["900"], style: ["italic"], variable: "--font-marca-prime", display: "swap" });
+// Fonte da logo Doce Mix (script arredondado, como o "Doce mix" da marca)
+const lobster = Lobster({ subsets: ["latin"], weight: ["400"], variable: "--font-marca-prime", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serifa", display: "swap" });
 
@@ -33,12 +34,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#0066cc" };
+export const viewport: Viewport = { themeColor: "#0b4fd1" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const marca = await lerMarca();
   return (
-    <html lang="pt-BR" className={`${nunito.variable} ${poppins.variable} ${exo2.variable} ${inter.variable} ${serif.variable}`}>
+    <html lang="pt-BR" className={`${nunito.variable} ${poppins.variable} ${lobster.variable} ${inter.variable} ${serif.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteJsonLd(marca))} />
         <MarcaProvider marca={marca}>

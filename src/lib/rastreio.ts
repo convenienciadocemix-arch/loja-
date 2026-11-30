@@ -87,7 +87,7 @@ export function detectarTransportadora(bruto: string): TransportadoraInfo {
       id: "loja",
       nome: "Pedido da Loja",
       servico: `Pedido #${codigo}`,
-      cor: "#0066cc",
+      cor: "#0b4fd1",
       codigoLimpo: codigo,
       ehCorreios: false,
       ehPedidoLoja: true,

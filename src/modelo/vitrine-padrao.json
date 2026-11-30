@@ -1,30 +1,30 @@
 {
   "secoes": [
-    { "id": "aviso", "tipo": "aviso", "ativo": true, "texto": "Compra segura, pagamento por Pix e entrega para todo o Brasil.", "link": "", "cor": "navy" },
+    { "id": "aviso", "tipo": "aviso", "ativo": true, "texto": "Aqui tem sabor em todos os momentos! Delivery pelo app 99 · Pix, débito e crédito · Atendimento todos os dias.", "link": "", "cor": "navy" },
     {
       "id": "hero",
       "tipo": "hero",
       "ativo": true,
       "trocarSegundos": 6,
       "slides": [
-        { "id": "s1", "selo": "Novidades", "titulo": "Os lançamentos da loja chegaram", "texto": "Troque este banner no painel, em Aparência da loja > Banner principal.", "botao": "Ver novidades", "link": "/categoria/novidades", "imagem": "/modelo/exemplo-1.svg", "cor": "nevoa" },
-        { "id": "s2", "selo": "Para presentear", "titulo": "Presentes para todas as ocasiões", "texto": "Cada destaque tem selo, título, texto, botão, link, imagem e cor.", "botao": "Ver presentes", "link": "/categoria/presentes", "imagem": "/modelo/exemplo-2.svg", "cor": "creme" },
-        { "id": "s3", "selo": "Kits", "titulo": "Monte o seu kit e economize", "texto": "Adicione, remova e mude a ordem dos destaques quando quiser.", "botao": "Ver kits", "link": "/categoria/kits", "imagem": "/modelo/exemplo-3.svg", "cor": "navy" }
+        { "id": "s1", "selo": "Conveniência Doce Mix", "titulo": "Aqui tem sabor em todos os momentos!", "texto": "Doces, chocolates, sorvetes, açaí, salgadinhos e bebidas geladas no Jardim São João.", "botao": "Ver produtos", "link": "/produtos", "imagem": "/marca/logo.png", "cor": "nevoa" },
+        { "id": "s2", "selo": "Gelado e cremoso", "titulo": "Açaí e sorvetes do jeito que você gosta", "texto": "Monte seu açaí com os complementos favoritos ou escolha seu picolé.", "botao": "Ver açaí", "link": "/categoria/acai", "imagem": "/marca/banner-sobremesas.webp", "cor": "creme" },
+        { "id": "s3", "selo": "Para presentear", "titulo": "Cestas e presentes cheios de doces", "texto": "Peça pelo WhatsApp e a gente monta com carinho.", "botao": "Ver presentes", "link": "/categoria/presentes", "imagem": "/produtos/presente.svg", "cor": "vinho" }
       ],
       "laterais": [
-        { "id": "l1", "selo": "Mini banner", "titulo": "Produto em destaque", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-4.svg", "cor": "nevoa" },
-        { "id": "l2", "selo": "Mini banner", "titulo": "Oferta especial", "botao": "Comprar", "link": "/ofertas", "imagem": "/modelo/exemplo-2.svg", "cor": "creme" }
+        { "id": "l1", "selo": "Chocolates", "titulo": "Barras e bombons para adoçar o dia", "botao": "Comprar", "link": "/categoria/chocolates", "imagem": "/produtos/chocolate.svg", "cor": "ouro" },
+        { "id": "l2", "selo": "Bebidas", "titulo": "Bebidas sempre geladas", "botao": "Comprar", "link": "/categoria/bebidas", "imagem": "/produtos/refrigerante.svg", "cor": "azul" }
       ]
     },
-    { "id": "categorias", "tipo": "categorias", "ativo": true, "titulo": "Navegue por categoria", "categorias": [], "imagens": {} },
+    { "id": "categorias", "tipo": "categorias", "ativo": true, "titulo": "O que você quer hoje?", "categorias": [], "imagens": {} },
     {
       "id": "banners",
       "tipo": "banners",
       "ativo": true,
       "banners": [
-        { "id": "b1", "selo": "Promoção", "titulo": "Banner de promoção 1", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-1.svg", "cor": "nevoa" },
-        { "id": "b2", "selo": "Promoção", "titulo": "Banner de promoção 2", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-3.svg", "cor": "creme" },
-        { "id": "b3", "selo": "Promoção", "titulo": "Banner de promoção 3", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-4.svg", "cor": "navy" }
+        { "id": "b1", "selo": "Balas e doces", "titulo": "Balas, pirulitos e gomas", "botao": "Comprar", "link": "/categoria/balas-e-doces", "imagem": "/produtos/balas.svg", "cor": "azul" },
+        { "id": "b2", "selo": "Salgadinhos", "titulo": "Petiscos crocantes", "botao": "Comprar", "link": "/categoria/salgadinhos", "imagem": "/produtos/salgadinho.svg", "cor": "navy" },
+        { "id": "b3", "selo": "Sorvetes", "titulo": "Picolés e casquinhas", "botao": "Comprar", "link": "/categoria/sorvetes", "imagem": "/produtos/sorvete.svg", "cor": "creme" }
       ]
     },
     {
@@ -34,19 +34,19 @@
       "titulo": "Escolhidos para você",
       "categorias": [],
       "limite": 8,
-      "banner": { "id": "ba", "selo": "Mais pedido", "titulo": "Banner ao lado dos produtos", "botao": "Ver produto", "link": "/produtos", "imagem": "/modelo/exemplo-2.svg", "cor": "creme" }
+      "banner": { "id": "ba", "selo": "Mais pedido", "titulo": "Açaí 500 ml com complementos", "botao": "Pedir agora", "link": "/produto/acai-500ml", "imagem": "/produtos/acai.svg", "cor": "nevoa" }
     },
     { "id": "oferta", "tipo": "oferta", "ativo": true, "titulo": "Ofertas da semana", "texto": "Preços especiais por tempo limitado.", "termina": "", "produtos": [] },
-    { "id": "faixa", "tipo": "faixa", "ativo": true, "selo": "Sobre a loja", "titulo": "Conheça a *nossa história*", "texto": "Use esta faixa para contar quem você é, divulgar uma campanha ou chamar para o WhatsApp.", "botao": "Quem somos", "link": "/quem-somos", "botao2": "Fale conosco", "link2": "/fale-conosco", "imagem": "", "cor": "navy" },
+    { "id": "faixa", "tipo": "faixa", "ativo": true, "selo": "Venha nos visitar", "titulo": "Av. Jorge Amado, 475 · *Jardim São João*", "texto": "Francisco Morato - SP · CEP 07934-360. Atendimento todos os dias, delivery pelo app 99 e pedidos pelo WhatsApp (11) 94778-0740.", "botao": "Quem somos", "link": "/quem-somos", "botao2": "Fale conosco", "link2": "/fale-conosco", "imagem": "", "cor": "navy" },
     {
       "id": "beneficios",
       "tipo": "beneficios",
       "ativo": true,
       "itens": [
-        { "id": "e1", "icone": "entrega", "titulo": "Entrega para todo o Brasil", "texto": "Frete calculado pelo CEP" },
-        { "id": "e2", "icone": "pix", "titulo": "Pague com Pix", "texto": "QR Code com o valor certo" },
-        { "id": "e3", "icone": "loja", "titulo": "Retire na loja", "texto": "Sem custo de entrega" },
-        { "id": "e4", "icone": "whatsapp", "titulo": "Atendimento pelo WhatsApp", "texto": "A equipe ajuda você" }
+        { "id": "e1", "icone": "entrega", "titulo": "Delivery pelo app 99", "texto": "Receba em casa rapidinho" },
+        { "id": "e2", "icone": "pix", "titulo": "Pix, débito e crédito", "texto": "Pague como preferir" },
+        { "id": "e3", "icone": "loja", "titulo": "Retire na loja", "texto": "Av. Jorge Amado, 475" },
+        { "id": "e4", "icone": "whatsapp", "titulo": "Peça pelo WhatsApp", "texto": "(11) 94778-0740" }
       ]
     },
     {
@@ -55,14 +55,14 @@
       "ativo": true,
       "titulo": "Destaques",
       "texto": "",
-      "banner": { "id": "bc", "selo": "Destaque", "titulo": "Banner ao lado dos destaques", "botao": "Ver todos", "link": "/produtos", "imagem": "/modelo/exemplo-1.svg", "cor": "vinho" }
+      "banner": { "id": "bc", "selo": "Doce Mix", "titulo": "Chocolates, balas e chicletes", "botao": "Ver todos", "link": "/produtos", "imagem": "/produtos/pirulito.svg", "cor": "vinho" }
     },
     { "id": "mais-vendidos", "tipo": "mais-vendidos", "ativo": true, "titulo": "Mais vendidos", "limite": 6 },
     { "id": "depoimentos", "tipo": "depoimentos", "ativo": false, "titulo": "Quem comprou recomenda", "itens": [] },
     { "id": "parceiros", "tipo": "parceiros", "ativo": false, "titulo": "Marcas e parceiros", "itens": [] },
-    { "id": "whatsapp", "tipo": "whatsapp", "ativo": false, "titulo": "Receba as novidades da loja", "texto": "Lançamentos, promoções e kits especiais direto no seu WhatsApp.", "botao": "Quero receber", "link": "" }
+    { "id": "whatsapp", "tipo": "whatsapp", "ativo": true, "titulo": "Receba as promoções da Doce Mix", "texto": "Ofertas de doces, sorvetes e açaí direto no seu WhatsApp.", "botao": "Quero receber", "link": "" }
   ],
   "lateralProdutos": [
-    { "id": "lp1", "selo": "Mini banner", "titulo": "Banner da coluna de produtos", "botao": "Ver ofertas", "link": "/ofertas", "imagem": "/modelo/exemplo-3.svg", "cor": "nevoa" }
+    { "id": "lp1", "selo": "Açaí", "titulo": "Monte o seu açaí", "botao": "Ver açaí", "link": "/categoria/acai", "imagem": "/produtos/acai.svg", "cor": "nevoa" }
   ]
 }

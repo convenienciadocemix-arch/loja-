@@ -33,7 +33,7 @@ const novoProduto = (): Produto => {
   };
 };
 
-const SITUACAO = { "em-estoque": ["Em estoque", "#1d7a3a"], esgotado: ["Esgotado", "#b42318"], encomenda: ["Sob encomenda", "#9a6b00"] } as const;
+const SITUACAO = { "em-estoque": ["Em estoque", "#1d7a3a"], esgotado: ["Esgotado", "#b42318"], encomenda: ["Sob encomenda", "#b45309"] } as const;
 const STATUS = { publicado: ["Publicado", "#1d7a3a"], rascunho: ["Rascunho", "#6b7280"], privado: ["Privado", "#7a4bc4"] } as const;
 
 export function Produtos(p: PropsSecao) {

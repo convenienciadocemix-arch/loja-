@@ -391,7 +391,7 @@ function EditorSecao({ s, mudar, dados }: { s: Secao; mudar: (m: Partial<Secao>)
         <div className="la-grade">
           <Campo rotulo="Selo"><Texto valor={s.selo} mudar={(v) => m({ selo: v })} /></Campo>
           <Campo rotulo="Cor do fundo"><Escolha valor={s.cor} mudar={(v) => m({ cor: v })} opcoes={CORES} /></Campo>
-          <Campo rotulo="Título" largo ajuda="Ponha entre *asteriscos* o trecho que fica em amarelo."><Texto valor={s.titulo} mudar={(v) => m({ titulo: v })} /></Campo>
+          <Campo rotulo="Título" largo ajuda="Ponha entre *asteriscos* o trecho que fica em laranja."><Texto valor={s.titulo} mudar={(v) => m({ titulo: v })} /></Campo>
           <Campo rotulo="Texto" largo><Area valor={s.texto} mudar={(v) => m({ texto: v })} linhas={2} /></Campo>
           <Campo rotulo="Texto do botão"><Texto valor={s.botao} mudar={(v) => m({ botao: v })} /></Campo>
           <LinkCampo valor={s.link} mudar={(v) => m({ link: v })} dados={dados} />

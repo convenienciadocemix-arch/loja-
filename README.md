@@ -1,3 +1,20 @@
+# Conveniência Doce Mix — loja virtual + painel administrativo
+
+Loja da **Conveniência Doce Mix** (Av. Jorge Amado, 475 - Jardim São João, Francisco Morato - SP, CEP 07934-360 · WhatsApp (11) 94778-0740 · Instagram [@docemix_conveniencia](https://www.instagram.com/docemix_conveniencia/)), feita a partir do modelo de loja abaixo.
+
+- **Cores da marca:** azul royal `#0142c2` e laranja `#fe8900` (variáveis `--manto-2` e `--ouro` em `src/app/globals.css`).
+- **Fontes:** Lobster para a logo em texto (script arredondado como o "Doce mix") e Nunito 900 nos títulos.
+- **Marca:** logo, favicon, prévia e banners em `public/marca/`; textos e contatos padrão em `src/modelo/marca-padrao.json` e `src/modelo/vitrine-padrao.json`.
+- **Produtos de exemplo** (açaí, sorvetes, chocolates, balas, chicletes, salgadinhos, bebidas, biscoitos, presentes) em `src/lib/catalogo-inicial.ts`, com ilustrações em `public/produtos/`. Somem quando o primeiro produto real é salvo no painel.
+- **Entrega:** retirada na loja e entrega fixa em Francisco Morato (CEP 07900-07999), grátis acima de R$ 60 — ajuste no painel em Configurações > Entrega.
+
+```bash
+npm install
+npm run dev        # http://localhost:3001  e  http://localhost:3001/admin
+```
+
+---
+
 # Modelo de loja virtual + painel administrativo
 
 Loja completa em Next.js 16 para reaproveitar com qualquer cliente: mesmo tema, mesmas abas e funções, e a marca do cliente (logos, favicon, banners, mini banners, rodapé, contatos e redes) trocada **pelo painel** ou **por comando**.

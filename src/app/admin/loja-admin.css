@@ -7,10 +7,10 @@
   --la-tinta-2: #4a5670;
   --la-tinta-3: #6f7a91;
   --la-linha: #dde2ec;
-  --la-navy: #0066cc;
-  --la-navy-2: #0052b4;
-  --la-ouro: #ffc928;
-  --la-azul: #0066cc;
+  --la-navy: #0b4fd1;
+  --la-navy-2: #0142c2;
+  --la-ouro: #fe8900;
+  --la-azul: #0b4fd1;
   --la-perigo: #b42318;
   --la-ok: #1d7a3a;
   min-height: 100dvh;
@@ -23,9 +23,9 @@
 .la-carregando { display: grid; place-items: center; color: var(--la-tinta-2); }
 
 /* ---------- acesso ---------- */
-.la-entrar { display: grid; place-content: center; gap: 18px; padding: 24px 16px; background: radial-gradient(120% 70% at 50% 0%, #1a82eb, #0052b4 70%); }
+.la-entrar { display: grid; place-content: center; gap: 18px; padding: 24px 16px; background: radial-gradient(120% 70% at 50% 0%, #1a82eb, #0142c2 70%); }
 .la-entrar-caixa { display: grid; gap: 14px; width: min(400px, calc(100vw - 32px)); padding: 28px 24px; border-radius: 20px; background: var(--la-papel); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
-.la-entrar-icone { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto; border-radius: 16px; background: linear-gradient(135deg, #ffd24d, #f5a400); }
+.la-entrar-icone { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto; border-radius: 16px; background: linear-gradient(135deg, #ffa53a, #ec7400); }
 .la-entrar-icone svg { width: 28px; height: 28px; fill: none; stroke: var(--la-navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .la-entrar h1 { margin: 0; text-align: center; font: 700 1.6rem var(--font-serifa), Georgia, serif; color: var(--la-navy); }
 .la-entrar-caixa > p { margin: -10px 0 4px; text-align: center; color: var(--la-tinta-3); }
@@ -47,7 +47,7 @@
 .la-topo-link:first-of-type { display: none; }
 
 .la-corpo { display: grid; grid-template-columns: minmax(0, 1fr); }
-.la-lado { position: fixed; inset: 54px auto 0 0; z-index: 35; width: min(270px, 84vw); padding: 10px; overflow-y: auto; background: #0052b4; transform: translateX(-102%); transition: transform 0.2s ease; }
+.la-lado { position: fixed; inset: 54px auto 0 0; z-index: 35; width: min(270px, 84vw); padding: 10px; overflow-y: auto; background: #0142c2; transform: translateX(-102%); transition: transform 0.2s ease; }
 .la-lado.aberto { transform: none; }
 .la-lado a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 10px; color: #c6d2ee; font-weight: 700; text-decoration: none; }
 .la-lado a:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
@@ -111,7 +111,7 @@ textarea.la-input { resize: vertical; line-height: 1.5; }
 .la-btn:disabled { opacity: 0.5; cursor: default; }
 .la-btn-pri { border-color: var(--la-navy); background: var(--la-navy); color: #fff; }
 .la-btn-pri:hover { background: var(--la-navy-2); }
-.la-btn-zap { border-color: #f7bc0c; background: var(--la-ouro); color: #0052b4; }
+.la-btn-zap { border-color: #ec7400; background: var(--la-ouro); color: #0142c2; }
 .la-btn-largo { width: 100%; }
 .la-btn:focus-visible, .la a:focus-visible, .la button:focus-visible { outline: 2px solid var(--la-azul); outline-offset: 2px; }
 .la-mini-link, .la-perigo-link { padding: 0; border: 0; background: none; color: var(--la-azul); font-weight: 700; font-size: 0.86rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -237,7 +237,7 @@ textarea.la-input { resize: vertical; line-height: 1.5; }
 .la-ranking li { position: relative; display: grid; gap: 2px; }
 .la-ranking-nome { font-weight: 700; overflow-wrap: anywhere; }
 .la-ranking-num { color: var(--la-tinta-3); font-size: 0.82rem; }
-.la-ranking-barra { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--la-ouro), #ffd24d); }
+.la-ranking-barra { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--la-ouro), #ffa53a); }
 
 /* configurações */
 .la-abas-config { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
@@ -246,7 +246,7 @@ textarea.la-input { resize: vertical; line-height: 1.5; }
 .la-config { max-width: 900px; }
 .la-salvar-fixo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--la-linha); background: rgba(255, 255, 255, 0.96); }
 .la-salvar-fixo span { margin-right: auto; color: var(--la-tinta-3); font-weight: 700; }
-.la-salvar-fixo.mudou span { color: #9a6b00; }
+.la-salvar-fixo.mudou span { color: #b45309; }
 
 /* aparência da loja */
 .la-secoes { display: grid; gap: 10px; margin: 14px 0 18px; padding: 0; list-style: none; }
@@ -265,10 +265,10 @@ textarea.la-input { resize: vertical; line-height: 1.5; }
 .la-imagem-previa { display: grid; place-items: center; width: 96px; height: 72px; border-radius: 10px; overflow: hidden; background: #e8ecf4; color: var(--la-tinta-3); }
 .la-imagem-previa img { width: 100%; height: 100%; object-fit: cover; }
 .la-favicon-previa { width: 48px; height: 48px; margin-top: 8px; }
-.la-marca-previa { display: flex; align-items: center; min-height: 76px; margin-bottom: 14px; padding: 14px 20px; border-radius: 12px; background: linear-gradient(90deg, #0066cc, #0052b4); }
+.la-marca-previa { display: flex; align-items: center; min-height: 76px; margin-bottom: 14px; padding: 14px 20px; border-radius: 12px; background: linear-gradient(90deg, #0b4fd1, #0142c2); }
 .la-marca-previa img { display: block; width: auto; max-width: 240px; object-fit: contain; }
-.la-marca-previa-txt { font: italic 900 1.8rem/1 var(--font-marca-prime), var(--font-nunito), sans-serif; letter-spacing: -0.02em; text-transform: uppercase; color: #fff; }
-.la-marca-previa-txt em { color: #fcce0e; }
+.la-marca-previa-txt { font: 400 2rem/1 var(--font-marca-prime), var(--font-nunito), sans-serif; color: #fff; }
+.la-marca-previa-txt em { color: #fe8900; }
 .la-linha > .la-input { flex: 1 1 180px; width: auto; }
 .la-imagem-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 

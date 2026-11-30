@@ -148,7 +148,7 @@ export function MarcaAdmin({ dados, agir }: PropsSecao) {
         {m.rodape.newsletter && (
           <div className="la-grade">
             <Campo rotulo="Título"><Texto valor={m.rodape.newsletterTitulo} mudar={(v) => rodape({ newsletterTitulo: v })} /></Campo>
-            <Campo rotulo="Destaque do título (amarelo)"><Texto valor={m.rodape.newsletterDestaque} mudar={(v) => rodape({ newsletterDestaque: v })} /></Campo>
+            <Campo rotulo="Destaque do título (laranja)"><Texto valor={m.rodape.newsletterDestaque} mudar={(v) => rodape({ newsletterDestaque: v })} /></Campo>
             <Campo rotulo="Texto" largo><Texto valor={m.rodape.newsletterTexto} mudar={(v) => rodape({ newsletterTexto: v })} /></Campo>
           </div>
         )}

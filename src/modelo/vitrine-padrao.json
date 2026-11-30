@@ -4,7 +4,7 @@
       "id": "aviso",
       "tipo": "aviso",
       "ativo": true,
-      "texto": "Aqui tem sabor em todos os momentos! Delivery pelo app 99 · Pix, débito e crédito · Atendimento todos os dias.",
+      "texto": "Aqui tem sabor em todos os momentos! Delivery pelo app 99 · Pix, débito e crédito · Atendimento das 9h às 13h e a partir das 15h.",
       "link": "",
       "cor": "navy"
     },
@@ -160,7 +160,7 @@
       "ativo": true,
       "selo": "Venha nos visitar",
       "titulo": "Av. Jorge Amado, 475 · *Jardim São João*",
-      "texto": "Francisco Morato - SP · CEP 07934-360. Atendimento todos os dias, delivery pelo app 99 e pedidos pelo WhatsApp (11) 94778-0740.",
+      "texto": "Francisco Morato - SP · CEP 07934-360. Atendimento das 9h às 13h (fechado para almoço) e a partir das 15h, delivery pelo app 99 e pedidos pelo WhatsApp (11) 94778-0740.",
       "botao": "Quem somos",
       "link": "/quem-somos",
       "botao2": "Fale conosco",

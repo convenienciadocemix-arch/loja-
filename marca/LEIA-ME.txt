@@ -1,0 +1,13 @@
+Coloque aqui as imagens do cliente e aponte para elas no cliente.json:
+
+  "logo": { "tipo": "imagem", "imagem": "marca/logo.png", "altura": 44 },
+  "logoRodape": "marca/logo-branca.png",
+  "favicon": "marca/favicon.png",          (quadrado, 512x512)
+  "previa": "marca/previa.jpg",            (1200x630, aparece ao compartilhar no WhatsApp)
+
+  e nos banners:  "imagem": "marca/banner-1.webp"
+
+Formatos aceitos: JPG, PNG, WEBP, GIF e ICO (SVG não, por segurança).
+Depois rode:  npm run marca -- cliente.json
+
+As imagens são copiadas para a pasta de dados da loja; esta pasta pode ser apagada depois.

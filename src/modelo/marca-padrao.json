@@ -1,0 +1,55 @@
+{
+  "nome": "Minha Loja",
+  "descricao": "Loja virtual com pagamento por Pix, entrega para todo o Brasil e atendimento pelo WhatsApp.",
+  "logo": {
+    "tipo": "texto",
+    "texto": "MINHA",
+    "destaque": "LOJA",
+    "imagem": "",
+    "altura": 44
+  },
+  "logoRodape": "",
+  "favicon": "",
+  "previa": "",
+  "contato": {
+    "telefone": "",
+    "local": "",
+    "whatsapp": "",
+    "whatsapp2": "",
+    "email": "",
+    "horario": "seg a sex das 9h às 18h",
+    "endereco": "",
+    "documento": ""
+  },
+  "redes": {
+    "instagram": "",
+    "facebook": "",
+    "youtube": "",
+    "tiktok": "",
+    "x": ""
+  },
+  "topo": {
+    "textoRedes": "Siga nossas redes sociais",
+    "links": []
+  },
+  "rodape": {
+    "newsletter": true,
+    "newsletterTitulo": "Cadastre-se e ganhe",
+    "newsletterDestaque": "10% de desconto!",
+    "newsletterTexto": "Receba lançamentos, promoções e novidades da loja.",
+    "pagamentos": ["Pix", "WhatsApp"],
+    "seguranca": true,
+    "textoLegal": "© {ano} {nome}. Todos os direitos reservados.",
+    "creditoTexto": "MKTCenter Digital",
+    "creditoLink": "https://mktcenter.com.br"
+  },
+  "sobre": {
+    "titulo": "Quem somos",
+    "texto": "Conte aqui a história da loja: quando começou, o que vende, quem faz parte da equipe e por que os clientes podem confiar.\n\nEste texto é editado no painel, em Marca e rodapé > Quem somos."
+  },
+  "radio": {
+    "ativo": false,
+    "nome": "Rádio ao vivo",
+    "stream": ""
+  }
+}

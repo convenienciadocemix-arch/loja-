@@ -1,0 +1,73 @@
+/* ===== Loja pública (/loja): filtros, opções de produto, finalização e Pix ===== */
+
+.lj-carregando, .lj-aviso { padding: 32px 16px; text-align: center; color: var(--tinta-2); }
+.lj-faixa { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--nevoa); color: var(--acento); font-weight: 700; }
+.lj-fechada { background: #fdecea; color: #b42318; }
+.lj-filtros { display: grid; gap: 10px; }
+.lj-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.lj-busca { width: 100%; min-width: 0; min-height: 44px; padding: 8px 14px; border: 1px solid var(--linha); border-radius: 999px; background: var(--papel); font: inherit; }
+@media (min-width: 768px) {
+  .lj-filtros { grid-template-columns: minmax(0, 1fr) 280px; align-items: center; }
+}
+
+.lj-sem-foto { display: block; background: var(--nevoa); }
+.lj-promo { background: #b42318 !important; color: #fff !important; }
+.lj-fotos { position: absolute; left: 50%; bottom: 8px; display: flex; gap: 6px; transform: translateX(-50%); }
+.lj-fotos button { width: 10px; height: 10px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: rgba(0, 0, 0, 0.3); cursor: pointer; }
+.lj-fotos button[aria-pressed="true"] { background: #fff; }
+.lj-atributo { display: grid; gap: 4px; margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: var(--tinta-2); }
+.lj-atributo select { min-height: 40px; padding: 6px 10px; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); font: inherit; color: var(--tinta); }
+.lj-estoque { margin: 8px 0 0; color: #9a6b00; font-size: 0.85rem; font-weight: 700; }
+.lj-esgotado { padding: 6px 12px; border-radius: 999px; background: #f1f2f4; color: #6b7280; font-weight: 800; font-size: 0.85rem; }
+.lj-no-carrinho { display: grid; justify-items: end; gap: 4px; }
+.lj-ver, .lj-link { padding: 0; border: 0; background: none; color: var(--acento); font-weight: 700; font-size: 0.82rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pill-btn:disabled { opacity: 0.55; cursor: default; }
+
+.lj-sheet { display: grid; gap: 4px; }
+.lj-form { display: grid; gap: 14px; margin-top: 12px; }
+.lj-form fieldset { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--linha); border-radius: 14px; grid-template-columns: minmax(0, 1fr); }
+.lj-form legend { padding: 0 6px; font-weight: 800; }
+.lj-campo { display: grid; gap: 4px; min-width: 0; font-size: 0.86rem; font-weight: 700; color: var(--tinta-2); }
+.lj-campo input, .lj-campo textarea { width: 100%; min-width: 0; min-height: 42px; padding: 8px 11px; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); color: var(--tinta); font: 500 1rem inherit; }
+@media (min-width: 560px) {
+  .lj-form fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lj-form .largo { grid-column: 1 / -1; }
+}
+.lj-opcoes { display: grid; gap: 8px; }
+.lj-opcao { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 12px; cursor: pointer; }
+.lj-opcao:has(input:checked) { border-color: var(--acento); background: var(--nevoa); }
+.lj-opcao input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--acento); }
+.lj-opcao span { display: grid; flex: 1; min-width: 0; }
+.lj-opcao small { color: var(--tinta-3); font-size: 0.82rem; }
+.lj-opcao em { font-style: normal; font-weight: 800; white-space: nowrap; }
+
+.lj-cupom { margin-top: 12px; }
+.lj-cupom form { display: flex; gap: 8px; }
+.lj-cupom input { flex: 1; min-width: 0; min-height: 40px; padding: 6px 12px; border: 1px dashed var(--linha); border-radius: 10px; background: var(--papel); font: inherit; text-transform: uppercase; }
+.lj-cupom p { margin: 0; }
+.lj-totais { display: grid; gap: 4px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--linha); }
+.lj-totais div { display: flex; justify-content: space-between; gap: 12px; }
+.lj-totais dt { color: var(--tinta-2); }
+.lj-totais dd { margin: 0; font-weight: 700; text-align: right; }
+.lj-total { font-size: 1.15rem; }
+.lj-erro { margin: 8px 0 0; color: #b42318; font-weight: 700; }
+.lj-privacidade { margin: 6px 0 0; color: var(--tinta-3); font-size: 0.8rem; }
+.lj-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.lj-acoes .lj-btn-final { flex: 1 1 220px; margin-top: 0; }
+.lj-btn-final, .lj-btn-zap { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-top: 14px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--acento); color: #fff; font-weight: 800; font-size: 1rem; text-align: center; text-decoration: none; cursor: pointer; }
+.lj-btn-final:disabled { opacity: 0.55; cursor: default; }
+.lj-btn-zap { background: var(--ouro); color: #0052b4; }
+.lj-btn-zap:hover { background: #ffd64f; }
+
+.lj-pronto { display: grid; gap: 8px; margin-top: 10px; }
+.lj-numero { margin: 0; font-size: 1.15rem; }
+.lj-pix { display: grid; justify-items: center; gap: 10px; padding: 14px; border: 1px solid var(--linha); border-radius: 16px; background: var(--nevoa); }
+.lj-pix h3 { margin: 0; font-weight: 800; }
+.lj-pix img { border-radius: 10px; background: #fff; }
+.lj-pix .lj-campo { width: 100%; }
+.lj-pix textarea { font: 0.8rem ui-monospace, Consolas, monospace; word-break: break-all; }
+
+.lj-acompanhar { display: grid; gap: 8px; margin-bottom: 20px; padding: 16px; border: 2px solid var(--acento); border-radius: 16px; background: var(--papel); }
+.lj-acompanhar ul { margin: 0; padding-left: 18px; }
+.lj-acompanhar p { margin: 0; }
+.lj-status { padding: 8px 12px; border-radius: 10px; background: var(--nevoa); }

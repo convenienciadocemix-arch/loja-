@@ -1,0 +1,65 @@
+{
+  "marca": {
+    "nome": "Minha Loja",
+    "descricao": "Loja virtual com pagamento por Pix, entrega para todo o Brasil e atendimento pelo WhatsApp.",
+    "logo": { "tipo": "texto", "texto": "MINHA", "destaque": "LOJA", "imagem": "", "altura": 44 },
+    "logoRodape": "",
+    "favicon": "",
+    "previa": "",
+    "contato": {
+      "telefone": "",
+      "local": "",
+      "whatsapp": "",
+      "whatsapp2": "",
+      "email": "",
+      "horario": "seg a sex das 9h às 18h",
+      "endereco": "",
+      "documento": ""
+    },
+    "redes": { "instagram": "", "facebook": "", "youtube": "", "tiktok": "", "x": "" },
+    "topo": {
+      "textoRedes": "Siga nossas redes sociais",
+      "links": [
+        { "nome": "Quem somos", "link": "/quem-somos" },
+        { "nome": "Fale conosco", "link": "/fale-conosco" }
+      ]
+    },
+    "rodape": {
+      "newsletter": true,
+      "newsletterTitulo": "Cadastre-se e ganhe",
+      "newsletterDestaque": "10% de desconto!",
+      "newsletterTexto": "Receba lançamentos, promoções e novidades da loja.",
+      "pagamentos": ["Pix", "WhatsApp"],
+      "seguranca": true,
+      "textoLegal": "© {ano} {nome}. Todos os direitos reservados.",
+      "creditoTexto": "MKTCenter Digital",
+      "creditoLink": "https://mktcenter.com.br"
+    },
+    "sobre": {
+      "titulo": "Quem somos",
+      "texto": "Conte aqui a história da loja.\n\n## Nossa missão\n\nUse ## para subtítulos e - no começo da linha para listas."
+    }
+  },
+  "vitrine": {
+    "aviso": "Compra segura, pagamento por Pix e entrega para todo o Brasil.",
+    "slides": [
+      { "selo": "Novidades", "titulo": "Os lançamentos da loja chegaram", "texto": "Texto curto do banner.", "botao": "Ver novidades", "link": "/categoria/novidades", "imagem": "/modelo/exemplo-1.svg", "cor": "nevoa" },
+      { "selo": "Para presentear", "titulo": "Presentes para todas as ocasiões", "texto": "Texto curto do banner.", "botao": "Ver presentes", "link": "/categoria/presentes", "imagem": "/modelo/exemplo-2.svg", "cor": "creme" }
+    ],
+    "miniBanners": [
+      { "selo": "Mini banner", "titulo": "Produto em destaque", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-4.svg", "cor": "nevoa" },
+      { "selo": "Mini banner", "titulo": "Oferta especial", "botao": "Comprar", "link": "/ofertas", "imagem": "/modelo/exemplo-2.svg", "cor": "creme" }
+    ],
+    "promocoes": [
+      { "selo": "Promoção", "titulo": "Banner de promoção 1", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-1.svg", "cor": "nevoa" },
+      { "selo": "Promoção", "titulo": "Banner de promoção 2", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-3.svg", "cor": "creme" },
+      { "selo": "Promoção", "titulo": "Banner de promoção 3", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-4.svg", "cor": "navy" }
+    ],
+    "bannerAbas": { "selo": "Mais pedido", "titulo": "Banner ao lado dos produtos", "botao": "Ver produto", "link": "/produtos", "imagem": "/modelo/exemplo-2.svg", "cor": "creme" },
+    "bannerDestaques": { "selo": "Destaque", "titulo": "Banner ao lado dos destaques", "botao": "Ver todos", "link": "/produtos", "imagem": "/modelo/exemplo-1.svg", "cor": "vinho" },
+    "faixa": { "selo": "Sobre a loja", "titulo": "Conheça a *nossa história*", "texto": "Conte quem você é ou divulgue uma campanha.", "botao": "Quem somos", "link": "/quem-somos", "botao2": "Fale conosco", "link2": "/fale-conosco" },
+    "lateralProdutos": [
+      { "selo": "Mini banner", "titulo": "Banner da coluna de produtos", "botao": "Ver ofertas", "link": "/ofertas", "imagem": "/modelo/exemplo-3.svg", "cor": "nevoa" }
+    ]
+  }
+}

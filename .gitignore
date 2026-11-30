@@ -1,0 +1,13 @@
+node_modules
+.next
+.dados
+*-dados
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+cliente.json
+marca-exportada*
+marca/*
+!marca/LEIA-ME.txt

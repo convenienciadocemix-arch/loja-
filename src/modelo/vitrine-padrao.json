@@ -1,0 +1,68 @@
+{
+  "secoes": [
+    { "id": "aviso", "tipo": "aviso", "ativo": true, "texto": "Compra segura, pagamento por Pix e entrega para todo o Brasil.", "link": "", "cor": "navy" },
+    {
+      "id": "hero",
+      "tipo": "hero",
+      "ativo": true,
+      "trocarSegundos": 6,
+      "slides": [
+        { "id": "s1", "selo": "Novidades", "titulo": "Os lançamentos da loja chegaram", "texto": "Troque este banner no painel, em Aparência da loja > Banner principal.", "botao": "Ver novidades", "link": "/categoria/novidades", "imagem": "/modelo/exemplo-1.svg", "cor": "nevoa" },
+        { "id": "s2", "selo": "Para presentear", "titulo": "Presentes para todas as ocasiões", "texto": "Cada destaque tem selo, título, texto, botão, link, imagem e cor.", "botao": "Ver presentes", "link": "/categoria/presentes", "imagem": "/modelo/exemplo-2.svg", "cor": "creme" },
+        { "id": "s3", "selo": "Kits", "titulo": "Monte o seu kit e economize", "texto": "Adicione, remova e mude a ordem dos destaques quando quiser.", "botao": "Ver kits", "link": "/categoria/kits", "imagem": "/modelo/exemplo-3.svg", "cor": "navy" }
+      ],
+      "laterais": [
+        { "id": "l1", "selo": "Mini banner", "titulo": "Produto em destaque", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-4.svg", "cor": "nevoa" },
+        { "id": "l2", "selo": "Mini banner", "titulo": "Oferta especial", "botao": "Comprar", "link": "/ofertas", "imagem": "/modelo/exemplo-2.svg", "cor": "creme" }
+      ]
+    },
+    { "id": "categorias", "tipo": "categorias", "ativo": true, "titulo": "Navegue por categoria", "categorias": [], "imagens": {} },
+    {
+      "id": "banners",
+      "tipo": "banners",
+      "ativo": true,
+      "banners": [
+        { "id": "b1", "selo": "Promoção", "titulo": "Banner de promoção 1", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-1.svg", "cor": "nevoa" },
+        { "id": "b2", "selo": "Promoção", "titulo": "Banner de promoção 2", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-3.svg", "cor": "creme" },
+        { "id": "b3", "selo": "Promoção", "titulo": "Banner de promoção 3", "botao": "Comprar", "link": "/produtos", "imagem": "/modelo/exemplo-4.svg", "cor": "navy" }
+      ]
+    },
+    {
+      "id": "abas",
+      "tipo": "abas",
+      "ativo": true,
+      "titulo": "Escolhidos para você",
+      "categorias": [],
+      "limite": 8,
+      "banner": { "id": "ba", "selo": "Mais pedido", "titulo": "Banner ao lado dos produtos", "botao": "Ver produto", "link": "/produtos", "imagem": "/modelo/exemplo-2.svg", "cor": "creme" }
+    },
+    { "id": "oferta", "tipo": "oferta", "ativo": true, "titulo": "Ofertas da semana", "texto": "Preços especiais por tempo limitado.", "termina": "", "produtos": [] },
+    { "id": "faixa", "tipo": "faixa", "ativo": true, "selo": "Sobre a loja", "titulo": "Conheça a *nossa história*", "texto": "Use esta faixa para contar quem você é, divulgar uma campanha ou chamar para o WhatsApp.", "botao": "Quem somos", "link": "/quem-somos", "botao2": "Fale conosco", "link2": "/fale-conosco", "imagem": "", "cor": "navy" },
+    {
+      "id": "beneficios",
+      "tipo": "beneficios",
+      "ativo": true,
+      "itens": [
+        { "id": "e1", "icone": "entrega", "titulo": "Entrega para todo o Brasil", "texto": "Frete calculado pelo CEP" },
+        { "id": "e2", "icone": "pix", "titulo": "Pague com Pix", "texto": "QR Code com o valor certo" },
+        { "id": "e3", "icone": "loja", "titulo": "Retire na loja", "texto": "Sem custo de entrega" },
+        { "id": "e4", "icone": "whatsapp", "titulo": "Atendimento pelo WhatsApp", "texto": "A equipe ajuda você" }
+      ]
+    },
+    {
+      "id": "catalogo",
+      "tipo": "catalogo",
+      "ativo": true,
+      "titulo": "Destaques",
+      "texto": "",
+      "banner": { "id": "bc", "selo": "Destaque", "titulo": "Banner ao lado dos destaques", "botao": "Ver todos", "link": "/produtos", "imagem": "/modelo/exemplo-1.svg", "cor": "vinho" }
+    },
+    { "id": "mais-vendidos", "tipo": "mais-vendidos", "ativo": true, "titulo": "Mais vendidos", "limite": 6 },
+    { "id": "depoimentos", "tipo": "depoimentos", "ativo": false, "titulo": "Quem comprou recomenda", "itens": [] },
+    { "id": "parceiros", "tipo": "parceiros", "ativo": false, "titulo": "Marcas e parceiros", "itens": [] },
+    { "id": "whatsapp", "tipo": "whatsapp", "ativo": false, "titulo": "Receba as novidades da loja", "texto": "Lançamentos, promoções e kits especiais direto no seu WhatsApp.", "botao": "Quero receber", "link": "" }
+  ],
+  "lateralProdutos": [
+    { "id": "lp1", "selo": "Mini banner", "titulo": "Banner da coluna de produtos", "botao": "Ver ofertas", "link": "/ofertas", "imagem": "/modelo/exemplo-3.svg", "cor": "nevoa" }
+  ]
+}

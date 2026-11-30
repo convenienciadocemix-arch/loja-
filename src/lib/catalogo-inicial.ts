@@ -1,5 +1,6 @@
 import { PRODUTOS_FOFURA } from "./catalogo-fofura";
 import { PRODUTOS_KELECK } from "./catalogo-keleck";
+import { PRODUTOS_ROMANATO } from "./catalogo-romanato";
 import { PRODUTOS_TORCIDA } from "./catalogo-torcida";
 
 /**
@@ -34,5 +35,6 @@ export const PRODUTOS: Produto[] = [
   { slug: "cesta-presente", nome: "Cesta de doces para presente", descricao: "Cesta montada com chocolates, balas e mimos. Preço combinado pelo WhatsApp conforme os itens escolhidos.", preco: null, categoria: "Presentes", imagem: "/produtos/presente.svg" },
   ...PRODUTOS_FOFURA,
   ...PRODUTOS_TORCIDA,
+  ...PRODUTOS_ROMANATO,
   ...PRODUTOS_KELECK,
 ];

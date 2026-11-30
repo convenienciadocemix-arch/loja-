@@ -17,12 +17,22 @@
         {
           "id": "sf",
           "selo": "Novidade",
-          "titulo": "Chegou Fofura em 5 sabores!",
-          "texto": "Queijo, presunto, churrasco, cebola e mix, em 45 g e 90 g. A partir de R$ 3,50.",
+          "titulo": "Chegou Fofura em 6 sabores!",
+          "texto": "Queijo, presunto, churrasco, cebola, requeijão e mix, em 47 g e 90 g. A partir de R$ 3,59.",
           "botao": "Ver Fofura",
           "link": "/categoria/fofura",
-          "imagem": "/produtos/fofura/fofura-destaque.svg",
+          "imagem": "/produtos/fofura/fofura-mix-90g.webp",
           "cor": "creme"
+        },
+        {
+          "id": "sr",
+          "selo": "Roma Lovers",
+          "titulo": "Salgadinhos 70 g por R$ 2,30",
+          "texto": "Cebola, queijo e presunto. E o Bacon 70 g por R$ 4,00.",
+          "botao": "Ver Roma Lovers",
+          "link": "/categoria/roma-lovers",
+          "imagem": "/produtos/romanato/roma-lovers-queijo-70g.webp",
+          "cor": "vinho"
         },
         {
           "id": "s1",
@@ -59,10 +69,10 @@
         {
           "id": "l1",
           "selo": "Fofura Queijo",
-          "titulo": "O clássico de queijo por R$ 3,50",
+          "titulo": "Fofura Queijo a partir de R$ 3,59",
           "botao": "Comprar",
-          "link": "/produto/fofura-queijo-45g",
-          "imagem": "/produtos/fofura/fofura-queijo-90g.svg",
+          "link": "/produto/fofura-queijo-47g",
+          "imagem": "/produtos/fofura/fofura-queijo-90g.webp",
           "cor": "ouro"
         },
         {
@@ -71,7 +81,7 @@
           "titulo": "Os 4 sabores num pacote só",
           "botao": "Comprar",
           "link": "/produto/fofura-mix-90g",
-          "imagem": "/produtos/fofura/fofura-mix-90g.svg",
+          "imagem": "/produtos/fofura/fofura-mix-90g.webp",
           "cor": "nevoa"
         }
       ]
@@ -91,11 +101,11 @@
       "banners": [
         {
           "id": "b1",
-          "selo": "Fofura",
-          "titulo": "Cebola e queijo: escolha o seu",
+          "selo": "Torcida",
+          "titulo": "10 sabores por R$ 3,50",
           "botao": "Comprar",
-          "link": "/categoria/fofura",
-          "imagem": "/produtos/fofura/fofura-dupla.svg",
+          "link": "/categoria/torcida",
+          "imagem": "/produtos/torcida/torcida-pimenta-mexicana-35g.webp",
           "cor": "navy"
         },
         {
@@ -109,11 +119,11 @@
         },
         {
           "id": "b3",
-          "selo": "Sorvetes",
-          "titulo": "Picolés e casquinhas",
+          "selo": "Roma Lovers",
+          "titulo": "Bacon 70 g por R$ 4,00",
           "botao": "Comprar",
-          "link": "/categoria/sorvetes",
-          "imagem": "/produtos/sorvete.svg",
+          "link": "/produto/roma-lovers-bacon-70g",
+          "imagem": "/produtos/romanato/romanato-bacon-70g.webp",
           "cor": "creme"
         }
       ]
@@ -243,7 +253,7 @@
       "titulo": "Todos os sabores Fofura",
       "botao": "Ver Fofura",
       "link": "/categoria/fofura",
-      "imagem": "/produtos/fofura/fofura-destaque.svg",
+      "imagem": "/produtos/fofura/fofura-cebola-90g.webp",
       "cor": "creme"
     },
     {

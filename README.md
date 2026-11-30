@@ -89,7 +89,12 @@ as páginas são HTML estático gerado no computador e a API (`/api/...`) é fei
 Lá ficam `loja.json` (produtos, pedidos, cupons, configurações), `clientes.json`, `senha.json` e as fotos enviadas
 (`arquivos/`). Publicar uma versão nova do site **não apaga** essa pasta. Faça backup dela de vez em quando.
 
-**Atualizar o site:** rode `npm run hostinger` de novo e extraia o novo `hostinger.zip` por cima no `public_html`.
+**Publicar pelo Git do hPanel (recomendado):** em **Avançado → Git**, use o repositório
+`https://github.com/convenienciadocemix-arch/loja-.git`, **branch `hostinger`** e diretório vazio (raiz do `public_html`).
+O branch `hostinger` contém só o site pronto. Para atualizar: `npm run publicar` e depois **Implantar** no hPanel.
+Não use o branch `main` (ele tem o código-fonte e daria erro 403).
+
+**Atualizar o site (pelo zip):** rode `npm run hostinger` de novo e extraia o novo `hostinger.zip` por cima no `public_html`.
 
 **Diferenças da versão PHP:** o QR Code do Pix é desenhado no navegador; o rastreio identifica a transportadora e abre o site
 oficial dela (sem consulta automática aos Correios); a cotação em tempo real da Frenet e o login com Google/Microsoft não

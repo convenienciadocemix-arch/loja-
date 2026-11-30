@@ -1,3 +1,4 @@
+import { PRODUTOS_FOFURA } from "./catalogo-fofura";
 import { PRODUTOS_KELECK } from "./catalogo-keleck";
 
 /**
@@ -30,5 +31,6 @@ export const PRODUTOS: Produto[] = [
   { slug: "chicletes-sortidos", nome: "Chicletes sortidos", descricao: D("Chicletes de hortelã, tutti-frutti e menta."), preco: 300, categoria: "Chicletes", imagem: "/produtos/chiclete.svg" },
   { slug: "refrigerante-lata", nome: "Refrigerante lata 350 ml gelado", descricao: D("Refrigerante bem gelado."), preco: 600, categoria: "Bebidas", imagem: "/produtos/refrigerante.svg" },
   { slug: "cesta-presente", nome: "Cesta de doces para presente", descricao: "Cesta montada com chocolates, balas e mimos. Preço combinado pelo WhatsApp conforme os itens escolhidos.", preco: null, categoria: "Presentes", imagem: "/produtos/presente.svg" },
+  ...PRODUTOS_FOFURA,
   ...PRODUTOS_KELECK,
 ];

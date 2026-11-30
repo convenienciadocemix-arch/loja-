@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd9a8"/></radialGradient></defs><rect width="400" height="400" fill="url(#g)"/><g transform="translate(80 245) rotate(-18) scale(0.62)" stroke-linejoin="round">
+<path d="M-100-150h200l-8 14 8 14v244l-8 14 8 14h-200l8-14-8-14v-244l8-14z" fill="#c0392b" stroke="#7b1d14" stroke-width="7"/>
+<path d="M-92-118h184v26h-184z" fill="#fff" opacity=".25"/>
+<ellipse cx="0" cy="-48" rx="84" ry="40" fill="#fff" stroke="#7b1d14" stroke-width="5"/>
+<text x="0" y="-36" font-family="Arial Black,Arial" font-weight="900" font-size="38" fill="#0142c2" text-anchor="middle">FOFURA</text>
+<rect x="-62" y="2" width="124" height="34" rx="17" fill="#0142c2"/>
+<text x="0" y="26" font-family="Arial Black,Arial" font-weight="900" font-size="20" fill="#fff" text-anchor="middle">CHURRASCO</text>
+<path d="M-72 78q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-22 96q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M26 74q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-44 120q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M8 124q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/>
+</g><g transform="translate(320 245) rotate(18) scale(0.62)" stroke-linejoin="round">
+<path d="M-100-150h200l-8 14 8 14v244l-8 14 8 14h-200l8-14-8-14v-244l8-14z" fill="#7c3aed" stroke="#4c1d95" stroke-width="7"/>
+<path d="M-92-118h184v26h-184z" fill="#fff" opacity=".25"/>
+<ellipse cx="0" cy="-48" rx="84" ry="40" fill="#fff" stroke="#4c1d95" stroke-width="5"/>
+<text x="0" y="-36" font-family="Arial Black,Arial" font-weight="900" font-size="38" fill="#0142c2" text-anchor="middle">FOFURA</text>
+<rect x="-62" y="2" width="124" height="34" rx="17" fill="#0142c2"/>
+<text x="0" y="26" font-family="Arial Black,Arial" font-weight="900" font-size="20" fill="#fff" text-anchor="middle">MIX</text>
+<path d="M-72 78q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-22 96q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M26 74q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-44 120q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M8 124q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/>
+</g><g transform="translate(138 215) rotate(-9) scale(0.72)" stroke-linejoin="round">
+<path d="M-100-150h200l-8 14 8 14v244l-8 14 8 14h-200l8-14-8-14v-244l8-14z" fill="#ec5f8c" stroke="#a3244f" stroke-width="7"/>
+<path d="M-92-118h184v26h-184z" fill="#fff" opacity=".25"/>
+<ellipse cx="0" cy="-48" rx="84" ry="40" fill="#fff" stroke="#a3244f" stroke-width="5"/>
+<text x="0" y="-36" font-family="Arial Black,Arial" font-weight="900" font-size="38" fill="#0142c2" text-anchor="middle">FOFURA</text>
+<rect x="-62" y="2" width="124" height="34" rx="17" fill="#0142c2"/>
+<text x="0" y="26" font-family="Arial Black,Arial" font-weight="900" font-size="20" fill="#fff" text-anchor="middle">PRESUNTO</text>
+<path d="M-72 78q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-22 96q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M26 74q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-44 120q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M8 124q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/>
+</g><g transform="translate(262 215) rotate(9) scale(0.72)" stroke-linejoin="round">
+<path d="M-100-150h200l-8 14 8 14v244l-8 14 8 14h-200l8-14-8-14v-244l8-14z" fill="#2fa84f" stroke="#17672d" stroke-width="7"/>
+<path d="M-92-118h184v26h-184z" fill="#fff" opacity=".25"/>
+<ellipse cx="0" cy="-48" rx="84" ry="40" fill="#fff" stroke="#17672d" stroke-width="5"/>
+<text x="0" y="-36" font-family="Arial Black,Arial" font-weight="900" font-size="38" fill="#0142c2" text-anchor="middle">FOFURA</text>
+<rect x="-62" y="2" width="124" height="34" rx="17" fill="#0142c2"/>
+<text x="0" y="26" font-family="Arial Black,Arial" font-weight="900" font-size="20" fill="#fff" text-anchor="middle">CEBOLA</text>
+<path d="M-72 78q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-22 96q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M26 74q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-44 120q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M8 124q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/>
+</g><g transform="translate(200 205) rotate(0) scale(0.82)" stroke-linejoin="round">
+<path d="M-100-150h200l-8 14 8 14v244l-8 14 8 14h-200l8-14-8-14v-244l8-14z" fill="#f7c600" stroke="#b98a00" stroke-width="7"/>
+<path d="M-92-118h184v26h-184z" fill="#fff" opacity=".25"/>
+<ellipse cx="0" cy="-48" rx="84" ry="40" fill="#fff" stroke="#b98a00" stroke-width="5"/>
+<text x="0" y="-36" font-family="Arial Black,Arial" font-weight="900" font-size="38" fill="#0142c2" text-anchor="middle">FOFURA</text>
+<rect x="-62" y="2" width="124" height="34" rx="17" fill="#0142c2"/>
+<text x="0" y="26" font-family="Arial Black,Arial" font-weight="900" font-size="20" fill="#fff" text-anchor="middle">QUEIJO</text>
+<path d="M-72 78q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-22 96q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M26 74q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M-44 120q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><path d="M8 124q22-30 44 0q-22 18-44 0z" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/>
+</g></svg>

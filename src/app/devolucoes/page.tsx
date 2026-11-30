@@ -5,7 +5,7 @@ import "../vitrine.css";
 import "../conta/conta.css";
 import "../institucional.css";
 import { PaginaInstitucional } from "@/components/loja/PaginaInstitucional";
-import { vitrinePublica } from "@/lib/vitrine-servidor";
+import { vitrinePublica } from "@/lib/loja-dados";
 
 export const metadata: Metadata = {
   title: "Devoluções",
@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/devolucoes" },
 };
 
-export const dynamic = "force-dynamic";
 
 export default async function PaginaDevolucoes() {
   return (

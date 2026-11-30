@@ -15,8 +15,6 @@ const lobster = Lobster({ subsets: ["latin"], weight: ["400"], variable: "--font
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serifa", display: "swap" });
 
-// A marca é editada no painel: cada página lê a versão salva, sem precisar publicar de novo
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const m = await lerMarca();

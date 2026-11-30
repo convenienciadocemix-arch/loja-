@@ -20,7 +20,7 @@ export async function enviar(corpo: Record<string, unknown>): Promise<{ dados?: 
 
 /** Sobe uma imagem para a pasta de arquivos da loja. */
 export async function subirImagem(f: File): Promise<string> {
-  const r = await fetch(`/api/upload?nome=${encodeURIComponent(f.name)}`, { method: "PUT", body: f });
+  const r = await fetch(`/api/upload?nome=${encodeURIComponent(f.name)}`, { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: f });
   const j = await r.json();
   if (!r.ok) throw new Error(j.erro ?? "Falhou o envio.");
   if (j.tipo !== "imagem") throw new Error("Envie uma imagem (JPG, PNG ou WEBP).");

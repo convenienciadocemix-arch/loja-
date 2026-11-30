@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
 import "../../cabecalho.css";
 import "../../loja.css";
 import "../../vitrine.css";
 import "../../conta/conta.css";
 import "./produto.css";
-import { CompraProduto, GaleriaProduto } from "@/components/loja/CompraProduto";
-import { Trilho } from "@/components/loja/Trilho";
-import { MolduraPagina } from "@/components/loja/MolduraPagina";
-import { brl, emPromocao, precoAtual } from "@/lib/loja-tipos";
-import { lerMarca } from "@/lib/loja-dados";
+import { ProdutoPagina } from "@/components/loja/ProdutoPagina";
+import { emPromocao, precoAtual } from "@/lib/loja-tipos";
+import { lerMarca, vitrinePublica } from "@/lib/loja-dados";
 import { previaDe } from "@/lib/marca";
 import { absoluta, jsonLd, organizacao, trilhaJsonLd } from "@/lib/seo";
 import { urlCategoria, urlProduto } from "@/lib/urls";
-import { vitrinePublica } from "@/lib/vitrine-servidor";
 
-export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ slug: string }> };
+
+/** Produtos do catálogo padrão viram páginas no build; "_" é a página-modelo dos produtos criados depois (ver .htaccess). */
+export async function generateStaticParams() {
+  const v = await vitrinePublica();
+  return [...v.produtos.map((p) => ({ slug: p.slug })), { slug: "_" }];
+}
+export const dynamicParams = false;
 
 async function carregar(slug: string) {
   const v = await vitrinePublica();
@@ -33,7 +34,7 @@ const resumo = (texto: string, max = 155) => {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = await carregar((await params).slug);
-  if (!r) return { title: "Produto não encontrado", robots: { index: false } };
+  if (!r) return { title: "Produto", robots: { index: false } };
   const { p, cat } = r;
   const descricao = resumo(p.descricaoCurta || p.descricao || `${p.nome}${cat ? `, em ${cat.nome}` : ""}.`);
   return {
@@ -46,8 +47,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 /** Página do produto: chega pronta do servidor (título, fotos, preço, descrição e dados estruturados). */
 export default async function PaginaProduto({ params }: Params) {
-  const r = await carregar((await params).slug);
-  if (!r) notFound();
+  const slug = (await params).slug;
+  const r = await carregar(slug);
+  if (!r) return <ProdutoPagina slug={slug} inicial={await vitrinePublica()} />;
   const { v, p, cat } = r;
   const marca = await lerMarca();
   const preco = precoAtual(p);
@@ -84,81 +86,10 @@ export default async function PaginaProduto({ params }: Params) {
   };
 
   return (
-    <MolduraPagina inicial={v}>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(produtoLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(trilhaJsonLd(trilha))} />
-
-      <nav className="pd-trilha" aria-label="Você está em">
-        {trilha.map((t, i) =>
-          i < trilha.length - 1 ? (
-            <span key={t.url} className="pp-trilha-item">
-              <Link href={t.url}>{t.nome}</Link>
-              <span aria-hidden="true">›</span>
-            </span>
-          ) : (
-            <b key={t.url} aria-current="page">
-              {t.nome}
-            </b>
-          ),
-        )}
-      </nav>
-
-      <article className="pp">
-        <GaleriaProduto nome={p.nome} imagens={p.imagens} />
-
-        <div className="pp-info">
-          {cat && (
-            <Link href={urlCategoria(cat.slug || cat.id)} className="pp-cat">
-              {cat.nome}
-            </Link>
-          )}
-          <h1>{p.nome}</h1>
-          {p.descricaoCurta && <p className="pp-curta">{p.descricaoCurta}</p>}
-          <CompraProduto p={p} lojaAberta={v.config.lojaAberta} pixDesconto={v.config.pixDesconto} />
-          <ul className="pp-vantagens">
-            <li>
-              <b>Retire na loja ou receba em Francisco Morato</b>: frete calculado pelo CEP no carrinho.
-            </li>
-            <li>
-              <b>Retirada na loja</b> sem custo, quando disponível para o seu CEP.
-            </li>
-            <li>
-              <b>7 dias para desistir</b> da compra. Veja a <Link href="/devolucoes">política de devoluções</Link>.
-            </li>
-          </ul>
-        </div>
-      </article>
-
-      {paragrafos.length > 0 && (
-        <section className="pp-descricao" aria-labelledby="pp-desc-t">
-          <h2 id="pp-desc-t">Sobre o produto</h2>
-          {paragrafos.map((t, i) => (
-            <p key={i}>{t}</p>
-          ))}
-        </section>
-      )}
-
-      {outros.length > 0 && (
-        <section className="pp-relacionados" aria-labelledby="pp-rel-t">
-          <h2 id="pp-rel-t" className="lj-titulo">
-            {relacionados.length ? "Você também pode gostar" : "Outros produtos da loja"}
-          </h2>
-          <Trilho className="pp-rel-lista" rotulo="Outros produtos">
-            {outros.map((o) => {
-              const pr = precoAtual(o);
-              return (
-                <li key={o.id}>
-                  <Link href={urlProduto(o.slug)}>
-                    <span className="pp-rel-foto">{o.imagens[0] && <img src={o.imagens[0]} alt={o.nome} width={240} height={240} loading="lazy" />}</span>
-                    <b>{o.nome}</b>
-                    <span>{pr === null ? "Sob consulta" : brl(pr)}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </Trilho>
-        </section>
-      )}
-    </MolduraPagina>
+      <ProdutoPagina slug={slug} inicial={v} />
+    </>
   );
 }

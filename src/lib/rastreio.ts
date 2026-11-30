@@ -313,3 +313,38 @@ export const TRANSPORTADORAS_SUPORTADAS = [
   { nome: "Azul / LATAM Cargo", exemplo: "57712345678", detalhe: "AWB 11 dígitos (577, 957 ou 045)" },
   { nome: "Shopee / DHL / FedEx / UPS", exemplo: "BR... / 1Z...", detalhe: "Identificação automática pelo código" },
 ];
+
+/**
+ * Monta o resultado do rastreio no navegador: o servidor (PHP) só informa o pedido da loja, se houver;
+ * a transportadora é identificada pelo código e o acompanhamento abre no site oficial dela.
+ */
+export function montarRastreio(entrada: string, pedido?: PedidoResumoRastreio): ResultadoRastreio {
+  const t = detectarTransportadora(pedido?.rastreio?.codigo || entrada);
+  if (pedido?.rastreio?.transportadora && t.id === "generica") {
+    t.nome = pedido.rastreio.transportadora;
+    if (pedido.rastreio.link) t.urlOficial = pedido.rastreio.link;
+  }
+  if (t.ehPedidoLoja)
+    return {
+      codigo: `#${t.codigoLimpo}`,
+      transportadora: t,
+      fonte: "loja",
+      eventos: [],
+      pedido,
+      aviso: pedido
+        ? pedido.rastreio?.codigo
+          ? undefined
+          : "Seu pedido foi encontrado! Assim que a encomenda sair, o código de rastreio aparecerá aqui."
+        : "Pedido não encontrado com este número. Confira o número ou digite o código de rastreio da transportadora (ex.: AA123456789BR).",
+    };
+  return {
+    codigo: t.codigoLimpo,
+    transportadora: t,
+    fonte: "detectado",
+    eventos: [],
+    pedido,
+    aviso: t.ehCorreios
+      ? "Identificamos este código como Correios. Abra o acompanhamento em tempo real no site oficial pelo botão abaixo."
+      : `Identificamos automaticamente a transportadora ${t.nome} pelo padrão do código. Clique abaixo para abrir o acompanhamento em tempo real.`,
+  };
+}

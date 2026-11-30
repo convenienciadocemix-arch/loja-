@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 import type { Vitrine } from "@/lib/loja-dados";
+import { buscarLoja } from "@/lib/loja-viva";
 import { linkTelefone, linkWhatsapp, redesDaMarca, textoLegal } from "@/lib/marca";
 import { INSTITUCIONAL } from "@/lib/redes";
 import { SITE } from "@/lib/site";
@@ -134,10 +135,7 @@ export function Rodape({ v }: { v?: Vitrine | null }) {
   const [propria, setPropria] = useState<Vitrine | null>(null);
   useEffect(() => {
     if (v !== undefined) return;
-    fetch("/api/loja")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setPropria(d))
-      .catch(() => {});
+    buscarLoja().then((d) => d && setPropria(d));
   }, [v]);
   const dados = v === undefined ? propria : v;
   const categorias = dados ? dados.categorias.filter((c) => dados.produtos.some((p) => p.categorias.includes(c.id))) : [];

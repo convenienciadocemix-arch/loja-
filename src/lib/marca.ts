@@ -47,8 +47,8 @@ export function comDdi(t: string) {
 export const linkTelefone = (t: string) => `tel:+${comDdi(t)}`;
 export const linkWhatsapp = (t: string, texto?: string) => `https://wa.me/${comDdi(t)}${texto ? `?text=${encodeURIComponent(texto)}` : ""}`;
 
-export const faviconDe = (m: Marca) => m.favicon || "/api/marca/icone";
-export const previaDe = (m: Marca) => m.previa || "/api/marca/previa";
+export const faviconDe = (m: Marca) => m.favicon || "/marca/favicon.png";
+export const previaDe = (m: Marca) => m.previa || "/marca/previa.jpg";
 export const textoLegal = (m: Marca) => m.rodape.textoLegal.replaceAll("{ano}", String(new Date().getFullYear())).replaceAll("{nome}", m.nome);
 
 const ICONES_REDES = {

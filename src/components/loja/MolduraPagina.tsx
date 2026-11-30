@@ -9,6 +9,7 @@ import {
   salvarCarrinhoLocal,
 } from "@/lib/carrinho-cliente";
 import type { Vitrine } from "@/lib/loja-dados";
+import { buscarLoja } from "@/lib/loja-viva";
 import type { LinhaCarrinho } from "@/lib/loja-tipos";
 import { Cabecalho } from "./Cabecalho";
 import { Rodape } from "./Rodape";
@@ -24,11 +25,8 @@ export function MolduraPagina({ children, inicial }: { children: ReactNode | ((v
   }, []);
 
   useEffect(() => {
-    if (!inicial)
-      fetch("/api/loja", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => d && setV(d))
-        .catch(() => {});
+    // Sempre troca os dados do build pelos dados ao vivo do servidor
+    buscarLoja().then((d) => d && setV(d));
     recarregarCarrinho();
     window.addEventListener(EVENTO_CARRINHO, recarregarCarrinho);
     window.addEventListener("storage", recarregarCarrinho);

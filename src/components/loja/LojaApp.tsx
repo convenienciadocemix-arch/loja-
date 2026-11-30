@@ -1,11 +1,13 @@
 "use client";
 
+import { QrPix } from "./QrPix";
 import Link from "next/link";
 import { Trilho } from "@/components/loja/Trilho";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EVENTO_CARRINHO, resolverItensCarrinho, salvarCarrinhoLocal } from "@/lib/carrinho-cliente";
 import { brl, type Calculo, emPromocao, type LinhaCarrinho, precoAtual, soDigitos, ufDoCep } from "@/lib/loja-tipos";
 import type { Vitrine } from "@/lib/loja-dados";
+import { buscarLoja } from "@/lib/loja-viva";
 import { linkAmigavel, urlProduto } from "@/lib/urls";
 import { Cabecalho } from "./Cabecalho";
 import { useMarca } from "./MarcaContexto";
@@ -65,11 +67,8 @@ export function LojaApp({ inicial }: { inicial?: Vitrine }) {
   const [acompanhar, setAcompanhar] = useState<Resultado | null>(null);
 
   useEffect(() => {
-    if (!inicial)
-      fetch("/api/loja", { cache: "no-store" })
-        .then((r) => r.json())
-        .then(setV)
-        .catch(() => setErroCarga(true));
+    // Sempre troca os dados do build pelos dados ao vivo do servidor
+    buscarLoja().then((d) => (d ? setV(d) : !inicial && setErroCarga(true)));
     queueMicrotask(() => {
       try {
         setLinhas(JSON.parse(localStorage.getItem(CHAVE) ?? "[]"));
@@ -664,7 +663,7 @@ function Pronto({ r, texto }: { r: Resultado; texto: string }) {
       {r.pix && (
         <div className="lj-pix">
           <h3>Pague com Pix</h3>
-          <img src={r.pix.qr} alt="QR Code do Pix" width={220} height={220} />
+          <QrPix codigo={r.pix.codigo} tamanho={220} />
           <label className="lj-campo largo">
             <span>Pix copia e cola</span>
             <textarea readOnly rows={3} value={r.pix.codigo} onFocus={(e) => e.currentTarget.select()} />
@@ -749,7 +748,7 @@ function Acompanhar({ r, fechar }: { r: Resultado; fechar: () => void }) {
       {r.pix && (
         <details>
           <summary>Pagar com Pix</summary>
-          <img src={r.pix.qr} alt="QR Code do Pix" width={200} height={200} />
+          <QrPix codigo={r.pix.codigo} tamanho={200} />
           <textarea readOnly rows={3} value={r.pix.codigo} className="w-full" />
         </details>
       )}

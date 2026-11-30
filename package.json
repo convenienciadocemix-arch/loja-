@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3001",
-    "build": "next build --webpack",
-    "start": "next start",
-    "local": "next start -p 3001",
+    "build": "next build --webpack && node scripts/achatar-segmentos.mjs",
+    "pacote": "node scripts/pacote-hostinger.mjs",
+    "hostinger": "npm run build && npm run pacote",
     "marca": "node scripts/marca.mjs",
     "exportar": "node scripts/exportar.mjs",
     "novo-cliente": "node scripts/novo-cliente.mjs"

@@ -1,5 +1,6 @@
 "use client";
 
+import { QrPix } from "./QrPix";
 import Link from "next/link";
 import { urlProduto } from "@/lib/urls";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -581,7 +582,7 @@ export function CarrinhoApp() {
                 <IconePix tamanho={22} />
                 Pague com Pix
               </strong>
-              <img src={resultado.pix.qr} alt="QR Code do Pix" width={210} height={210} className="cr-pix-qr" />
+              <QrPix codigo={resultado.pix.codigo} tamanho={210} className="cr-pix-qr" />
               {resultado.pix.chave && (
                 <p className="cr-pix-meta">
                   Chave Pix: <strong>{resultado.pix.chave}</strong>
@@ -1320,7 +1321,7 @@ export function CarrinhoApp() {
                   ) : (
                     <div className="cr-pix-checkout-res">
                       <div className="cr-pix-checkout-grid">
-                        <img src={pixGerado.qr} alt="QR Code do Pix" width={180} height={180} className="cr-pix-qr" />
+                        <QrPix codigo={pixGerado.codigo} tamanho={180} className="cr-pix-qr" />
                         <div className="cr-pix-checkout-dados">
                           <p className="cr-pix-meta">
                             Valor com {pixPercEfetivo}% de desconto: <strong>{brl(pixGerado.valor)}</strong>

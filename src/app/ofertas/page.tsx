@@ -5,9 +5,8 @@ import "../vitrine.css";
 import "../conta/conta.css";
 import "../produtos/produtos.css";
 import { ProdutosApp } from "@/components/loja/ProdutosApp";
-import { vitrinePublica } from "@/lib/vitrine-servidor";
+import { vitrinePublica } from "@/lib/loja-dados";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Ofertas",
   description: "Produtos da loja com preço promocional e desconto por tempo limitado.",

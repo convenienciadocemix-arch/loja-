@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { LojaApp } from "@/components/loja/LojaApp";
 import { Rodape } from "@/components/loja/Rodape";
-import { vitrinePublica } from "@/lib/vitrine-servidor";
+import { vitrinePublica } from "@/lib/loja-dados";
 import "./loja.css";
 import "./vitrine.css";
 import "./cabecalho.css";
 
-export const dynamic = "force-dynamic";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** Página inicial: a vitrine chega pronta do servidor (seções editáveis no painel) e o rodapé. */
@@ -15,7 +14,7 @@ export default async function LojaPage() {
   return (
     <>
       <LojaApp inicial={v} />
-      <Rodape v={v} />
+      <Rodape />
     </>
   );
 }

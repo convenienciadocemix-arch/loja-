@@ -28,3 +28,7 @@ export function linkAmigavel(link?: string | null): string {
   if (h.startsWith("cat-")) return urlCategoria(h.slice(4));
   return urlProduto(h);
 }
+
+/** Texto padrão da página de categoria (quando a categoria não tem descrição própria). */
+export const textoCategoria = (nome: string, descricao: string | undefined, qtd: number) =>
+  descricao?.trim() || `${qtd} ${qtd === 1 ? "opção" : "opções"} de ${nome.toLowerCase()} na Doce Mix, com retirada na loja, entrega em Francisco Morato e pagamento por Pix.`;

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { EVENTO_CARRINHO, lerCarrinhoLocal, salvarCarrinhoLocal } from "@/lib/carrinho-cliente";
 import type { Vitrine } from "@/lib/loja-dados";
 import { emPromocao, type LinhaCarrinho, precoAtual } from "@/lib/loja-tipos";
+import { textoCategoria, urlCategoria } from "@/lib/urls";
 import { Cartao } from "./LojaApp";
 import { MolduraPagina } from "./MolduraPagina";
 import { CartaoBanner } from "./SecoesLoja";
@@ -33,9 +34,44 @@ export type Recorte = { titulo: string; texto?: string; cat?: string; promo?: bo
  * Vitrine completa com filtros à esquerda (categorias, preço, disponibilidade) e ordenação.
  * Serve /produtos e as páginas de recorte (/categoria/…, /ofertas, /mais-vendidos), que já chegam filtradas do servidor.
  */
-export function ProdutosApp({ inicial, recorte }: { inicial: Vitrine; recorte?: Recorte }) {
-  return <MolduraPagina inicial={inicial}>{(v) => <Catalogo v={v ?? inicial} recorte={recorte ?? { titulo: "Produtos" }} />}</MolduraPagina>;
+export function ProdutosApp({ inicial, recorte, categoria }: { inicial: Vitrine; recorte?: Recorte; categoria?: string }) {
+  const [slugCat, setSlugCat] = useState(categoria);
+  const [busca, setBusca] = useState(recorte?.busca);
+  // Busca (?busca=) e categoria vêm do endereço, no navegador (as páginas são estáticas)
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    const b = q.get("busca");
+    if (b) setBusca(b.slice(0, 80));
+    const c = q.get("cat");
+    if (c && !categoria) location.replace(urlCategoria(c));
+    if (categoria === "_") {
+      const m = location.pathname.match(/\/categoria\/([^/]+)/);
+      if (m) setSlugCat(decodeURIComponent(m[1]));
+    }
+  }, [categoria]);
+  return (
+    <MolduraPagina inicial={inicial}>
+      {(v) => {
+        const vv = v ?? inicial;
+        let r: Recorte = recorte ?? { titulo: "Produtos" };
+        if (slugCat) {
+          const c = vv.categorias.find((x) => x.slug === slugCat || x.id === slugCat);
+          const qtd = c ? vv.produtos.filter((p) => p.categorias.includes(c.id)).length : 0;
+          if (!c || !qtd)
+            return (
+              <section style={{ padding: "60px 16px", textAlign: "center" }}>
+                {slugCat === "_" ? <p>Carregando…</p> : <h1>Categoria não encontrada</h1>}
+              </section>
+            );
+          r = { titulo: c.nome, texto: textoCategoria(c.nome, c.descricao, qtd), cat: c.id };
+        }
+        if (busca) r = { ...r, busca };
+        return <Catalogo key={`${r.cat ?? ""}|${r.busca ?? ""}`} v={vv} recorte={r} />;
+      }}
+    </MolduraPagina>
+  );
 }
+
 
 function Catalogo({ v, recorte }: { v: Vitrine; recorte: Recorte }) {
   const [cats, setCats] = useState<string[]>(recorte.cat ? [recorte.cat] : []);

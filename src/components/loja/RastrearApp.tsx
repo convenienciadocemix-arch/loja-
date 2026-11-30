@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   detectarTransportadora,
+  montarRastreio,
+  type PedidoResumoRastreio,
   type EventoRastreio,
   type ResultadoRastreio,
   TRANSPORTADORAS_SUPORTADAS,
@@ -51,7 +53,7 @@ export function RastrearApp() {
       const r = await fetch(`/api/rastrear?codigo=${encodeURIComponent(q)}`, { cache: "no-store" });
       const j = await r.json();
       if (!r.ok) setErro(j.erro ?? "Não foi possível consultar este código.");
-      else setResultado(j as ResultadoRastreio);
+      else setResultado(montarRastreio(q, (j as { pedido?: PedidoResumoRastreio }).pedido));
     } catch {
       setErro("Erro de conexão ao consultar o rastreamento. Tente novamente.");
     } finally {

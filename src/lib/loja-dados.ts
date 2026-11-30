@@ -1,37 +1,23 @@
-import "server-only";
-import { createHash, randomBytes } from "node:crypto";
-import { readFile, rename, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { cache } from "react";
-import { pastaDados } from "@/lib/dados";
+import { createHash } from "node:crypto";
 import { PRODUTOS as INICIAIS } from "@/lib/catalogo-inicial";
-import { cotarFrenet } from "@/lib/frenet";
 import { MARCA_PADRAO, type Marca } from "@/lib/marca";
 import VITRINE_PADRAO from "@/modelo/vitrine-padrao.json";
 import {
   type BannerPromo,
-  calcular,
-  type Calculo,
   type ConfigLoja,
-  cpfValido,
   type DadosLoja,
   DESCONTO_COMPRA_MINIMO,
   DESCONTO_COMPRA_PCT,
   DESCONTO_PIX_PADRAO,
-  type LinhaCarrinho,
-  type Pedido,
   type Produto,
   type Secao,
   slugify,
-  soDigitos,
-  STATUS_PEDIDO,
-  type StatusPedido,
-  ufDoCep,
 } from "@/lib/loja-tipos";
 
 /**
- * Dados da loja (produtos, pedidos, cupons e configurações), guardados em disco na mesma pasta
- * (pasta loja-dados ou DADOS_DIR), fora da pasta do site: sobrevivem às novas publicações.
+ * Dados padrão da loja (configuração, vitrine e catálogo inicial), usados na geração estática das páginas.
+ * Os dados de verdade (produtos, pedidos, clientes) ficam no servidor PHP (public/api), que parte deste
+ * mesmo padrão: o build grava /loja-inicial.json (src/app/loja-inicial.json/route.ts) e o PHP o lê.
  */
 
 /* ---------- configuração padrão ---------- */
@@ -181,59 +167,22 @@ function catalogoExemplo(): Pick<DadosLoja, "produtos" | "categorias"> {
   return { produtos, categorias };
 }
 
-function dadosIniciais(): DadosLoja {
+export function dadosIniciais(): DadosLoja {
   return { ...catalogoExemplo(), tags: [], pedidos: [], cupons: [], config: configPadrao() };
 }
 
-/* ---------- leitura e gravação ---------- */
+/* ---------- leitura (geração estática) ---------- */
 
-const arquivo = () => path.join(pastaDados(), "loja.json");
-
-/** Junta a configuração guardada com a padrão (campos novos ganham o valor padrão). */
-function mesclar<T>(padrao: T, salvo: unknown): T {
-  if (Array.isArray(padrao) || typeof padrao !== "object" || padrao === null) return (salvo ?? padrao) as T;
-  const s = (salvo ?? {}) as Record<string, unknown>;
-  const r: Record<string, unknown> = { ...(padrao as Record<string, unknown>) };
-  for (const k of Object.keys(s)) r[k] = k in r ? mesclar(r[k], s[k]) : s[k];
-  return r as T;
-}
-
-/** Ajustes de dados que rodam uma vez só em lojas já existentes (cada um com um nome único em d.migracoes). */
-function migrar(d: DadosLoja): DadosLoja {
-  const feitas = new Set(d.migracoes ?? []);
-  d.migracoes = [...feitas];
-  return d;
-}
-
+/** Na geração estática as páginas saem com os dados padrão; no navegador elas buscam os dados ao vivo em /api/loja. */
 export async function lerLoja(): Promise<DadosLoja> {
-  try {
-    const d = JSON.parse(await readFile(arquivo(), "utf-8")) as Partial<DadosLoja>;
-    // loja.json criado só com a configuração (pelo comando npm run marca): mantém o catálogo de exemplo
-    const exemplo = d.produtos === undefined ? catalogoExemplo() : null;
-    return migrar({ produtos: d.produtos ?? exemplo!.produtos, categorias: d.categorias ?? exemplo?.categorias ?? [], tags: d.tags ?? [], pedidos: d.pedidos ?? [], cupons: d.cupons ?? [], config: mesclar(configPadrao(), d.config), inscritos: d.inscritos ?? [], migracoes: d.migracoes });
-  } catch {
-    return migrar(dadosIniciais());
-  }
+  return dadosIniciais();
 }
 
-let fila: Promise<unknown> = Promise.resolve();
-export function salvarLoja<R>(mudar: (d: DadosLoja) => R | Promise<R>): Promise<{ d: DadosLoja; r: R }> {
-  const tarefa = fila.then(async () => {
-    const d = await lerLoja();
-    const r = await mudar(d);
-    const tmp = `${arquivo()}.${process.pid}.tmp`;
-    await writeFile(tmp, JSON.stringify(d));
-    await rename(tmp, arquivo());
-    return { d, r };
-  });
-  fila = tarefa.catch(() => {});
-  return tarefa;
+export async function lerMarca(): Promise<Marca> {
+  return (await lerLoja()).config.marca;
 }
 
-export const novoIdLoja = () => randomBytes(6).toString("hex");
-
-/** Marca da loja (nome, logos, contatos, redes e rodapé), lida uma vez por requisição. */
-export const lerMarca = cache(async (): Promise<Marca> => (await lerLoja()).config.marca);
+export const vitrinePublica = async () => vitrine(await lerLoja());
 
 /* ---------- o que a loja pública pode ver ---------- */
 
@@ -313,121 +262,3 @@ export function vitrine(d: DadosLoja) {
   };
 }
 export type Vitrine = ReturnType<typeof vitrine>;
-
-/* ---------- pedidos ---------- */
-
-export type NovoPedido = {
-  linhas: LinhaCarrinho[];
-  cupom?: string;
-  freteId?: string;
-  pagamento: string;
-  cliente: { nome: string; email: string; telefone: string; cpf?: string };
-  entrega: Pedido["entrega"];
-  observacao?: string;
-};
-
-/** Calcula o pedido completo no servidor, incluindo cotação em tempo real pela Frenet e Correios (PAC e SEDEX). */
-export async function calcularComFrete(
-  d: Pick<DadosLoja, "produtos" | "cupons" | "config" | "pedidos">,
-  linhas: LinhaCarrinho[],
-  opc: { cupom?: string; cep?: string; freteId?: string; email?: string; pagamento?: string },
-): Promise<Calculo> {
-  const base = calcular(d, linhas, { ...opc, cep: undefined });
-  const cepDigitos = opc.cep ? soDigitos(opc.cep) : "";
-  if (cepDigitos.length !== 8 || d.config.frete.frenet?.ativo === false) {
-    return calcular(d, linhas, opc);
-  }
-  const uf = ufDoCep(cepDigitos);
-  if (!uf || (d.config.geral.vendaPara === "estados" && !d.config.geral.estadosVenda.includes(uf))) {
-    return calcular(d, linhas, opc);
-  }
-  const fr = await cotarFrenet(d, base.itens, cepDigitos);
-  return calcular(d, linhas, opc, { opcoesFrete: fr.opcoes, erroFrete: fr.erro });
-}
-
-/** Cria o pedido com os preços do servidor, baixa o estoque e conta o uso do cupom. */
-export async function criarPedido(n: NovoPedido) {
-  return salvarLoja(async (d) => {
-    const cfg = d.config;
-    if (!cfg.geral.lojaAberta) throw new Error("A loja está fechada no momento.");
-    if ((cfg.contas.exigirCpf || n.cliente.cpf?.trim()) && !cpfValido(n.cliente.cpf)) {
-      throw new Error("CPF inválido. Informe um CPF verdadeiro com 11 dígitos.");
-    }
-    const pg = vitrine(d).config.pagamentos.find((p) => p.id === n.pagamento);
-    if (!pg) throw new Error("Escolha uma forma de pagamento.");
-    const c = await calcularComFrete(d, n.linhas, { cupom: n.cupom, cep: n.entrega?.cep, freteId: n.freteId, email: n.cliente.email, pagamento: n.pagamento });
-    const itens = c.itens.filter((i) => i.qtd > 0 && i.erro !== "Esgotado");
-    if (!itens.length) throw new Error("O carrinho está vazio ou os produtos esgotaram.");
-    if (n.cupom && c.erroCupom) throw new Error(c.erroCupom);
-    if (cfg.frete.exigirEndereco && !n.entrega) throw new Error("Informe o endereço de entrega.");
-    if (n.entrega && c.erro) throw new Error(c.erro);
-    if (pg.soRetirada && c.frete && !/retirad/i.test(c.frete.nome) && c.frete.valor > 0) throw new Error("Pagar na retirada vale só para retirada na loja.");
-
-    const agora = new Date().toISOString();
-    const numero = Math.max(cfg.avancado.proximoNumero, ...d.pedidos.map((p) => p.numero + 1));
-    cfg.avancado.proximoNumero = numero + 1;
-    const pedido: Pedido = {
-      id: novoIdLoja(),
-      numero,
-      chave: randomBytes(9).toString("base64url"),
-      criado: agora,
-      alterado: agora,
-      status: n.pagamento === "whatsapp" || n.pagamento === "entrega" ? "aguardando" : "pendente",
-      cliente: { nome: n.cliente.nome.trim(), email: n.cliente.email.trim().toLowerCase(), telefone: n.cliente.telefone.trim(), cpf: n.cliente.cpf?.trim() || undefined },
-      entrega: n.entrega,
-      itens: itens.map(({ erro: _e, ...i }) => i),
-      subtotal: c.subtotal,
-      desconto: c.desconto,
-      cupons: c.cuponsAplicados,
-      frete: c.frete,
-      total: c.total,
-      temSobConsulta: c.temSobConsulta,
-      pagamento: { metodo: pg.id, nome: pg.titulo },
-      observacao: n.observacao?.trim() || undefined,
-      notas: [{ id: novoIdLoja(), texto: "Pedido feito na loja virtual.", em: agora, paraCliente: false, autor: "sistema" }],
-      estoqueBaixado: false,
-    };
-    baixarEstoque(d, pedido, -1);
-    for (const codigo of c.cuponsAplicados) {
-      const cp = d.cupons.find((x) => x.codigo === codigo);
-      if (cp) {
-        cp.usos++;
-        cp.usadoPor.push(pedido.cliente.email);
-      }
-    }
-    d.pedidos.unshift(pedido);
-    return pedido;
-  });
-}
-
-/** Baixa (sinal -1) ou devolve (+1) o estoque e as vendas do pedido. */
-export function baixarEstoque(d: DadosLoja, p: Pedido, sinal: 1 | -1) {
-  if (sinal === -1 && p.estoqueBaixado) return;
-  if (sinal === 1 && !p.estoqueBaixado) return;
-  for (const i of p.itens) {
-    const prod = d.produtos.find((x) => x.id === i.produtoId);
-    if (!prod) continue;
-    prod.vendas = Math.max(0, (prod.vendas ?? 0) - sinal * i.qtd);
-    const v = i.variacaoId ? prod.variacoes.find((x) => x.id === i.variacaoId) : undefined;
-    if (v && v.estoque !== undefined && v.estoque !== null) v.estoque += sinal * i.qtd;
-    else if (prod.gerenciarEstoque) {
-      prod.estoque = (prod.estoque ?? 0) + sinal * i.qtd;
-      prod.situacao = prod.estoque > d.config.produtos.estoqueEsgotado ? "em-estoque" : prod.permitirEncomenda ? "encomenda" : "esgotado";
-    }
-  }
-  p.estoqueBaixado = sinal === -1;
-}
-
-/** Status que devolvem o estoque ao entrar neles. */
-export const DEVOLVE_ESTOQUE: StatusPedido[] = ["cancelado", "reembolsado", "falhou"];
-
-export function mudarStatus(d: DadosLoja, p: Pedido, status: StatusPedido) {
-  if (p.status === status) return;
-  const antes = p.status;
-  p.status = status;
-  p.alterado = new Date().toISOString();
-  if (DEVOLVE_ESTOQUE.includes(status)) baixarEstoque(d, p, 1);
-  else baixarEstoque(d, p, -1);
-  if ((status === "processando" || status === "concluido") && !p.pagamento.pagoEm) p.pagamento.pagoEm = p.alterado;
-  p.notas.unshift({ id: novoIdLoja(), texto: `Status: ${STATUS_PEDIDO[antes].nome} → ${STATUS_PEDIDO[status].nome}.`, em: p.alterado, paraCliente: false, autor: "sistema" });
-}

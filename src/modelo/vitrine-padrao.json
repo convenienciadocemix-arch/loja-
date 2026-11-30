@@ -35,6 +35,16 @@
           "cor": "vinho"
         },
         {
+          "id": "sg",
+          "selo": "Gelinho",
+          "titulo": "Gelinho a R$ 1,00 em 7 sabores",
+          "texto": "Uva, maracujá, limão, tutti-frutti, abacaxi, menta e groselha.",
+          "botao": "Ver gelinhos",
+          "link": "/categoria/gelinho",
+          "imagem": "/produtos/gelinho/gelinhos-todos.png",
+          "cor": "creme"
+        },
+        {
           "id": "s1",
           "selo": "Conveniência Doce Mix",
           "titulo": "Aqui tem sabor em todos os momentos!",
@@ -47,21 +57,21 @@
         {
           "id": "s2",
           "selo": "Gelado e cremoso",
-          "titulo": "Açaí e sorvetes do jeito que você gosta",
-          "texto": "Monte seu açaí com os complementos favoritos ou escolha seu picolé.",
-          "botao": "Ver açaí",
-          "link": "/categoria/acai",
-          "imagem": "/marca/banner-sobremesas.webp",
-          "cor": "creme"
+          "titulo": "Açaí, picolés e sorvete de massa por quilo",
+          "texto": "Açaí no copo, picolés de fruta e sorvete de massa em vários sabores.",
+          "botao": "Ver sorvetes",
+          "link": "/categoria/sorvetes",
+          "imagem": "/produtos/conveniencia/acai-frooty-500ml.webp",
+          "cor": "nevoa"
         },
         {
           "id": "s3",
           "selo": "Para presentear",
-          "titulo": "Cestas e presentes cheios de doces",
-          "texto": "Peça pelo WhatsApp e a gente monta com carinho.",
-          "botao": "Ver presentes",
-          "link": "/categoria/presentes",
-          "imagem": "/produtos/presente.svg",
+          "titulo": "Caixas de bombom Nestlé, Lacta e Garoto",
+          "texto": "O presente certo para qualquer ocasião.",
+          "botao": "Ver bombons",
+          "link": "/categoria/bombons",
+          "imagem": "/produtos/conveniencia/bombom-lacta-favoritos-250g.webp",
           "cor": "vinho"
         }
       ],
@@ -77,12 +87,12 @@
         },
         {
           "id": "l2",
-          "selo": "Fofura Mix",
-          "titulo": "Os 4 sabores num pacote só",
+          "selo": "Bem gelada",
+          "titulo": "Coca-Cola 2 litros por R$ 11,99",
           "botao": "Comprar",
-          "link": "/produto/fofura-mix-90g",
-          "imagem": "/produtos/fofura/fofura-mix-90g.webp",
-          "cor": "nevoa"
+          "link": "/produto/coca-cola-2l",
+          "imagem": "/produtos/conveniencia/coca-cola-2l.webp",
+          "cor": "azul"
         }
       ]
     },
@@ -138,10 +148,10 @@
       "banner": {
         "id": "ba",
         "selo": "Mais pedido",
-        "titulo": "Açaí 500 ml com complementos",
+        "titulo": "Açaí Frooty cremoso 500 ml",
         "botao": "Pedir agora",
-        "link": "/produto/acai-500ml",
-        "imagem": "/produtos/acai.svg",
+        "link": "/produto/acai-frooty-500ml",
+        "imagem": "/produtos/conveniencia/acai-frooty-500ml.webp",
         "cor": "nevoa"
       }
     },
@@ -207,12 +217,12 @@
       "texto": "",
       "banner": {
         "id": "bc",
-        "selo": "Doce Mix",
-        "titulo": "Chocolates, balas e chicletes",
-        "botao": "Ver todos",
-        "link": "/produtos",
-        "imagem": "/produtos/pirulito.svg",
-        "cor": "vinho"
+        "selo": "Doces de infância",
+        "titulo": "Gibi, pé de moleque, suspiro e maria mole",
+        "botao": "Ver doces",
+        "link": "/categoria/doces-caseiros",
+        "imagem": "/produtos/conveniencia/gibi-doce-de-amendoim.webp",
+        "cor": "ouro"
       }
     },
     {
@@ -258,12 +268,12 @@
     },
     {
       "id": "lp2",
-      "selo": "Açaí",
-      "titulo": "Monte o seu açaí",
-      "botao": "Ver açaí",
-      "link": "/categoria/acai",
-      "imagem": "/produtos/acai.svg",
-      "cor": "nevoa"
+      "selo": "Chocolates",
+      "titulo": "Chokito, Prestígio e Suflair",
+      "botao": "Ver chocolates",
+      "link": "/categoria/chocolates",
+      "imagem": "/produtos/conveniencia/chokito-32g.webp",
+      "cor": "ouro"
     }
   ]
 }

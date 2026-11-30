@@ -378,7 +378,7 @@ function CartaoEntrega() {
   return (
     <div className="pd-entrega">
       <span className="pd-entrega-selo">Jd. São João</span>
-      <img src="/banners/entrega-brasil.webp" alt="Van de entrega sobre o mapa do Brasil, cercada de caixas" loading="lazy" />
+      <img src="/banners/produtos-doce-mix.webp" alt="Produtos da Conveniência Doce Mix: Coca-Cola, Fofura, Torcida, bombons, açaí e chocolates" loading="lazy" />
       <b className="pd-entrega-titulo">
         Entregamos em <em>Francisco Morato</em>
       </b>

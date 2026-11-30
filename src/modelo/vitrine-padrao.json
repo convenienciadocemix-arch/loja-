@@ -20,7 +20,7 @@
           "titulo": "Chegou Fofura em 6 sabores!",
           "texto": "Queijo, presunto, churrasco, cebola, requeijão e mix, em 47 g e 90 g. A partir de R$ 3,59.",
           "botao": "Ver Fofura",
-          "link": "/categoria/fofura",
+          "link": "/produtos?busca=Fofura",
           "imagem": "/produtos/fofura/fofura-mix-90g.webp",
           "cor": "creme"
         },
@@ -30,7 +30,7 @@
           "titulo": "Salgadinhos 70 g por R$ 2,30",
           "texto": "Cebola, queijo e presunto. E o Bacon 70 g por R$ 4,00.",
           "botao": "Ver Roma Lovers",
-          "link": "/categoria/roma-lovers",
+          "link": "/produtos?busca=Roma Lovers",
           "imagem": "/produtos/romanato/roma-lovers-queijo-70g.webp",
           "cor": "vinho"
         },
@@ -40,7 +40,7 @@
           "titulo": "Gelinho a R$ 1,00 em 7 sabores",
           "texto": "Uva, maracujá, limão, tutti-frutti, abacaxi, menta e groselha.",
           "botao": "Ver gelinhos",
-          "link": "/categoria/gelinho",
+          "link": "/produtos?busca=Gelinho",
           "imagem": "/produtos/gelinho/gelinhos-todos.png",
           "cor": "creme"
         },
@@ -48,10 +48,10 @@
           "id": "s1",
           "selo": "Conveniência Doce Mix",
           "titulo": "Aqui tem sabor em todos os momentos!",
-          "texto": "Doces, chocolates, sorvetes, açaí, salgadinhos e bebidas geladas no Jardim São João.",
+          "texto": "Sorvetes, doces, balas, bebidas, chocolates, salgadinhos, chicletes, pipocas e mercearia no Jardim São João.",
           "botao": "Ver produtos",
           "link": "/produtos",
-          "imagem": "/marca/logo.png",
+          "imagem": "/banners/produtos-doce-mix.webp",
           "cor": "nevoa"
         },
         {
@@ -70,7 +70,7 @@
           "titulo": "Caixas de bombom Nestlé, Lacta e Garoto",
           "texto": "O presente certo para qualquer ocasião.",
           "botao": "Ver bombons",
-          "link": "/categoria/bombons",
+          "link": "/produtos?busca=bombom",
           "imagem": "/produtos/conveniencia/bombom-lacta-favoritos-250g.webp",
           "cor": "vinho"
         }
@@ -114,17 +114,17 @@
           "selo": "Torcida",
           "titulo": "10 sabores por R$ 3,50",
           "botao": "Comprar",
-          "link": "/categoria/torcida",
+          "link": "/produtos?busca=Torcida",
           "imagem": "/produtos/torcida/torcida-pimenta-mexicana-35g.webp",
           "cor": "navy"
         },
         {
           "id": "b2",
-          "selo": "Salgadinhos",
-          "titulo": "Petiscos crocantes",
+          "selo": "Pipocas",
+          "titulo": "Pipoca doce, salgada e de chocolate",
           "botao": "Comprar",
-          "link": "/categoria/salgadinhos",
-          "imagem": "/produtos/keleck/salgadinho-keleck-queijo-70g.webp",
+          "link": "/categoria/pipocas",
+          "imagem": "/produtos/conveniencia/pipoca-yoki-chocolate-100g.webp",
           "cor": "azul"
         },
         {
@@ -220,7 +220,7 @@
         "selo": "Doces de infância",
         "titulo": "Gibi, pé de moleque, suspiro e maria mole",
         "botao": "Ver doces",
-        "link": "/categoria/doces-caseiros",
+        "link": "/categoria/doces",
         "imagem": "/produtos/conveniencia/gibi-doce-de-amendoim.webp",
         "cor": "ouro"
       }
@@ -262,7 +262,7 @@
       "selo": "Fofura",
       "titulo": "Todos os sabores Fofura",
       "botao": "Ver Fofura",
-      "link": "/categoria/fofura",
+      "link": "/produtos?busca=Fofura",
       "imagem": "/produtos/fofura/fofura-cebola-90g.webp",
       "cor": "creme"
     },

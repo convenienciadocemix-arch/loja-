@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { PRODUTOS as INICIAIS } from "@/lib/catalogo-inicial";
+import { CATEGORIAS, PRODUTOS as INICIAIS } from "@/lib/catalogo-inicial";
 import { MARCA_PADRAO, type Marca } from "@/lib/marca";
 import VITRINE_PADRAO from "@/modelo/vitrine-padrao.json";
 import {
@@ -135,7 +135,8 @@ export function secoesPadrao(): Secao[] {
 /** Categorias e produtos de exemplo (src/lib/catalogo-inicial.ts), só enquanto a loja não tem catálogo salvo. */
 function catalogoExemplo(): Pick<DadosLoja, "produtos" | "categorias"> {
   const agora = new Date().toISOString();
-  const nomes = [...new Set(INICIAIS.map((p) => p.categoria))];
+  const usadas = new Set(INICIAIS.map((p) => p.categoria));
+  const nomes = [...CATEGORIAS.filter((c) => usadas.has(c)), ...[...usadas].filter((c) => !CATEGORIAS.includes(c))];
   const categorias = nomes.map((nome, i) => ({ id: slugify(nome), nome, slug: slugify(nome), descricao: "", ordem: i }));
   // Código fixo por produto (do endereço), para o carrinho reconhecer os produtos antes da primeira gravação
   const produtos: Produto[] = INICIAIS.map((p, i) => ({

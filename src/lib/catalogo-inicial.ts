@@ -21,10 +21,29 @@ export type Produto = {
   destaque?: boolean;
 };
 
-export const PRODUTOS: Produto[] = [
+/** As 10 categorias da loja, na ordem do menu. */
+export const CATEGORIAS = ["Sorvetes", "Doces", "Balas", "Bebidas", "Chocolates", "Salgadinhos", "Pastilhas", "Chicletes", "Mercearia", "Pipocas"];
+
+/** Categoria de origem de cada linha de produtos → categoria da loja. */
+const PARA: Record<string, string> = {
+  Açaí: "Sorvetes", Gelinho: "Sorvetes", Sorvetes: "Sorvetes",
+  "Doces caseiros": "Doces", "Doce de leite": "Doces",
+  "Balas e doces": "Balas",
+  Bombons: "Chocolates", Chocolates: "Chocolates",
+  Bebidas: "Bebidas",
+  Fofura: "Salgadinhos", Torcida: "Salgadinhos", "Roma Lovers": "Salgadinhos", Salgadinhos: "Salgadinhos", "Snacks de trigo": "Salgadinhos",
+  Batatas: "Salgadinhos", Pururucas: "Salgadinhos", "Snacks proteicos": "Salgadinhos", Amendoins: "Salgadinhos", "Castanhas e tortilhas": "Salgadinhos",
+  Chicletes: "Chicletes", Pipocas: "Pipocas",
+  Biscoitos: "Mercearia", Lámen: "Mercearia",
+};
+const categoriaDa = (p: Produto) => (p.slug.startsWith("mentos-") ? "Pastilhas" : PARA[p.categoria] ?? "Mercearia");
+
+const TODOS: Produto[] = [
   ...PRODUTOS_CONVENIENCIA,
   ...PRODUTOS_FOFURA,
   ...PRODUTOS_TORCIDA,
   ...PRODUTOS_ROMANATO,
   ...PRODUTOS_KELECK,
 ];
+
+export const PRODUTOS: Produto[] = TODOS.map((p) => ({ ...p, categoria: categoriaDa(p) }));

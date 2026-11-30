@@ -1,5 +1,6 @@
 import { PRODUTOS_FOFURA } from "./catalogo-fofura";
 import { PRODUTOS_KELECK } from "./catalogo-keleck";
+import { PRODUTOS_TORCIDA } from "./catalogo-torcida";
 
 /**
  * Produtos de exemplo do modelo: aparecem só enquanto a loja não tem catálogo salvo, para mostrar
@@ -32,5 +33,6 @@ export const PRODUTOS: Produto[] = [
   { slug: "refrigerante-lata", nome: "Refrigerante lata 350 ml gelado", descricao: D("Refrigerante bem gelado."), preco: 600, categoria: "Bebidas", imagem: "/produtos/refrigerante.svg" },
   { slug: "cesta-presente", nome: "Cesta de doces para presente", descricao: "Cesta montada com chocolates, balas e mimos. Preço combinado pelo WhatsApp conforme os itens escolhidos.", preco: null, categoria: "Presentes", imagem: "/produtos/presente.svg" },
   ...PRODUTOS_FOFURA,
+  ...PRODUTOS_TORCIDA,
   ...PRODUTOS_KELECK,
 ];

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe8d1"/></radialGradient></defs><rect width="400" height="400" rx="40" fill="url(#g)"/><g transform="translate(200 205) scale(.9)" stroke-linejoin="round"><path d="M-100-150h200l-8 14 8 14v244l-8 14 8 14h-200l8-14-8-14v-244l8-14z" fill="#e67e22" stroke="#8e4708" stroke-width="7"/>
+<path d="M-92-118h184v26h-184z" fill="#fff" opacity=".25"/>
+<path d="M-88-70l176-22v52l-176 22z" fill="#fff" stroke="#8e4708" stroke-width="5"/>
+<text x="0" y="-42" transform="rotate(-7)" font-family="Arial Black,Arial" font-weight="900" font-size="34" fill="#e11d48" text-anchor="middle">TORCIDA</text>
+<rect x="-78" y="2" width="156" height="34" rx="17" fill="#012f8f"/>
+<text x="0" y="25" font-family="Arial Black,Arial" font-weight="900" font-size="20" fill="#fff" text-anchor="middle">PIZZA</text>
+<rect x="-80" y="74" width="60" height="16" rx="8" transform="rotate(20 -50 82)" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><rect x="-30" y="92" width="60" height="16" rx="8" transform="rotate(-30 0 100)" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><rect x="18" y="70" width="60" height="16" rx="8" transform="rotate(40 48 78)" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><rect x="-50" y="118" width="60" height="16" rx="8" transform="rotate(-10 -20 126)" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/><rect x="4" y="120" width="60" height="16" rx="8" transform="rotate(15 34 128)" fill="#ffd77a" stroke="#c98a1a" stroke-width="4"/>
+<text x="70" y="140" font-family="Arial" font-weight="700" font-size="18" fill="#fff" text-anchor="end">38g</text></g></svg>

@@ -1,0 +1,14 @@
+node_modules
+# Builds e arquivos gerados
+android/app/build
+android/build
+android/.gradle
+android/local.properties
+ios/App/build
+ios/App/Pods
+ios/DerivedData
+# NUNCA versionar a chave de assinatura nem as senhas
+*.jks
+*.keystore
+keystore.properties
+assinatura/

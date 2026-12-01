@@ -68,3 +68,7 @@
   .pp-fixa-btn:active { transform: scale(0.97); }
   @keyframes pp-fixa-sobe { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 }
+
+.pp-compartilhar { display: inline-flex; align-items: center; gap: 7px; margin: 2px 0 6px; padding: 7px 14px; border: 1px solid var(--linha); border-radius: 999px; background: #fff; color: var(--manto-2); font: 800 0.86rem var(--font-nunito); cursor: pointer; }
+.pp-compartilhar:hover { border-color: var(--manto-2); background: var(--nevoa); }
+.pp-compartilhar svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

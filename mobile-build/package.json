@@ -1,0 +1,30 @@
+{
+  "name": "doce-mix-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App Android e iOS da Conveniência Doce Mix (Capacitor), que abre a loja ao vivo com recursos nativos.",
+  "scripts": {
+    "assets": "capacitor-assets generate --iconBackgroundColor #ffffff --iconBackgroundColorDark #0b4fd1 --splashBackgroundColor #0b4fd1 --splashBackgroundColorDark #0b4fd1",
+    "sync": "cap sync",
+    "android:abrir": "cap open android",
+    "android:apk": "node scripts/android-build.mjs apk",
+    "android:aab": "node scripts/android-build.mjs aab",
+    "ios:abrir": "cap open ios",
+    "versao": "node scripts/versao.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/app-launcher": "^9.0.0",
+    "@capacitor/browser": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/share": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0"
+  }
+}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Lobster, Nunito, Poppins, Source_Serif_4 } from "next/font/google";
+import { AppNativo } from "@/components/loja/AppNativo";
 import { AvisoPrivacidade } from "@/components/loja/AvisoPrivacidade";
 import { MarcaProvider } from "@/components/loja/MarcaContexto";
 import { lerMarca } from "@/lib/loja-dados";
@@ -45,6 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <MarcaProvider marca={marca}>
           {children}
           <AvisoPrivacidade />
+          <AppNativo />
         </MarcaProvider>
       </body>
     </html>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CompraProduto, GaleriaProduto } from "@/components/loja/CompraProduto";
+import { BotaoCompartilhar } from "@/components/loja/Compartilhar";
 import { MolduraPagina } from "@/components/loja/MolduraPagina";
 import { Trilho } from "@/components/loja/Trilho";
 import type { Vitrine } from "@/lib/loja-dados";
@@ -77,6 +78,7 @@ function Conteudo({ v, slug, carregando }: { v: Vitrine; slug: string; carregand
             </Link>
           )}
           <h1>{p.nome}</h1>
+          <BotaoCompartilhar titulo={p.nome} texto={`${p.nome} na Conveniência Doce Mix`} />
           {p.descricaoCurta && <p className="pp-curta">{p.descricaoCurta}</p>}
           <CompraProduto p={p} lojaAberta={v.config.lojaAberta} pixDesconto={v.config.pixDesconto} />
           <ul className="pp-vantagens">

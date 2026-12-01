@@ -17,7 +17,8 @@ let iniciado = false;
 function iniciar() {
   if (iniciado || typeof window === "undefined") return;
   iniciado = true;
-  const standalone = matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  const nativo = !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
+  const standalone = nativo || matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
   estado = { ...estado, instalado: standalone, ios: /iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone };
   addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
@@ -28,7 +29,8 @@ function iniciar() {
     estado = { ...estado, convite: null, instalado: true };
     avisar();
   });
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
+  // Dentro do app nativo o próprio app cuida do offline; o service worker é só para o navegador
+  if (!nativo && "serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   }
   avisar();

@@ -265,3 +265,6 @@ h1, h2, h3, h4, .headline { font-family: var(--font-nunito); letter-spacing: -0.
   .zap-flutua:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -10px rgb(18 140 74 / 0.9); }
   .zap-flutua svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 }
+
+/* dentro do app nativo: sem convite de instalação nem WhatsApp flutuante (o app já é instalado) */
+.app-nativo .ia-aviso, .app-nativo .ia-cartao, .app-nativo .zap-flutua { display: none !important; }

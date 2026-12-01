@@ -305,3 +305,31 @@ textarea.la-input { resize: vertical; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) {
   .la-lado, .la-liga button, .la-liga button span { transition: none; }
 }
+
+/* ===== Financeiro ===== */
+.lf-abas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 4px; border: 1px solid var(--la-linha); border-radius: 12px; background: #eef2f8; }
+.lf-abas a { padding: 8px 12px; border-radius: 9px; color: var(--la-tinta-2); font: 800 0.86rem var(--font-nunito); text-decoration: none; }
+.lf-abas a:hover { background: #fff; color: var(--la-navy); }
+.lf-abas a[aria-current="page"] { background: var(--la-navy); color: #fff; }
+.lf-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.lf-barras li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 0.86rem; }
+.lf-barras span { color: var(--la-tinta-2); font-weight: 700; }
+.lf-barras i { display: block; height: 12px; border-radius: 999px; background: linear-gradient(90deg, #0b4fd1, #4d86f5); }
+.lf-barras b { font-variant-numeric: tabular-nums; }
+.lf-serie { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; min-height: 160px; }
+.lf-serie li { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 6px; min-width: 0; }
+.lf-serie span { font-size: 0.72rem; font-weight: 800; color: var(--la-tinta-3); text-transform: capitalize; }
+.lf-serie-col { display: flex; align-items: flex-end; justify-content: center; gap: 3px; width: 100%; height: 110px; }
+.lf-serie-col i { display: block; width: 12px; border-radius: 6px 6px 2px 2px; }
+.lf-serie-col i.fat { background: #0b4fd1; }
+.lf-serie-col i.custo { background: #fe8900; }
+.lf-serie small { font-size: 0.68rem; color: var(--la-tinta-3); text-align: center; }
+.lf-cats { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.lf-cat { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--la-linha); border-radius: 12px; background: #f8fafc; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s; }
+.lf-cat:hover { border-color: var(--la-navy); transform: translateY(-1px); }
+.lf-cat b { font-size: 0.9rem; }
+.lf-cat span { color: var(--la-navy); font: 800 0.78rem var(--font-nunito); }
+.lf-custo-total { margin: 4px 0 0; padding: 12px 14px; border-radius: 10px; background: #eef5ff; color: var(--la-navy); font-weight: 700; }
+.lf-custo-total b { font-size: 1.15rem; }
+.lf-resp { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.lf-resp li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }

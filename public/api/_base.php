@@ -226,6 +226,13 @@ function ler_loja()
         $d->inscritos = $d->inscritos ?? [];
         $d->config = mesclar($ini->config, $d->config ?? null);
     }
+    // Financeiro: começa vazio (sem despesas nem funcionários inventados)
+    if (!isset($d->financeiro) || !is_object($d->financeiro)) {
+        $d->financeiro = (object) ['despesas' => [], 'equipe' => []];
+    } else {
+        $d->financeiro->despesas = array_values((array) ($d->financeiro->despesas ?? []));
+        $d->financeiro->equipe = array_values((array) ($d->financeiro->equipe ?? []));
+    }
     // "Ofertas da semana" sem data: termina em 7 dias
     foreach ($d->config->aparencia->secoes as $s) {
         if (($s->tipo ?? '') === 'oferta' && empty($s->termina)) $s->termina = gmdate('Y-m-d', time() + 7 * 86400);

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { CATEGORIAS, PRODUTOS as INICIAIS, SEO_CATEGORIAS } from "@/lib/catalogo-inicial";
 import { MARCA_PADRAO, type Marca } from "@/lib/marca";
 import VITRINE_PADRAO from "@/modelo/vitrine-padrao.json";
+import { financeiroPadrao } from "@/lib/financeiro";
 import {
   type BannerPromo,
   type ConfigLoja,
@@ -170,7 +171,7 @@ function catalogoExemplo(): Pick<DadosLoja, "produtos" | "categorias"> {
 }
 
 export function dadosIniciais(): DadosLoja {
-  return { ...catalogoExemplo(), tags: [], pedidos: [], cupons: [], config: configPadrao() };
+  return { ...catalogoExemplo(), tags: [], pedidos: [], cupons: [], financeiro: financeiroPadrao(), config: configPadrao() };
 }
 
 /* ---------- leitura (geração estática) ---------- */

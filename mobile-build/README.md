@@ -74,10 +74,14 @@ Não use APK modificado, assinatura falsa nem truques para desativar o Play Prot
 
 O site já tem manifest, service worker, ícones e página offline. No Android o cliente pode instalar o PWA pelo navegador **ou** o APK nativo. No iPhone, “Adicionar à Tela de Início” pelo Safari.
 
-## O que falta / aprovação necessária
+## Situação da assinatura
 
-- [ ] Gerar a keystore de produção (você precisa aprovar e guardar as senhas).
-- [ ] Gerar o primeiro APK/AAB assinado e testar em aparelhos reais.
+A keystore de produção já foi gerada em `assinatura/doce-mix.jks` (fora do Git). A senha está só em `assinatura/keystore.properties` neste computador — faça backup seguro dos dois arquivos. Sem eles, não dá para atualizar o app na Play Store no futuro.
+
+## O que falta
+
+- [ ] Instalar Android Studio + SDK e rodar `npm run android:apk` / `android:aab`.
+- [ ] Testar o APK em aparelhos reais.
 - [ ] Conta Google Play / Apple Developer e publicação.
 - [ ] Notificações push (só depois de Firebase / APNs configurados; hoje não há infraestrutura).
 - [ ] Link de download do APK na loja (depois do primeiro APK pronto).

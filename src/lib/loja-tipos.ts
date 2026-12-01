@@ -247,6 +247,8 @@ export type DadosLoja = {
   pedidos: Pedido[];
   cupons: Cupom[];
   config: ConfigLoja;
+  /** Gestão financeira (despesas e equipe). Começa vazio — nada é inventado pelo sistema. */
+  financeiro?: import("@/lib/financeiro").Financeiro;
   /** E-mails cadastrados no rodapé para receber novidades (e o cupom de boas-vindas). */
   inscritos?: { email: string; em: string }[];
   /** Ajustes de dados já aplicados (cada um roda uma vez só). */

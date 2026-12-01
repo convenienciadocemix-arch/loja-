@@ -6,6 +6,7 @@ import { Clientes, Inicio, Relatorios } from "./Resumo";
 import { Aparencia } from "./Aparencia";
 import { Configuracoes } from "./Configuracoes";
 import { Cupons } from "./Cupons";
+import { Financeiro } from "./Financeiro";
 import { MarcaAdmin } from "./MarcaAdmin";
 import { Pedidos } from "./Pedidos";
 import { Produtos } from "./Produtos";
@@ -19,6 +20,7 @@ const MENU = [
   { id: "produtos", nome: "Produtos", d: "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" },
   { id: "clientes", nome: "Clientes", d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" },
   { id: "cupons", nome: "Cupons", d: "M20 12V8H4v4a2 2 0 0 1 0 4v4h16v-4a2 2 0 0 1 0-4zM10 8v12" },
+  { id: "financeiro", nome: "Financeiro", d: "M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" },
   { id: "aparencia", nome: "Aparência da loja", d: "M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.9-.7-1.4-.7-2.2 0-.9.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4c0-4.4-4-8.8-9-8.8zM7.5 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM10.5 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM15 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" },
   { id: "marca", nome: "Marca e rodapé", d: "M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01" },
   { id: "relatorios", nome: "Relatórios", d: "M3 3v18h18M7 15l4-4 3 3 5-6" },
@@ -76,7 +78,15 @@ export function PainelLoja() {
   if (estado === "entrar" || !dados) return <Entrar aoEntrar={carregar} />;
 
   const secao = rota[0];
-  const ativo = ["produto", "novo-produto", "categorias", "tags"].includes(secao) ? "produtos" : secao === "pedido" ? "pedidos" : secao === "cupom" ? "cupons" : secao;
+  const ativo = ["produto", "novo-produto", "categorias", "tags"].includes(secao)
+    ? "produtos"
+    : secao === "pedido"
+      ? "pedidos"
+      : secao === "cupom"
+        ? "cupons"
+        : ["despesa", "funcionario"].includes(secao)
+          ? "financeiro"
+          : secao;
   const pendentes = dados.pedidos.filter((p) => p.status === "pendente" || p.status === "aguardando" || p.status === "processando").length;
   const props = { dados, agir, ir, rota };
 
@@ -123,6 +133,15 @@ export function PainelLoja() {
               <a href="#tags" aria-current={secao === "tags" ? "page" : undefined}>Tags</a>
             </div>
           )}
+          {ativo === "financeiro" && (
+            <div className="la-sub">
+              <a href="#financeiro" aria-current={secao === "financeiro" && !rota[1] ? "page" : undefined}>Painel de custos</a>
+              <a href="#financeiro/despesas" aria-current={rota[1] === "despesas" || secao === "despesa" ? "page" : undefined}>Despesas</a>
+              <a href="#financeiro/virtual" aria-current={rota[1] === "virtual" ? "page" : undefined}>Loja virtual</a>
+              <a href="#financeiro/equipe" aria-current={rota[1] === "equipe" || secao === "funcionario" ? "page" : undefined}>Equipe e RH</a>
+              <a href="#financeiro/crescimento" aria-current={rota[1] === "crescimento" ? "page" : undefined}>Planejamento</a>
+            </div>
+          )}
         </nav>
         {menu && <button type="button" className="la-veu" aria-label="Fechar menu" onClick={() => setMenu(false)} />}
 
@@ -132,6 +151,7 @@ export function PainelLoja() {
           {["produtos", "produto", "novo-produto", "categorias", "tags"].includes(secao) && <Produtos {...props} />}
           {secao === "clientes" && <Clientes {...props} />}
           {(secao === "cupons" || secao === "cupom") && <Cupons {...props} />}
+          {["financeiro", "despesa", "funcionario"].includes(secao) && <Financeiro {...props} />}
           {secao === "relatorios" && <Relatorios {...props} />}
           {secao === "aparencia" && <Aparencia key={dados.config.aparencia.secoes.map((x) => x.id).join()} {...props} />}
           {secao === "marca" && <MarcaAdmin key={JSON.stringify(dados.config.marca)} {...props} />}

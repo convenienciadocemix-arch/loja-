@@ -177,6 +177,63 @@ try {
                 if (!property_exists($padrao, $parte)) throw new RuntimeException('Parte desconhecida.');
                 $d->config->$parte = $padrao->$parte;
                 return true;
+
+            case 'salvar-despesa':
+                if (!isset($d->financeiro) || !is_object($d->financeiro)) $d->financeiro = (object) ['despesas' => [], 'equipe' => []];
+                $x = clonar($b->despesa);
+                if (trim((string) ($x->nome ?? '')) === '') throw new RuntimeException('Dê um nome à despesa.');
+                if ((int) ($x->valor ?? 0) < 0) throw new RuntimeException('O valor não pode ser negativo.');
+                $x->alterado = $agora;
+                $x->reajustes = array_values((array) ($x->reajustes ?? []));
+                foreach ($d->financeiro->despesas as $i => $ant) {
+                    if ($ant->id === ($x->id ?? null)) {
+                        $antes = (int) ($ant->valor ?? 0);
+                        $novo = (int) ($x->valor ?? 0);
+                        if ($antes !== $novo && $antes > 0) {
+                            array_unshift($x->reajustes, (object) [
+                                'em' => $agora,
+                                'valorAnterior' => $antes,
+                                'valorNovo' => $novo,
+                                'motivo' => (string) ($b->motivoReajuste ?? ''),
+                            ]);
+                        }
+                        $d->financeiro->despesas[$i] = juntar($ant, $x);
+                        return $ant->id;
+                    }
+                }
+                $x->id = novo_id();
+                $x->criado = $agora;
+                array_unshift($d->financeiro->despesas, $x);
+                return $x->id;
+
+            case 'excluir-despesa':
+                if (!isset($d->financeiro)) return true;
+                $d->financeiro->despesas = array_values(array_filter($d->financeiro->despesas ?? [], fn ($x) => $x->id !== ($b->id ?? '')));
+                return true;
+
+            case 'salvar-funcionario':
+                if (!isset($d->financeiro) || !is_object($d->financeiro)) $d->financeiro = (object) ['despesas' => [], 'equipe' => []];
+                $x = clonar($b->funcionario);
+                if (trim((string) ($x->nome ?? '')) === '') throw new RuntimeException('Informe o nome do colaborador.');
+                $x->alterado = $agora;
+                $x->responsabilidades = array_values((array) ($x->responsabilidades ?? []));
+                foreach ($d->financeiro->equipe as $i => $ant) {
+                    if ($ant->id === ($x->id ?? null)) {
+                        $d->financeiro->equipe[$i] = juntar($ant, $x);
+                        return $ant->id;
+                    }
+                }
+                $x->id = novo_id();
+                $x->criado = $agora;
+                // Status padrão: simulado (não gera despesa automática)
+                if (empty($x->status)) $x->status = 'simulado';
+                array_unshift($d->financeiro->equipe, $x);
+                return $x->id;
+
+            case 'excluir-funcionario':
+                if (!isset($d->financeiro)) return true;
+                $d->financeiro->equipe = array_values(array_filter($d->financeiro->equipe ?? [], fn ($x) => $x->id !== ($b->id ?? '')));
+                return true;
         }
         throw new RuntimeException('Ação desconhecida.');
     });

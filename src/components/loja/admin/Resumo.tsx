@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import GlassLojaDashboard from "@/components/ui/glass-loja-dashboard";
+import { algumPagamentoAtivo } from "@/lib/gateways-pagamento";
 import { brl, type Pedido, STATUS_PEDIDO } from "@/lib/loja-tipos";
 import type { PropsSecao } from "./PainelLoja";
 import { Caixa, dataBr, Selo, Vazio } from "./ui";
@@ -20,11 +21,11 @@ function somar(pedidos: Pedido[]) {
 /* ---------- início ---------- */
 
 export function Inicio({ dados }: PropsSecao) {
-  const semPagamento = !Object.values(dados.config.pagamentos).some((x) => x.ativo);
+  const semPagamento = !algumPagamentoAtivo(dados.config.pagamentos);
 
   return (
     <>
-      {semPagamento && <p className="la-faixa erro">Nenhuma forma de pagamento está ativa: ninguém consegue finalizar a compra. Ative uma em Configurações › Pagamentos.</p>}
+      {semPagamento && <p className="la-faixa erro">Nenhuma forma de pagamento está ativa: ninguém consegue finalizar a compra. Ative uma em Configurações › Formas de pagamento.</p>}
       {!dados.config.geral.lojaAberta && <p className="la-faixa">A loja está fechada para compras. Abra em Configurações › Geral.</p>}
       <GlassLojaDashboard dados={dados} />
     </>

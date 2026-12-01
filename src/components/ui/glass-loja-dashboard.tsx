@@ -149,6 +149,11 @@ export default function GlassLojaDashboard({ dados, className = "" }: GlassLojaD
     { feito: publicados > 0, texto: "Cadastrar produtos", link: "#novo-produto" },
     { feito: !!dados.config.geral.endereco, texto: "Endereço da loja", link: "#config/geral" },
     { feito: dados.config.pagamentos.pix.ativo && !!dados.config.pagamentos.pix.chave, texto: "Pix ativo", link: "#config/pagamentos" },
+    {
+      feito: Object.values(dados.config.pagamentos.gateways ?? {}).some((g) => g?.ativo && ((g.accessToken ?? "").trim() || (g.checkoutUrl ?? "").trim())),
+      texto: "Cartão (gateway) ativo",
+      link: "#config/pagamentos",
+    },
     { feito: dados.config.frete.zonas.length > 0, texto: "Frete configurado", link: "#config/entrega" },
   ];
 

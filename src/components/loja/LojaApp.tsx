@@ -547,9 +547,12 @@ function Finalizar({ v, linhas, mudar, fechar }: { v: Vitrine; linhas: Linha[]; 
                           <input type="radio" name="pagamento" checked={pagamento === x.id} onChange={() => setPagamento(x.id)} />
                           <span>
                             <b>{x.titulo}</b>
+                            {(x.credito || x.debito) && (
+                              <small>{[x.credito && "Crédito", x.debito && "Débito"].filter(Boolean).join(" · ")}</small>
+                            )}
                             {pagamento === x.id && <small>{x.instrucoes}</small>}
                           </span>
-                          {x.desconto ? <em>{x.desconto}% off</em> : null}
+                          {x.desconto ? <em>{x.desconto}% off</em> : x.gateway ? <em>Cartão</em> : null}
                         </label>
                       ))}
                     </div>

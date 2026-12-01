@@ -350,6 +350,15 @@ textarea.la-input { resize: vertical; line-height: 1.5; }
   .la-lado, .la-liga button, .la-liga button span { transition: none; }
 }
 
+/* ===== Gateways de pagamento ===== */
+.la-gateways { display: grid; gap: 12px; margin-bottom: 8px; }
+.la-gateway-cab { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 14px; width: 100%; }
+.la-gateway-cab b { display: block; font-size: 1rem; color: var(--la-navy); }
+.la-gateway-cab small { display: block; margin-top: 2px; color: var(--la-tinta-3); font-weight: 700; font-size: 0.82rem; }
+.la-caixa-titulo { flex: 1; min-width: 0; }
+.la-selo.aviso { font-weight: 800; }
+.la-gateway.ativo { box-shadow: inset 0 0 0 1px rgba(11, 79, 209, 0.22), var(--la-sombra); }
+
 /* ===== Financeiro ===== */
 .lf-abas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 4px; border: 0; border-radius: 16px; background: rgba(15, 23, 42, 0.05); box-shadow: inset 0 0 0 1px var(--la-edge); backdrop-filter: blur(12px); }
 .lf-abas a { padding: 8px 12px; border-radius: 12px; color: var(--la-tinta-2); font: 800 0.86rem var(--font-nunito); text-decoration: none; }

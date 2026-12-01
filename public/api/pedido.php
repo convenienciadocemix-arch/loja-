@@ -33,6 +33,16 @@ function como_pagar($p): array
     }
     if ($p->pagamento->metodo === 'transferencia') $r['transferencia'] = ['dados' => $pg->transferencia->dados, 'instrucoes' => $pg->transferencia->instrucoes];
     if ($p->pagamento->metodo === 'cartao') $r['cartao'] = ['link' => $pg->linkCartao->link, 'instrucoes' => $pg->linkCartao->instrucoes];
+    $metodo = (string) ($p->pagamento->metodo ?? '');
+    if (str_starts_with($metodo, 'gw-')) {
+        $gid = substr($metodo, 3);
+        $g = $pg->gateways->$gid ?? null;
+        $cartao = link_pagamento_gateway($gid, $g, $p);
+        if ($cartao) {
+            if (!empty($cartao['link'])) $r['cartao'] = ['link' => $cartao['link'], 'instrucoes' => $cartao['instrucoes']];
+            elseif (!empty($cartao['instrucoes'])) $r['gatewayAviso'] = $cartao['instrucoes'];
+        }
+    }
     return $r;
 }
 

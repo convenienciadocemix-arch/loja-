@@ -21,6 +21,7 @@ AddDefaultCharset UTF-8
   RewriteRule ^api/loja/calcular/?$ api/calcular.php [L,QSA]
   RewriteRule ^api/loja/pedido/?$ api/pedido.php [L,QSA]
   RewriteRule ^api/loja/pix/?$ api/pix.php [L,QSA]
+  RewriteRule ^api/loja/webhook-pagamento/?$ api/webhook-pagamento.php [L,QSA]
   RewriteRule ^api/loja/admin/login/?$ api/admin-login.php [L,QSA]
   RewriteRule ^api/loja/admin/dados/?$ api/admin-dados.php [L,QSA]
   RewriteRule ^api/upload/?$ api/upload.php [L,QSA]

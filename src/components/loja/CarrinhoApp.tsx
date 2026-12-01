@@ -113,6 +113,7 @@ type ResultadoPedido = {
   pix?: { codigo: string; qr: string; chave?: string; recebedor?: string; instrucoes: string };
   transferencia?: { dados: string; instrucoes: string };
   cartao?: { link: string; instrucoes: string };
+  gatewayAviso?: string;
 };
 
 type PixGerado = {
@@ -610,10 +611,15 @@ export function CarrinhoApp() {
             </div>
           )}
 
-          {resultado.cartao && (
+          {resultado.cartao?.link && (
             <a className="ct-btn" href={resultado.cartao.link} target="_blank" rel="noopener">
-              Pagar com cartão
+              Pagar com cartão de crédito ou débito
             </a>
+          )}
+          {(resultado.cartao?.instrucoes || resultado.gatewayAviso) && (
+            <p className="cr-pix-meta" style={{ maxWidth: 420, margin: "0 auto" }}>
+              {resultado.cartao?.instrucoes || resultado.gatewayAviso}
+            </p>
           )}
 
           {resultado.transferencia && (
@@ -1309,10 +1315,15 @@ export function CarrinhoApp() {
                           {pg.id === "pix" && <IconePix tamanho={20} />}
                           <span>
                             <b>{pg.titulo}</b>
+                            {(pg.credito || pg.debito) && (
+                              <small>
+                                {[pg.credito && "Crédito", pg.debito && "Débito"].filter(Boolean).join(" · ")}
+                              </small>
+                            )}
                             {sel && pg.instrucoes && <small>{pg.instrucoes}</small>}
                           </span>
                         </span>
-                        {pg.desconto ? <em className="gratis">{pg.desconto}% OFF</em> : null}
+                        {pg.desconto ? <em className="gratis">{pg.desconto}% OFF</em> : pg.gateway ? <em className="gratis">Cartão</em> : null}
                       </label>
                     );
                   })}

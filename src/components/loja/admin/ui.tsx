@@ -201,12 +201,12 @@ export function Etiquetas({ valores, mudar, sugestoes = [], placeholder }: { val
   );
 }
 
-export function Caixa({ titulo, children, acoes, className = "" }: { titulo?: string; children: React.ReactNode; acoes?: React.ReactNode; className?: string }) {
+export function Caixa({ titulo, children, acoes, className = "" }: { titulo?: React.ReactNode; children: React.ReactNode; acoes?: React.ReactNode; className?: string }) {
   return (
     <section className={`la-caixa ${className}`}>
       {(titulo || acoes) && (
         <header className="la-caixa-cab">
-          {titulo && <h3>{titulo}</h3>}
+          {titulo && (typeof titulo === "string" ? <h3>{titulo}</h3> : <div className="la-caixa-titulo">{titulo}</div>)}
           {acoes}
         </header>
       )}

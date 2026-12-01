@@ -3,6 +3,7 @@ import { CATEGORIAS, PRODUTOS as INICIAIS, SEO_CATEGORIAS } from "@/lib/catalogo
 import { MARCA_PADRAO, type Marca } from "@/lib/marca";
 import VITRINE_PADRAO from "@/modelo/vitrine-padrao.json";
 import { financeiroPadrao } from "@/lib/financeiro";
+import { gatewaysPadrao, gatewayPronto, idGatewayPublico } from "@/lib/gateways-pagamento";
 import {
   type BannerPromo,
   type ConfigLoja,
@@ -90,6 +91,7 @@ export function configPadrao(): ConfigLoja {
       transferencia: { ativo: false, titulo: "Transferência bancária", dados: "", instrucoes: "Faça a transferência e envie o comprovante pelo WhatsApp com o número do pedido." },
       linkCartao: { ativo: false, titulo: "Cartão de crédito (link de pagamento)", link: "", instrucoes: "Você será levado ao link seguro de pagamento com cartão." },
       naEntrega: { ativo: false, titulo: "Pagar na retirada", instrucoes: "Pague em dinheiro, Pix ou cartão ao retirar na loja.", soRetirada: true },
+      gateways: gatewaysPadrao(),
     },
     contas: {
       compraSemConta: true,
@@ -266,9 +268,28 @@ export function vitrine(d: DadosLoja) {
         pg.pix.ativo && pixChaveAtiva(cfg) && { id: "pix", titulo: pg.pix.titulo, instrucoes: pg.pix.instrucoes, desconto: pg.pix.descontoPercentual > 0 ? pg.pix.descontoPercentual : DESCONTO_PIX_PADRAO },
         pg.whatsapp.ativo && { id: "whatsapp", titulo: pg.whatsapp.titulo, instrucoes: pg.whatsapp.instrucoes },
         pg.transferencia.ativo && { id: "transferencia", titulo: pg.transferencia.titulo, instrucoes: pg.transferencia.instrucoes },
-        pg.linkCartao.ativo && pg.linkCartao.link && { id: "cartao", titulo: pg.linkCartao.titulo, instrucoes: pg.linkCartao.instrucoes },
+        pg.linkCartao.ativo && pg.linkCartao.link && { id: "cartao", titulo: pg.linkCartao.titulo, instrucoes: pg.linkCartao.instrucoes, credito: true, debito: true },
+        ...Object.entries(pg.gateways ?? {})
+          .filter(([, g]) => gatewayPronto(g))
+          .map(([id, g]) => ({
+            id: idGatewayPublico(id as import("@/lib/gateways-pagamento").GatewayId),
+            titulo: g.titulo,
+            instrucoes: g.instrucoes,
+            credito: g.credito,
+            debito: g.debito,
+            gateway: true as const,
+          })),
         pg.naEntrega.ativo && { id: "entrega", titulo: pg.naEntrega.titulo, instrucoes: pg.naEntrega.instrucoes, soRetirada: pg.naEntrega.soRetirada },
-      ].filter(Boolean) as { id: string; titulo: string; instrucoes: string; desconto?: number; soRetirada?: boolean }[],
+      ].filter(Boolean) as {
+        id: string;
+        titulo: string;
+        instrucoes: string;
+        desconto?: number;
+        soRetirada?: boolean;
+        credito?: boolean;
+        debito?: boolean;
+        gateway?: boolean;
+      }[],
     },
   };
 }

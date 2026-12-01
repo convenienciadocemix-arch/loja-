@@ -403,7 +403,21 @@ function vitrine($d): array
     if (!empty($pg->pix->ativo) && pix_chave_ativa($cfg) !== '') $pagamentos[] = ['id' => 'pix', 'titulo' => $pg->pix->titulo, 'instrucoes' => $pg->pix->instrucoes, 'desconto' => $pixDesc];
     if (!empty($pg->whatsapp->ativo)) $pagamentos[] = ['id' => 'whatsapp', 'titulo' => $pg->whatsapp->titulo, 'instrucoes' => $pg->whatsapp->instrucoes];
     if (!empty($pg->transferencia->ativo)) $pagamentos[] = ['id' => 'transferencia', 'titulo' => $pg->transferencia->titulo, 'instrucoes' => $pg->transferencia->instrucoes];
-    if (!empty($pg->linkCartao->ativo) && !empty($pg->linkCartao->link)) $pagamentos[] = ['id' => 'cartao', 'titulo' => $pg->linkCartao->titulo, 'instrucoes' => $pg->linkCartao->instrucoes];
+    if (!empty($pg->linkCartao->ativo) && !empty($pg->linkCartao->link)) $pagamentos[] = ['id' => 'cartao', 'titulo' => $pg->linkCartao->titulo, 'instrucoes' => $pg->linkCartao->instrucoes, 'credito' => true, 'debito' => true];
+    foreach ((array) ($pg->gateways ?? []) as $gid => $g) {
+        if (!is_object($g) || empty($g->ativo)) continue;
+        $token = trim((string) ($g->accessToken ?? ''));
+        $url = trim((string) ($g->checkoutUrl ?? ''));
+        if ($token === '' && $url === '') continue;
+        $pagamentos[] = [
+            'id' => 'gw-' . $gid,
+            'titulo' => (string) ($g->titulo ?: $gid),
+            'instrucoes' => (string) ($g->instrucoes ?? ''),
+            'credito' => !empty($g->credito),
+            'debito' => !empty($g->debito),
+            'gateway' => true,
+        ];
+    }
     if (!empty($pg->naEntrega->ativo)) $pagamentos[] = ['id' => 'entrega', 'titulo' => $pg->naEntrega->titulo, 'instrucoes' => $pg->naEntrega->instrucoes, 'soRetirada' => $pg->naEntrega->soRetirada];
     return [
         'produtos' => $produtos,
@@ -682,6 +696,150 @@ function mudar_status($d, $p, string $status): void
     baixar_estoque($d, $p, in_array($status, DEVOLVE_ESTOQUE, true) ? 1 : -1);
     if (in_array($status, ['processando', 'concluido'], true) && empty($p->pagamento->pagoEm)) $p->pagamento->pagoEm = $p->alterado;
     array_unshift($p->notas, (object) ['id' => novo_id(), 'texto' => 'Status: ' . status_pedido($antes)->nome . ' → ' . status_pedido($status)->nome . '.', 'em' => $p->alterado, 'paraCliente' => false, 'autor' => 'sistema']);
+}
+
+/* ---------------- gateways de pagamento ---------------- */
+
+function url_loja_base(): string
+{
+    $https = https() ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    return $https . '://' . $host;
+}
+
+function http_json(string $metodo, string $url, array $headers, $corpo = null): array
+{
+    $ch = curl_init($url);
+    $h = array_merge(['Content-Type: application/json', 'Accept: application/json'], $headers);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CUSTOMREQUEST => $metodo,
+        CURLOPT_HTTPHEADER => $h,
+        CURLOPT_TIMEOUT => 25,
+    ]);
+    if ($corpo !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($corpo, JSON_OPCOES));
+    $raw = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $err = curl_error($ch);
+    curl_close($ch);
+    if ($raw === false) return ['ok' => false, 'erro' => $err ?: 'Falha de rede', 'code' => 0];
+    $j = json_decode($raw, true);
+    return ['ok' => $code >= 200 && $code < 300, 'code' => $code, 'json' => is_array($j) ? $j : null, 'raw' => $raw];
+}
+
+/** Monta link de pagamento do gateway (Mercado Pago Checkout Pro, Asaas, Stripe Checkout, ou URL configurada). */
+function link_pagamento_gateway(string $gid, $g, $pedido): ?array
+{
+    if (!is_object($g) || empty($g->ativo)) return null;
+    $token = trim((string) ($g->accessToken ?? ''));
+    $urlCfg = trim((string) ($g->checkoutUrl ?? ''));
+    $instrucoes = (string) ($g->instrucoes ?? '');
+    $base = url_loja_base();
+    $retorno = $base . '/rastrear/?codigo=' . rawurlencode((string) $pedido->numero) . '&chave=' . rawurlencode((string) $pedido->chave);
+    $valorReais = round(((int) $pedido->total) / 100, 2);
+    $itensMp = [];
+    foreach ($pedido->itens as $i) {
+        if (($i->preco ?? null) === null) continue;
+        $itensMp[] = [
+            'title' => mb_substr((string) $i->nome, 0, 120),
+            'quantity' => (int) $i->qtd,
+            'unit_price' => round(((int) $i->preco) / 100, 2),
+            'currency_id' => 'BRL',
+        ];
+    }
+    if (!$itensMp && $valorReais > 0) {
+        $itensMp[] = ['title' => 'Pedido #' . $pedido->numero, 'quantity' => 1, 'unit_price' => $valorReais, 'currency_id' => 'BRL'];
+    }
+
+    if ($gid === 'mercado-pago' && $token !== '') {
+        $pref = [
+            'items' => $itensMp,
+            'external_reference' => (string) $pedido->numero,
+            'notification_url' => $base . '/api/loja/webhook-pagamento?gw=mercado-pago',
+            'back_urls' => ['success' => $retorno, 'pending' => $retorno, 'failure' => $retorno],
+            'auto_return' => 'approved',
+            'statement_descriptor' => mb_substr((string) (ler_loja()->config->geral->nome ?? 'Loja'), 0, 13),
+            'payer' => [
+                'name' => (string) ($pedido->cliente->nome ?? ''),
+                'email' => (string) ($pedido->cliente->email ?? ''),
+            ],
+        ];
+        if (!empty($pedido->cliente->telefone)) $pref['payer']['phone'] = ['number' => so_digitos($pedido->cliente->telefone)];
+        $r = http_json('POST', 'https://api.mercadopago.com/checkout/preferences', ['Authorization: Bearer ' . $token], $pref);
+        $init = ($g->modo ?? '') === 'teste'
+            ? ($r['json']['sandbox_init_point'] ?? $r['json']['init_point'] ?? null)
+            : ($r['json']['init_point'] ?? $r['json']['sandbox_init_point'] ?? null);
+        if ($init) return ['link' => $init, 'instrucoes' => $instrucoes, 'transacao' => (string) ($r['json']['id'] ?? '')];
+    }
+
+    if ($gid === 'asaas' && $token !== '') {
+        $asaasBase = (($g->modo ?? '') === 'teste') ? 'https://sandbox.asaas.com/api/v3' : 'https://api.asaas.com/v3';
+        $r = http_json('POST', $asaasBase . '/paymentLinks', ['access_token: ' . $token], [
+            'name' => 'Pedido #' . $pedido->numero,
+            'description' => 'Pagamento do pedido #' . $pedido->numero,
+            'billingType' => 'UNDEFINED',
+            'chargeType' => 'DETACHED',
+            'value' => $valorReais,
+            'dueDateLimitDays' => 3,
+            'notificationEnabled' => true,
+            'externalReference' => (string) $pedido->numero,
+        ]);
+        $url = $r['json']['url'] ?? null;
+        if ($url) return ['link' => $url, 'instrucoes' => $instrucoes, 'transacao' => (string) ($r['json']['id'] ?? '')];
+    }
+
+    if ($gid === 'stripe' && $token !== '') {
+        $line = [];
+        foreach ($pedido->itens as $i) {
+            if (($i->preco ?? null) === null) continue;
+            $line[] = [
+                'price_data' => [
+                    'currency' => 'brl',
+                    'product_data' => ['name' => mb_substr((string) $i->nome, 0, 120)],
+                    'unit_amount' => (int) $i->preco,
+                ],
+                'quantity' => (int) $i->qtd,
+            ];
+        }
+        if (!$line && (int) $pedido->total > 0) {
+            $line[] = [
+                'price_data' => [
+                    'currency' => 'brl',
+                    'product_data' => ['name' => 'Pedido #' . $pedido->numero],
+                    'unit_amount' => (int) $pedido->total,
+                ],
+                'quantity' => 1,
+            ];
+        }
+        $ch = curl_init('https://api.stripe.com/v1/checkout/sessions');
+        $campos = [
+            'mode' => 'payment',
+            'success_url' => $retorno . '&pago=1',
+            'cancel_url' => $retorno,
+            'client_reference_id' => (string) $pedido->numero,
+        ];
+        foreach ($line as $idx => $li) {
+            $campos["line_items[$idx][quantity]"] = $li['quantity'];
+            $campos["line_items[$idx][price_data][currency]"] = $li['price_data']['currency'];
+            $campos["line_items[$idx][price_data][unit_amount]"] = $li['price_data']['unit_amount'];
+            $campos["line_items[$idx][price_data][product_data][name]"] = $li['price_data']['product_data']['name'];
+        }
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST => true,
+            CURLOPT_USERPWD => $token . ':',
+            CURLOPT_POSTFIELDS => http_build_query($campos),
+            CURLOPT_TIMEOUT => 25,
+        ]);
+        $raw = curl_exec($ch);
+        curl_close($ch);
+        $j = json_decode((string) $raw, true);
+        if (!empty($j['url'])) return ['link' => $j['url'], 'instrucoes' => $instrucoes, 'transacao' => (string) ($j['id'] ?? '')];
+    }
+
+    if ($urlCfg !== '') return ['link' => $urlCfg, 'instrucoes' => $instrucoes, 'transacao' => ''];
+    if ($token !== '') return ['link' => '', 'instrucoes' => $instrucoes . "\n\nPedido #{$pedido->numero} · total " . brl((int) $pedido->total) . '. Conclua o pagamento na sua conta do gateway ou envie o link de cobrança ao cliente.', 'transacao' => ''];
+    return null;
 }
 
 /* ---------------- painel: senha e sessão ---------------- */

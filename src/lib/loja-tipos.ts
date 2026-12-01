@@ -209,6 +209,8 @@ export type ConfigLoja = {
     transferencia: { ativo: boolean; titulo: string; dados: string; instrucoes: string };
     linkCartao: { ativo: boolean; titulo: string; link: string; instrucoes: string };
     naEntrega: { ativo: boolean; titulo: string; instrucoes: string; soRetirada: boolean };
+    /** Gateways (Mercado Pago, PagBank, PicPay…). Credenciais só no servidor. */
+    gateways: Record<import("@/lib/gateways-pagamento").GatewayId, import("@/lib/gateways-pagamento").GatewayCfg>;
   };
   contas: {
     compraSemConta: boolean;

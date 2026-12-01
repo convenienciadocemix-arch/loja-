@@ -186,7 +186,10 @@ export async function lerMarca(): Promise<Marca> {
 
 /** "70 g", "41,5 g", "2 litros": número e unidade nunca separados em linhas diferentes (espaço sem quebra). */
 const PESO = /(\d)\s+(kg|g|mg|ml|mL|l|L|litros?|un|unid)(?![\p{L}\d])/gu;
-export const pesoSemQuebra = (texto: string) => texto.replace(PESO, (_t, n: string, u: string) => n + String.fromCharCode(160) + u);
+const NBSP = String.fromCharCode(160);
+/** Também "R$ 3,50": o símbolo nunca fica numa linha e o valor na outra. */
+export const pesoSemQuebra = (texto: string) =>
+  texto.replace(PESO, (_t, n: string, u: string) => n + NBSP + u).replace(/R\$\s+(\d)/g, (_t, n: string) => "R$" + NBSP + n);
 
 export const vitrinePublica = async () => JSON.parse(pesoSemQuebra(JSON.stringify(vitrine(await lerLoja())))) as ReturnType<typeof vitrine>;
 

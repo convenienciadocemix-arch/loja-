@@ -151,10 +151,18 @@ function Hero({ s }: { s: Extract<Secao, { tipo: "hero" }> }) {
             ))}
           </div>
           {n > 1 && (
-            <div className="lj-pontos">
-              {s.slides.map((sl, k) => (
-                <button key={sl.id} type="button" aria-label={`Ir para o destaque ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} />
-              ))}
+            <div className="lj-hero-nav">
+              <button type="button" className="lj-hero-seta" aria-label="Destaque anterior" onClick={() => setI((x) => (x - 1 + n) % n)}>
+                <Icone d="M15 5l-7 7 7 7" />
+              </button>
+              <div className="lj-pontos">
+                {s.slides.map((sl, k) => (
+                  <button key={sl.id} type="button" aria-label={`Ir para o destaque ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} />
+                ))}
+              </div>
+              <button type="button" className="lj-hero-seta" aria-label="Próximo destaque" onClick={() => setI((x) => (x + 1) % n)}>
+                <Icone d="M9 5l7 7-7 7" />
+              </button>
             </div>
           )}
         </section>

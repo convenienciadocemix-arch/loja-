@@ -495,3 +495,58 @@ html.ba-travado, html.ba-travado body { overflow: hidden; }
   .lj-banner.grande img { max-height: 264px; }
   .lj-laterais .lj-lateral { min-height: 150px; padding: 18px; }
 }
+
+/* ===================================================================================
+   ESTILO DOS BANNERS (v3)
+   - Carrossel principal: vitrine clara (fundo suave, produto "fantasma" atrás do texto, trio de produtos,
+     título forte escuro, botão escuro e setas + bolinhas no canto inferior direito)
+   - Banners de destaque (laterais, promoções, destaques): cor forte, título em caixa alta e produtos
+     empilhados grandes, saindo da borda
+   =================================================================================== */
+.lj-hero .lj-slide { background: linear-gradient(115deg, color-mix(in srgb, var(--lj-fundo, #0b4fd1) 9%, #f8fafd) 0%, color-mix(in srgb, var(--lj-fundo, #0b4fd1) 20%, #eef3fa) 100%); color: #0b1220; }
+.lj-hero .lj-slide::after { display: none; }
+.lj-hero .lj-slide::before { inset: -18% 52% -18% -16%; background-size: contain; opacity: 0.13; filter: grayscale(0.15) blur(1.5px); transform: rotate(-8deg) scale(1.05); }
+.lj-hero .lj-slide-selo { padding: 0; background: none; box-shadow: none; color: #0b1220; font: 800 0.98rem var(--font-nunito); letter-spacing: 0; }
+.lj-hero .lj-slide h2 { color: #0b1220; letter-spacing: -0.035em; text-shadow: none; }
+.lj-hero .lj-slide p:not(.lj-slide-selo) { color: #334155; text-shadow: none; opacity: 1; }
+.lj-hero .lj-slide-btn { background: #0b1220; color: #fff; box-shadow: 0 12px 26px -10px rgb(11 18 32 / 0.55); }
+.lj-hero .lj-slide-btn:hover { background: #0142c2; }
+.lj-hero .lj-slide-img img { filter: none; }
+@media (min-width: 760px) { .lj-hero .lj-slide-img { width: min(100%, 540px); } }
+
+.lj-hero-nav { position: absolute; right: 18px; bottom: 16px; z-index: 3; display: flex; align-items: center; gap: 10px; }
+.lj-hero-nav .lj-pontos { position: static; transform: none; gap: 6px; }
+.lj-hero .lj-hero-nav .lj-pontos button { width: 9px; height: 9px; border: 0; background: rgb(11 18 32 / 0.22); opacity: 1; }
+.lj-hero .lj-hero-nav .lj-pontos button[aria-current="true"] { width: 9px; background: #0b1220; }
+.lj-hero-seta { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #0b1220; box-shadow: 0 6px 16px -6px rgb(11 18 32 / 0.35); transition: transform 0.15s, background 0.15s; }
+.lj-hero-seta:hover { background: #0b1220; color: #fff; }
+.lj-hero-seta:active { transform: scale(0.94); }
+.lj-hero-seta svg { width: 18px; height: 18px; stroke-width: 2.4; }
+
+/* destaques: título em caixa alta e produtos grandes empilhados */
+.lj-lateral b, .lj-banner-txt b { text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.02; font-weight: 900; text-shadow: 0 3px 14px rgb(0 0 0 / 0.25); }
+.lj-lateral img { width: 54%; max-height: 112%; right: -4%; filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.35)); }
+.lj-lateral:hover img { transform: translateY(-50%) rotate(-3deg) scale(1.04); }
+.lj-banners .lj-banner img { width: 58%; height: 108%; right: -6%; }
+.lj-banner.grande img { width: 100%; max-height: 260px; }
+
+@media (max-width: 768px) {
+  .lj-hero .lj-slide::before { inset: -20% 40% -20% -25%; }
+  .lj-hero-nav { right: 12px; bottom: 10px; gap: 6px; }
+  .lj-hero-seta { width: 32px; height: 32px; }
+  .lj-hero .lj-slide { padding-bottom: 54px; }
+}
+.lj-hero .lj-hero-nav .lj-hero-seta { position: static; inset: auto; transform: none; width: 40px; height: 40px; margin: 0; }
+.lj-hero .lj-hero-nav .lj-hero-seta:active { transform: scale(0.94); }
+@media (max-width: 768px) { .lj-hero .lj-hero-nav .lj-hero-seta { width: 32px; height: 32px; } }
+.lj-laterais .lj-lateral b { font-size: clamp(1.05rem, 1.55vw, 1.32rem); }
+@media (min-width: 760px) { .lj-hero .lj-slide-img { width: min(100%, 600px); } }
+/* trio do carrossel: imagem larga (sem área vazia), ocupa a coluna inteira */
+.lj-hero .lj-slide-img { aspect-ratio: auto; }
+.lj-hero .lj-slide-img img { height: auto; }
+.lj-laterais .lj-lateral img { width: 48%; right: -3%; }
+.lj-laterais .lj-lateral-txt { max-width: 54%; }
+@media (min-width: 760px) {
+  .lj-hero .lj-slide { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); padding: 36px 28px 64px 60px; gap: 8px; }
+  .lj-hero .lj-slide-img { width: 100%; justify-self: end; }
+}

@@ -1,0 +1,33 @@
+2:"$Sreact.fragment"
+3:I[7121,[],""]
+4:I[4581,[],""]
+9:"static/chunks/756-f86b7b50a7be2a5f.js"
+a:"static/chunks/438-65e2a3bf77f40fa9.js"
+b:"static/chunks/944-f4a65466fca7d674.js"
+c:"static/chunks/app/not-found-48f8c6a9a809f45a.js"
+d:I[8807,["756","$9","438","$a","944","$b","345","$c"],"MolduraPagina"]
+e:I[8500,["756","$9","438","$a","944","$b","345","$c"],""]
+f:I[484,[],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[484,[],"$13"]
+15:"MetadataBoundary"
+16:I[484,[],"$15"]
+17:I[6869,[],"IconMark"]
+:HL["/_next/static/css/5dd3cf02d10671f1.css","style"]
+:HL["/_next/static/css/2ad167966baaa6af.css","style"]
+:HL["/_next/static/css/511ae9198fc4c5ff.css","style"]
+6:X
+6:C
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$Ld",null,{"children":["$","section",null,{"className":"pi-topo nf","children":[["$","span",null,{"className":"pi-kicker","children":"Erro 404"}],["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"children":"O endereço pode ter mudado ou o produto saiu da loja. Procure o que você queria ou escolha uma categoria."}],["$","form",null,{"className":"nf-busca","action":"/produtos/","method":"get","role":"search","children":[["$","label",null,{"className":"sr-only","htmlFor":"nf-busca","children":"Buscar produtos"}],["$","input",null,{"id":"nf-busca","name":"busca","type":"search","placeholder":"Ex.: chocolate, Fofura, sorvete"}],["$","button",null,{"type":"submit","className":"nf-btn ouro","children":"Buscar"}]]}],["$","ul",null,{"className":"nf-cats","aria-label":"Categorias","children":[["$","li","Sorvetes",{"children":["$","$Le",null,{"href":"/categoria/sorvetes/","children":"Sorvetes"}]}],["$","li","Doces",{"children":["$","$Le",null,{"href":"/categoria/doces/","children":"Doces"}]}],["$","li","Balas",{"children":["$","$Le",null,{"href":"/categoria/balas/","children":"Balas"}]}],["$","li","Bebidas",{"children":["$","$Le",null,{"href":"/categoria/bebidas/","children":"Bebidas"}]}],["$","li","Chocolates",{"children":["$","$Le",null,{"href":"/categoria/chocolates/","children":"Chocolates"}]}],["$","li","Salgadinhos",{"children":["$","$Le",null,{"href":"/categoria/salgadinhos/","children":"Salgadinhos"}]}],["$","li","Pastilhas",{"children":["$","$Le",null,{"href":"/categoria/pastilhas/","children":"Pastilhas"}]}],["$","li","Chicletes",{"children":["$","$Le",null,{"href":"/categoria/chicletes/","children":"Chicletes"}]}],["$","li","Mercearia",{"children":["$","$Le",null,{"href":"/categoria/mercearia/","children":"Mercearia"}]}]]}],["$","div",null,{"className":"nf-acoes","children":[["$","$Le",null,{"href":"/","className":"nf-btn","children":"Ir para o início"}],["$","a",null,{"href":"https://wa.me/5511947780740?text=Ol%C3%A1!%20N%C3%A3o%20encontrei%20uma%20p%C3%A1gina%20no%20site%20da%20Doce%20Mix.","className":"nf-btn","target":"_blank","rel":"noopener","children":"Falar no WhatsApp"}]]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/5dd3cf02d10671f1.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/2ad167966baaa6af.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/_next/static/css/511ae9198fc4c5ff.css","precedence":"next"}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$7"}}]]
+1:[["children",{"s":"_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0b4fd1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Página não encontrada | Conveniência Doce Mix"}],["$","meta","1",{"name":"description","content":"Doces, chocolates, sorvetes, açaí, salgadinhos e bebidas no Jardim São João, em Francisco Morato. Peça pelo WhatsApp, pague com Pix e receba pelo app 99."}],["$","link","2",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"name":"format-detection","content":"telephone=no"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"Doce Mix"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","8",{"property":"og:title","content":"Página não encontrada | Conveniência Doce Mix"}],["$","meta","9",{"property":"og:description","content":"Doces, chocolates, sorvetes, açaí, salgadinhos e bebidas no Jardim São João, em Francisco Morato. Peça pelo WhatsApp, pague com Pix e receba pelo app 99."}],["$","meta","10",{"property":"og:site_name","content":"Conveniência Doce Mix"}],["$","meta","11",{"property":"og:locale","content":"pt_BR"}],["$","meta","12",{"property":"og:image","content":"https://docemixconveniencia.com.br/marca/previa.jpg"}],["$","meta","13",{"property":"og:image:alt","content":"Conveniência Doce Mix: Doces, chocolates, sorvetes, açaí, salgadinhos e bebidas no Jardim São João, em Francisco Morato. Peça pelo WhatsApp, pague com Pix e receba pelo app 99."}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Página não encontrada | Conveniência Doce Mix"}],["$","meta","17",{"name":"twitter:description","content":"Doces, chocolates, sorvetes, açaí, salgadinhos e bebidas no Jardim São João, em Francisco Morato. Peça pelo WhatsApp, pague com Pix e receba pelo app 99."}],["$","meta","18",{"name":"twitter:image","content":"https://docemixconveniencia.com.br/marca/previa.jpg"}],["$","meta","19",{"name":"twitter:image:alt","content":"Conveniência Doce Mix: Doces, chocolates, sorvetes, açaí, salgadinhos e bebidas no Jardim São João, em Francisco Morato. Peça pelo WhatsApp, pague com Pix e receba pelo app 99."}],["$","link","20",{"rel":"icon","href":"/marca/favicon.png"}],["$","link","21",{"rel":"apple-touch-icon","href":"/app/apple-touch-icon.png"}],["$","$L17","22",{}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$7"}},"a":"$@19","u":"$@1a","b":"lIWNV50gP8IBldqQeG-S2"}
+11:null
+1a:true
+7:300
+7:C
+19:0
+5:"$undefined"
+18:"$undefined"
+12:"$undefined"

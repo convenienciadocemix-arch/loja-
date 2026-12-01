@@ -1,0 +1,98 @@
+# Conveniência Doce Mix — loja estática (HTML) + API em PHP, para hospedagem compartilhada (Hostinger)
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Domínio oficial sem "www" (evita conteúdo duplicado): www.docemixconveniencia.com.br -> docemixconveniencia.com.br
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ %{REQUEST_SCHEME}://%1%{REQUEST_URI} [L,R=301]
+
+  # HTTPS obrigatório (descomente depois de ativar o SSL no hPanel)
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # API: os mesmos endereços da versão em Node, atendidos pelos arquivos PHP em /api
+  RewriteRule ^api/loja/?$ api/loja.php [L,QSA]
+  RewriteRule ^api/loja/calcular/?$ api/calcular.php [L,QSA]
+  RewriteRule ^api/loja/pedido/?$ api/pedido.php [L,QSA]
+  RewriteRule ^api/loja/pix/?$ api/pix.php [L,QSA]
+  RewriteRule ^api/loja/webhook-pagamento/?$ api/webhook-pagamento.php [L,QSA]
+  RewriteRule ^api/loja/admin/login/?$ api/admin-login.php [L,QSA]
+  RewriteRule ^api/loja/admin/dados/?$ api/admin-dados.php [L,QSA]
+  RewriteRule ^api/upload/?$ api/upload.php [L,QSA]
+  RewriteRule ^api/arquivo/([^/]+)$ api/arquivo.php?nome=$1 [L,QSA]
+  RewriteRule ^api/newsletter/?$ api/newsletter.php [L,QSA]
+  RewriteRule ^api/conta/?$ api/conta.php [L,QSA]
+  RewriteRule ^api/rastrear/?$ api/rastrear.php [L,QSA]
+  RewriteRule ^sitemap\.xml$ api/sitemap.php [L]
+  RewriteRule ^robots\.txt$ api/robots.php [L]
+  RewriteRule ^feed\.xml$ api/feed.php [L]
+
+  # Endereços antigos
+  RewriteRule ^loja/?$ / [R=301,L]
+  RewriteRule ^admin/loja/?$ /admin/ [R=301,L]
+  RewriteRule ^promocoes/?$ /ofertas/ [R=301,L]
+  RewriteRule ^contato/?$ /fale-conosco/ [R=301,L]
+
+  # Produtos e categorias sem página pronta: o PHP confere se existem (senão 404 real) e preenche título e canonical
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^produto/([^/]+)/?$ api/rota.php?tipo=produto&slug=$1 [L,QSA]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^categoria/([^/]+)/?$ api/rota.php?tipo=categoria&slug=$1 [L,QSA]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+# Service worker do app: sempre a versão mais nova
+<Files "sw.js">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+    Header set Service-Worker-Allowed "/"
+  </IfModule>
+</Files>
+
+# Arquivos internos: só o PHP lê
+<FilesMatch "^(_base\.php|loja-inicial\.json)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(json|lock|tmp|txt)$">
+  <IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Cache: arquivos versionados do build (_next/static) por 1 ano; imagens por 30 dias; HTML sempre revalidado
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/manifest+json "access plus 1 day"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>

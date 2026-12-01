@@ -1,0 +1,10 @@
+:HL["/_next/static/css/e781743789f93828.css","style"]
+:HL["/_next/static/css/5dd3cf02d10671f1.css","style"]
+:HL["/_next/static/css/209f2089ecf28c9e.css","style"]
+:HL["/_next/static/css/2ad167966baaa6af.css","style"]
+:HL["/_next/static/css/60624daa5c257560.css","style"]
+:HL["/_next/static/css/511ae9198fc4c5ff.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"biscoito-polvilho-bacon-50g","s":[]},"h":65632,"c":"$Q3"}]]
+1:[["children",{"s":"produto","h":131136,"c":"$Q2"}]]
+0:{"b":"lIWNV50gP8IBldqQeG-S2","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

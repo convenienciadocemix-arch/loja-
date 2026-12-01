@@ -388,7 +388,7 @@ html.ba-travado, html.ba-travado body { overflow: hidden; }
    CELULAR ESTILO APLICATIVO (v2): topo em duas linhas, abas com ícone, faixa "retire na loja",
    menu lateral em cartões e convite para instalar o app
    =================================================================================== */
-.lc-tab, .lc-retira, .ia-aviso { display: none; }
+.lc-tab, .lc-retira-aba, .ia-aviso { display: none; }
 @media (max-width: 768px) {
   .lc-topo { display: none; }
   .lc .lc-meio-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; padding: 10px 0 12px; }
@@ -400,29 +400,39 @@ html.ba-travado, html.ba-travado body { overflow: hidden; }
 
   /* abas: Atendimento, Entrar/Olá e Carrinho, com ícone e rótulo curto */
   .lc-atend, .lc-conta { display: block; position: static; }
-  .lc-atend-btn, .lc-conta-btn, .lc-carrinho { display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 66px; height: 50px; padding: 4px 8px; border: 0; border-radius: 14px; background: rgb(255 255 255 / 0.12); color: #fff; transition: background 0.15s, transform 0.12s; }
+  .lc-atend-btn, .lc-conta-btn, .lc-carrinho { display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 58px; height: 50px; padding: 4px 8px; border: 0; border-radius: 14px; background: rgb(255 255 255 / 0.12); color: #fff; transition: background 0.15s, transform 0.12s; }
   .lc-atend-btn:active, .lc-conta-btn:active, .lc-carrinho:active { transform: scale(0.95); }
   .lc-atend-btn.aberto, .lc-conta-btn[aria-expanded="true"] { background: #fff; color: var(--manto-2); }
   .lc-atend-btn > span, .lc-conta-btn > span { display: none; }
   .lc-atend-btn > svg, .lc-conta-btn > svg { width: 22px; height: 22px; color: currentColor; stroke-width: 1.7; }
   .lc-tab { display: block; max-width: 76px; overflow: hidden; color: inherit; font: 800 0.66rem/1 var(--font-nunito); font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
-  .lc-carrinho { min-width: 54px; }
+  .lc-carrinho { min-width: 50px; }
+  .lc-acoes { gap: 5px; }
   .lc-carrinho:hover, .lc-carrinho.aberto { background: rgb(255 255 255 / 0.2); }
   .lc-atend-painel, .lc-conta-painel, .lc-cart-painel { position: absolute; top: calc(100% + 8px); right: 0; left: auto; max-width: calc(100vw - 24px); }
 
   /* menu (esquerda) + busca */
-  .lc-hamb-m { order: -1; display: grid; place-items: center; flex: none; width: 46px; height: 44px; padding: 0; border-radius: 14px; background: rgb(255 255 255 / 0.14); gap: 4px; align-content: center; }
+  .lc-hamb-m { order: 1; display: grid; place-items: center; flex: none; width: 46px; height: 44px; padding: 0; border-radius: 14px; background: rgb(255 255 255 / 0.14); gap: 4px; align-content: center; }
   .lc-hamb-m span, .lc-hamb-m span:nth-child(2) { width: 20px; height: 2.4px; }
   .lc-hamb-m span:nth-child(2) { width: 14px; justify-self: start; margin-left: 13px; }
   .lc-busca { height: 44px; border-radius: 14px; padding: 0 4px 0 14px; }
 
-  /* faixa: compre online e retire na loja */
-  .lc-retira { display: flex; align-items: center; gap: 9px; padding: 9px 16px; background: linear-gradient(90deg, #fff4e3, #ffe5c2); border-bottom: 1px solid #ffd39c; color: #0142c2; font: 700 0.86rem/1.25 var(--font-nunito); text-decoration: none; }
-  .lc-retira b { color: #c25e00; font-weight: 900; }
-  .lc-retira svg { width: 20px; height: 20px; flex: none; color: #ec7400; stroke-width: 1.8; }
-  .lc-retira span { flex: 1; }
-  .lc-retira .lc-retira-seta { width: 16px; height: 16px; color: #0142c2; }
-  .lc.rolado .lc-retira { display: none; }
+  /* aba "Retirar": compre online e retire na loja */
+  .lc-retira-aba { display: block; position: static; }
+  .lc-retira-btn { display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 62px; height: 50px; padding: 4px 8px; border: 0; border-radius: 14px; background: rgb(254 137 0 / 0.95); color: #fff; transition: background 0.15s, transform 0.12s; }
+  .lc-retira-btn:active { transform: scale(0.95); }
+  .lc-retira-btn.aberto { background: #fff; color: #c25e00; }
+  .lc-retira-btn.aberto > svg, .lc-atend-btn.aberto > svg, .lc-conta-btn[aria-expanded="true"] > svg { stroke: currentColor; color: inherit; }
+  .lc-retira-btn > svg { width: 22px; height: 22px; stroke-width: 1.7; }
+  .lc-retira-painel { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; display: grid; gap: 8px; width: min(300px, calc(100vw - 24px)); padding: 16px; border-radius: 16px; background: #fff; color: var(--tinta); box-shadow: 0 18px 40px -10px rgb(6 26 74 / 0.4); animation: ia-sobe 0.25s ease; }
+  .lc-retira-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #fff1dd; color: #ec7400; }
+  .lc-retira-ic svg { width: 22px; height: 22px; }
+  .lc-retira-painel b { color: var(--noite); font: 900 1.02rem var(--font-nunito); }
+  .lc-retira-painel p { margin: 0; color: var(--tinta-2); font-size: 0.86rem; line-height: 1.45; }
+  .lc-retira-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .lc-retira-acoes a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border-radius: 12px; background: #eef4ff; color: var(--manto-2); font: 800 0.86rem var(--font-nunito); text-decoration: none; }
+  .lc-retira-acoes a.lc-retira-pri { background: #fe8900; color: #fff; }
+  .lc-retira-acoes svg { width: 16px; height: 16px; }
 
   /* ---------- menu lateral em cartões ---------- */
   .lc-gaveta { gap: 10px; overflow-y: auto; overscroll-behavior: contain; }

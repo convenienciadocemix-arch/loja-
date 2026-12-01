@@ -122,6 +122,16 @@ export function Cabecalho({
     setContaFixo(false);
     setContaHover(false);
   };
+  // Aba "Retirar" (celular): compre online e retire na loja
+  const [retira, setRetira] = useState(false);
+  useEffect(() => {
+    if (!retira) return;
+    const fora = (e: PointerEvent) => {
+      if (!(e.target as Element).closest(".lc-retira-aba")) setRetira(false);
+    };
+    addEventListener("pointerdown", fora);
+    return () => removeEventListener("pointerdown", fora);
+  }, [retira]);
 
   useEffect(() => {
     fetch("/api/conta", { cache: "no-store" })
@@ -420,6 +430,44 @@ export function Cabecalho({
               )}
             </div>
 
+            {/* Celular: compre online e retire na loja (mesmo estilo da aba Atendimento) */}
+            <div className="lc-retira-aba">
+              <button
+                type="button"
+                className={`lc-acao lc-retira-btn${retira ? " aberto" : ""}`}
+                aria-expanded={retira}
+                aria-controls="lc-retira-painel"
+                onClick={() => {
+                  setRetira((r) => !r);
+                  fecharAtend();
+                  fecharConta();
+                }}
+              >
+                <Icone d={I.loja} />
+                <em className="lc-tab">Retirar</em>
+              </button>
+              {retira && (
+                <div id="lc-retira-painel" className="lc-retira-painel" role="region" aria-label="Compre online e retire na loja">
+                  <span className="lc-retira-ic" aria-hidden="true">
+                    <Icone d={I.loja} />
+                  </span>
+                  <b>Compre online e retire na loja</b>
+                  <p>Escolha no site, pague com Pix e retire grátis{marca.contato.endereco ? ` na ${marca.contato.endereco.split(" - ")[0]}` : " na loja"}, sem fila.</p>
+                  <div className="lc-retira-acoes">
+                    <Link href="/produtos/" className="lc-retira-pri" onClick={() => setRetira(false)}>
+                      Ver produtos
+                    </Link>
+                    {marca.contato.endereco && (
+                      <a href={linkMapa(marca.contato.endereco)} target="_blank" rel="noopener" onClick={() => setRetira(false)}>
+                        <Icone d={I.mapa} />
+                        Como chegar
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
             {/* Bem-vindo(a) / Entrar ou Cadastrar */}
             <div
               className="lc-conta"
@@ -611,15 +659,6 @@ export function Cabecalho({
           </div>
         </div>
       </div>
-
-      {/* Celular: compre online e retire na loja (sempre à vista) */}
-      <Link href="/como-comprar/" className="lc-retira">
-        <Icone d={I.loja} />
-        <span>
-          Compre online e <b>retire na loja grátis</b>
-        </span>
-        <Icone d="m9 6 6 6-6 6" className="lc-retira-seta" />
-      </Link>
 
       {/* Menu / Faixa de categorias */}
       <div id="lc-faixa-categorias" className="lc-menu">

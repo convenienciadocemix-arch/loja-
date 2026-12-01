@@ -9,6 +9,7 @@ import { urlCategoria } from "@/lib/urls";
 import { useMarca } from "./MarcaContexto";
 
 const D = {
+  produtos: "M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8",
   inicio: "M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z",
   categorias: "M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
   atendimento: "M4 13v-1a8 8 0 0 1 16 0v1M4 13a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 13a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2zM18 17v.5a3.5 3.5 0 0 1-3.5 3.5H12",
@@ -60,8 +61,10 @@ export function BarraApp({ categorias, clienteNome, temOferta, temMaisVendidos }
     painel ??
     (rota === "/"
       ? "inicio"
-      : rota.startsWith("/categoria") || rota.startsWith("/produto") || rota === "/ofertas/" || rota === "/mais-vendidos/"
+      : rota.startsWith("/categoria")
         ? "categorias"
+        : rota.startsWith("/produto") || rota === "/ofertas/" || rota === "/mais-vendidos/"
+          ? "produtos"
         : rota.startsWith("/conta/") || rota.startsWith("/rastrear/")
             ? "conta"
             : rota === "/fale-conosco/"
@@ -78,6 +81,10 @@ export function BarraApp({ categorias, clienteNome, temOferta, temMaisVendidos }
           <span className="ba-ic"><Ic d={D.inicio} /></span>
           Início
         </Link>
+        <Link href="/produtos/" className={ativa === "produtos" ? "ativo" : undefined} onClick={() => setPainel(null)}>
+          <span className="ba-ic"><Ic d={D.produtos} /></span>
+          Produtos
+        </Link>
         <button type="button" className={ativa === "categorias" ? "ativo" : undefined} aria-expanded={painel === "categorias"} aria-controls="ba-categorias" onClick={() => alternar("categorias")}>
           <span className="ba-ic"><Ic d={D.categorias} /></span>
           Categorias
@@ -89,10 +96,6 @@ export function BarraApp({ categorias, clienteNome, temOferta, temMaisVendidos }
         <Link href="/carrinho/" className={rota === "/carrinho/" ? "ativo" : undefined} onClick={() => setPainel(null)}>
           <span className="ba-ic"><Ic d={D.carrinho} /></span>
           Carrinho
-        </Link>
-        <Link href="/conta/" className={ativa === "conta" ? "ativo" : undefined} onClick={() => setPainel(null)}>
-          <span className="ba-ic"><Ic d={D.usuario} /></span>
-          {clienteNome ? "Conta" : "Entrar"}
         </Link>
       </nav>
 

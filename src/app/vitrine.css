@@ -194,7 +194,7 @@
 .lj-compacta li { counter-increment: mv; min-width: 0; }
 .lj-compacta a { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px; border: 1px solid var(--linha); border-radius: 16px; background: var(--papel); color: var(--tinta); text-decoration: none; }
 .lj-compacta a:hover { border-color: var(--ouro); }
-.lj-compacta a::before { content: counter(mv); position: absolute; top: -8px; left: -8px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ouro); color: var(--noite); font: 900 0.8rem var(--font-nunito), Nunito, sans-serif; }
+/* sem numeração (1, 2, 3…) na lista de mais vendidos */
 .lj-compacta-img { flex: none; width: 76px; height: 76px; border-radius: 12px; overflow: hidden; background: var(--nevoa); }
 .lj-compacta-img img { width: 100%; height: 100%; object-fit: cover; }
 .lj-compacta-txt { display: grid; gap: 4px; min-width: 0; }
@@ -288,7 +288,7 @@
 /* faixa com banner próprio do celular: no computador a <picture> não muda nada; no celular o banner aparece
    inteiro (sem corte e sem degradê), no lugar dos textos, e os botões ficam logo abaixo */
 .lj-faixa-quadro { display: contents; }
-@media (max-width: 768px) {
+@media all {
   .lj-faixa-larga.com-celular { display: flex; flex-direction: column; padding: 0; gap: 0; overflow: hidden; }
   .lj-faixa-larga.com-celular .lj-faixa-quadro { display: block; order: -1; }
   .lj-faixa-larga.com-celular .lj-faixa-foto { position: static; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; -webkit-mask-image: none; mask-image: none; border-radius: 0; filter: none; }
@@ -296,4 +296,10 @@
   .lj-faixa-larga.com-celular .lj-faixa-txt > :not(.lj-faixa-ctas) { display: none; }
   .lj-faixa-larga.com-celular .lj-faixa-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
   .lj-faixa-larga.com-celular .lj-faixa-btn { justify-content: center; min-height: 46px; padding: 0 12px; }
+}
+
+@media (min-width: 769px) {
+  .lj-faixa-larga.com-celular .lj-faixa-txt { padding: 18px 24px 22px; }
+  .lj-faixa-larga.com-celular .lj-faixa-ctas { display: flex; justify-content: center; gap: 14px; }
+  .lj-faixa-larga.com-celular .lj-faixa-btn { min-width: 220px; min-height: 50px; }
 }

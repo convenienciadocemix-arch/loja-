@@ -416,8 +416,7 @@ function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
       {s.imagem &&
         (s.imagemCelular ? (
           <picture className="lj-faixa-quadro">
-            <source media="(max-width: 768px)" srcSet={s.imagemCelular} />
-            <img className="lj-faixa-foto" src={s.imagem} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />
+            <img className="lj-faixa-foto" src={s.imagemCelular} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />
           </picture>
         ) : (
           <img className="lj-faixa-foto" src={s.imagem} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />

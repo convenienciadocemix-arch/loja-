@@ -59,7 +59,14 @@ const MARCAS: [RegExp, string][] = [
 ];
 const marcaDa = (p: Produto) => p.marca ?? MARCAS.find(([r]) => r.test(p.nome))?.[1];
 
-export const PRODUTOS: Produto[] = TODOS.map((p) => ({ ...p, categoria: categoriaDa(p), marca: marcaDa(p) }));
+/**
+ * Versão das fotos no endereço (?v=): quando uma foto é trocada mantendo o mesmo nome de arquivo, aumente o número
+ * para celulares e navegadores baixarem a nova (as imagens ficam em cache por 30 dias e no app instalado).
+ */
+export const VERSAO_FOTOS = 3;
+const comVersao = (url: string) => (url.startsWith("/produtos/") && !url.includes("?") ? `${url}?v=${VERSAO_FOTOS}` : url);
+
+export const PRODUTOS: Produto[] = TODOS.map((p) => ({ ...p, imagem: comVersao(p.imagem), categoria: categoriaDa(p), marca: marcaDa(p) }));
 
 /**
  * SEO das categorias: título da página (aba do navegador e Google) e texto de abertura (descrição da categoria,

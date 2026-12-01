@@ -21,7 +21,7 @@
           "texto": "Queijo, presunto, churrasco, cebola, requeijão e mix, em 47 g e 90 g. A partir de R$ 3,59.",
           "botao": "Ver Fofura",
           "link": "/produtos/?busca=Fofura",
-          "imagem": "/produtos/fofura/fofura-mix-90g.webp",
+          "imagem": "/produtos/fofura/fofura-mix-90g.webp?v=3",
           "cor": "creme"
         },
         {
@@ -31,7 +31,7 @@
           "texto": "Cebola, queijo e presunto. E o Bacon 70 g por R$ 4,00.",
           "botao": "Ver Roma Lovers",
           "link": "/produtos/?busca=Roma Lovers",
-          "imagem": "/produtos/romanato/roma-lovers-queijo-70g.webp",
+          "imagem": "/produtos/romanato/roma-lovers-queijo-70g.webp?v=3",
           "cor": "vinho"
         },
         {
@@ -41,7 +41,7 @@
           "texto": "Uva, maracujá, limão, tutti-frutti, abacaxi, menta e groselha.",
           "botao": "Ver gelinhos",
           "link": "/produtos/?busca=Gelinho",
-          "imagem": "/produtos/gelinho/gelinhos-todos.png",
+          "imagem": "/produtos/gelinho/gelinhos-todos.png?v=3",
           "cor": "creme"
         },
         {
@@ -51,7 +51,7 @@
           "texto": "Sorvetes, doces, balas, bebidas, chocolates, salgadinhos, pastilhas, chicletes e mercearia no Jardim São João.",
           "botao": "Ver produtos",
           "link": "/produtos/",
-          "imagem": "/banners/produtos-doce-mix.webp",
+          "imagem": "/banners/produtos-doce-mix.webp?v=3",
           "cor": "nevoa"
         },
         {
@@ -61,7 +61,7 @@
           "texto": "Açaí no copo, picolés de fruta e sorvete de massa em vários sabores.",
           "botao": "Ver sorvetes",
           "link": "/categoria/sorvetes/",
-          "imagem": "/produtos/conveniencia/acai-frooty-500ml.webp",
+          "imagem": "/produtos/conveniencia/acai-frooty-500ml.webp?v=3",
           "cor": "nevoa"
         },
         {
@@ -71,7 +71,7 @@
           "texto": "O presente certo para qualquer ocasião.",
           "botao": "Ver bombons",
           "link": "/produtos/?busca=bombom",
-          "imagem": "/produtos/conveniencia/bombom-lacta-favoritos-250g.webp",
+          "imagem": "/produtos/conveniencia/bombom-lacta-favoritos-250g.webp?v=3",
           "cor": "vinho"
         }
       ],
@@ -82,7 +82,7 @@
           "titulo": "Fofura Queijo a partir de R$ 3,59",
           "botao": "Comprar",
           "link": "/produto/fofura-queijo-47g/",
-          "imagem": "/produtos/fofura/fofura-queijo-90g.webp",
+          "imagem": "/produtos/fofura/fofura-queijo-90g.webp?v=3",
           "cor": "ouro"
         },
         {
@@ -91,7 +91,7 @@
           "titulo": "Coca-Cola 2 litros por R$ 11,99",
           "botao": "Comprar",
           "link": "/produto/coca-cola-2l/",
-          "imagem": "/produtos/conveniencia/coca-cola-2l.webp",
+          "imagem": "/produtos/conveniencia/coca-cola-2l.webp?v=3",
           "cor": "azul"
         }
       ]
@@ -115,7 +115,7 @@
           "titulo": "10 sabores por R$ 3,50",
           "botao": "Comprar",
           "link": "/produtos/?busca=Torcida",
-          "imagem": "/produtos/torcida/torcida-pimenta-mexicana-35g.webp",
+          "imagem": "/produtos/torcida/torcida-pimenta-mexicana-35g.webp?v=3",
           "cor": "navy"
         },
         {
@@ -124,7 +124,7 @@
           "titulo": "Pipoca doce, salgada e de chocolate",
           "botao": "Comprar",
           "link": "/produtos/?busca=pipoca",
-          "imagem": "/produtos/conveniencia/pipoca-yoki-chocolate-100g.webp",
+          "imagem": "/produtos/conveniencia/pipoca-yoki-chocolate-100g.webp?v=3",
           "cor": "azul"
         },
         {
@@ -133,7 +133,7 @@
           "titulo": "Bacon 70 g por R$ 4,00",
           "botao": "Comprar",
           "link": "/produto/roma-lovers-bacon-70g/",
-          "imagem": "/produtos/romanato/romanato-bacon-70g.webp",
+          "imagem": "/produtos/romanato/romanato-bacon-70g.webp?v=3",
           "cor": "creme"
         }
       ]
@@ -151,7 +151,7 @@
         "titulo": "Açaí Frooty cremoso 500 ml",
         "botao": "Pedir agora",
         "link": "/produto/acai-frooty-500ml/",
-        "imagem": "/produtos/conveniencia/acai-frooty-500ml.webp",
+        "imagem": "/produtos/conveniencia/acai-frooty-500ml.webp?v=3",
         "cor": "nevoa"
       }
     },
@@ -175,9 +175,9 @@
       "link": "/quem-somos/",
       "botao2": "Fale conosco",
       "link2": "/fale-conosco/",
-      "imagem": "/marca/banner-principal.webp",
+      "imagem": "/marca/banner-principal.webp?v=3",
       "cor": "navy",
-      "imagemCelular": "/marca/banner-celular.webp"
+      "imagemCelular": "/marca/banner-celular.webp?v=3"
     },
     {
       "id": "beneficios",
@@ -222,7 +222,7 @@
         "titulo": "Gibi, pé de moleque, suspiro e maria mole",
         "botao": "Ver doces",
         "link": "/categoria/doces/",
-        "imagem": "/produtos/conveniencia/gibi-doce-de-amendoim.webp",
+        "imagem": "/produtos/conveniencia/gibi-doce-de-amendoim.webp?v=3",
         "cor": "ouro"
       }
     },
@@ -264,7 +264,7 @@
       "titulo": "Todos os sabores Fofura",
       "botao": "Ver Fofura",
       "link": "/produtos/?busca=Fofura",
-      "imagem": "/produtos/fofura/fofura-cebola-90g.webp",
+      "imagem": "/produtos/fofura/fofura-cebola-90g.webp?v=3",
       "cor": "creme"
     },
     {
@@ -273,7 +273,7 @@
       "titulo": "Chokito, Prestígio e Suflair",
       "botao": "Ver chocolates",
       "link": "/categoria/chocolates/",
-      "imagem": "/produtos/conveniencia/chokito-32g.webp",
+      "imagem": "/produtos/conveniencia/chokito-32g.webp?v=3",
       "cor": "ouro"
     }
   ]

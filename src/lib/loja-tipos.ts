@@ -265,7 +265,7 @@ export const CORES_BLOCO: Record<CorBloco, { nome: string; fundo: string; degrad
   azul: { nome: "Rosa balas", fundo: "#db2777", degrade: "linear-gradient(135deg, #f472b6 0%, #ec4899 45%, #be185d 100%)", texto: "#ffffff", escuro: "#9d174d" },
   ouro: { nome: "Chocolate", fundo: "#6b3a1e", degrade: "linear-gradient(135deg, #a0602f 0%, #7a4220 45%, #4a250f 100%)", texto: "#ffffff", escuro: "#3f1f0b" },
   nevoa: { nome: "Roxo açaí", fundo: "#6d28d9", degrade: "linear-gradient(135deg, #a78bfa 0%, #7c3aed 45%, #5b21b6 100%)", texto: "#ffffff", escuro: "#4c1d95" },
-  creme: { nome: "Azul sorvete", fundo: "#0891b2", degrade: "linear-gradient(135deg, #67e8f9 0%, #06b6d4 45%, #0e7490 100%)", texto: "#ffffff", escuro: "#155e75" },
+  creme: { nome: "Azul sorvete", fundo: "#0891b2", degrade: "linear-gradient(135deg, #1cc2e3 0%, #0891b2 45%, #0e6a85 100%)", texto: "#ffffff", escuro: "#155e75" },
   vinho: { nome: "Vermelho presente", fundo: "#c81e1e", degrade: "linear-gradient(135deg, #f87171 0%, #dc2626 50%, #991b1b 100%)", texto: "#ffffff", escuro: "#7f1d1d" },
 };
 

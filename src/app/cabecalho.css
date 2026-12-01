@@ -484,10 +484,10 @@ html.ba-travado, html.ba-travado body { overflow: hidden; }
   @keyframes ia-sobe { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 
   /* ---------- vitrine mais enxuta no celular (menos rolagem) ---------- */
-  .lj-hero .lj-slide { min-height: 0; grid-template-columns: minmax(0, 1fr) 118px; padding: 22px 14px 44px 20px; gap: 10px; }
+  .lj-hero .lj-slide { min-height: 0; grid-template-columns: minmax(0, 1fr) 142px; padding: 22px 14px 44px 20px; gap: 10px; }
   .lj-slide-txt h2 { font-size: 1.32rem !important; line-height: 1.15; }
   .lj-slide-txt p:not(.lj-slide-selo) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.86rem; }
   .lj-slide-btn { min-height: 42px !important; padding: 0 18px !important; font-size: 0.9rem !important; }
-  .lj-hero .lj-slide-img { width: 118px; }
+  .lj-hero .lj-slide-img { width: 142px; }
   .lj-laterais .lj-lateral { min-height: 150px; padding: 18px; }
 }

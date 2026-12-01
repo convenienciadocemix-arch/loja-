@@ -197,7 +197,7 @@ function ListaDespesas({ dados, agir, filtro, titulo }: PropsSecao & { filtro: (
   return (
     <>
       <div className="la-titulo">
-        <h2 style={{ margin: 0, font: "800 1.15rem var(--font-nunito)" }}>{titulo}</h2>
+        <h2>{titulo}</h2>
         <a href="#despesa/nova" className="la-btn la-btn-pri">Nova despesa</a>
       </div>
       {lista.length === 0 ? (
@@ -267,7 +267,7 @@ function ListaEquipe({ dados, agir }: PropsSecao) {
   return (
     <>
       <div className="la-titulo">
-        <h2 style={{ margin: 0, font: "800 1.15rem var(--font-nunito)" }}>Equipe e Recursos Humanos</h2>
+        <h2>Equipe e Recursos Humanos</h2>
         <div className="la-linha">
           <a href="#funcionario/ecommerce" className="la-btn">Modelo: Operador E-commerce</a>
           <a href="#funcionario/novo" className="la-btn la-btn-pri">Novo colaborador</a>

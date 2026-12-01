@@ -116,6 +116,7 @@ export function SecoesLoja({ v, Cartao, catalogo }: { v: Vitrine; Cartao: (p: Ca
 function Hero({ s }: { s: Extract<Secao, { tipo: "hero" }> }) {
   const [i, setI] = useState(0);
   const [pausa, setPausa] = useState(false);
+  const toque = useRef<{ x: number; y: number; id: number } | null>(null);
   const n = s.slides.length;
   const laterais = (s.laterais ?? []).slice(0, 2);
   const plano = useContext(PlanoBanners);
@@ -124,11 +125,44 @@ function Hero({ s }: { s: Extract<Secao, { tipo: "hero" }> }) {
     const t = setInterval(() => setI((x) => (x + 1) % n), Math.max(3, s.trocarSegundos) * 1000);
     return () => clearInterval(t);
   }, [n, pausa, s.trocarSegundos]);
+
+  /** No celular: deslizar o dedo troca o slide (gesto horizontal; vertical continua rolando a página). */
+  const noPonteiro = (e: React.PointerEvent) => {
+    if (n < 2 || e.pointerType === "mouse") return;
+    toque.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    setPausa(true);
+  };
+  const soltarPonteiro = (e: React.PointerEvent) => {
+    const t = toque.current;
+    if (!t || t.id !== e.pointerId) return;
+    toque.current = null;
+    const dx = e.clientX - t.x;
+    const dy = e.clientY - t.y;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      setI((x) => (dx < 0 ? (x + 1) % n : (x - 1 + n) % n));
+    }
+    setPausa(false);
+  };
+
   if (!n && !laterais.length) return null;
   return (
     <div className={`lj-hero-area${laterais.length ? " com-laterais" : ""}`}>
       {n > 0 && (
-        <section className="lj-hero" aria-roledescription="carrossel" aria-label="Destaques da loja" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} onFocus={() => setPausa(true)} onBlur={() => setPausa(false)}>
+        <section
+          className="lj-hero"
+          aria-roledescription="carrossel"
+          aria-label="Destaques da loja"
+          onMouseEnter={() => setPausa(true)}
+          onMouseLeave={() => setPausa(false)}
+          onFocus={() => setPausa(true)}
+          onBlur={() => setPausa(false)}
+          onPointerDown={noPonteiro}
+          onPointerUp={soltarPonteiro}
+          onPointerCancel={() => {
+            toque.current = null;
+            setPausa(false);
+          }}
+        >
           <div className="lj-hero-trilho" style={{ transform: `translateX(-${i * 100}%)` }}>
             {s.slides.map((sl, k) => (
               <div key={sl.id} className="lj-slide" style={{ ...plano.get(sl.id), ...fotoFundo(sl.imagem) }} aria-hidden={k !== i} inert={k !== i} role="group" aria-roledescription="slide" aria-label={`${k + 1} de ${n}`}>

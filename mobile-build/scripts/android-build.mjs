@@ -21,4 +21,4 @@ const origem = tipo === "aab" ? "android/app/build/outputs/bundle/release/app-re
 mkdirSync(path.join(raiz, "saida"), { recursive: true });
 const destino = path.join("saida", tipo === "aab" ? "doce-mix.aab" : "doce-mix.apk");
 copyFileSync(path.join(raiz, origem), path.join(raiz, destino));
-console.log(`Pronto: mobile-build/${destino.replace(/\/g, "/")}`);
+console.log(`Pronto: mobile-build/${destino.replace(/\\/g, "/")}`);

@@ -497,27 +497,29 @@ html.ba-travado, html.ba-travado body { overflow: hidden; }
 }
 
 /* ===================================================================================
-   ESTILO DOS BANNERS (v3)
-   - Carrossel principal: vitrine clara (fundo suave, produto "fantasma" atrás do texto, trio de produtos,
-     título forte escuro, botão escuro e setas + bolinhas no canto inferior direito)
-   - Banners de destaque (laterais, promoções, destaques): cor forte, título em caixa alta e produtos
-     empilhados grandes, saindo da borda
+   ESTILO DOS BANNERS (v4)
+   - Carrossel principal: cores vivas (fundo forte do banner, texto branco, botão branco)
+   - Banners de destaque (laterais, promoções): cor forte, título em caixa alta e produtos empilhados
    =================================================================================== */
-.lj-hero .lj-slide { background: linear-gradient(115deg, color-mix(in srgb, var(--lj-fundo, #0b4fd1) 9%, #f8fafd) 0%, color-mix(in srgb, var(--lj-fundo, #0b4fd1) 20%, #eef3fa) 100%); color: #0b1220; }
-.lj-hero .lj-slide::after { display: none; }
-.lj-hero .lj-slide::before { inset: -18% 52% -18% -16%; background-size: contain; opacity: 0.13; filter: grayscale(0.15) blur(1.5px); transform: rotate(-8deg) scale(1.05); }
-.lj-hero .lj-slide-selo { padding: 0; background: none; box-shadow: none; color: #0b1220; font: 800 0.98rem var(--font-nunito); letter-spacing: 0; }
-.lj-hero .lj-slide h2 { color: #0b1220; letter-spacing: -0.035em; text-shadow: none; }
-.lj-hero .lj-slide p:not(.lj-slide-selo) { color: #334155; text-shadow: none; opacity: 1; }
-.lj-hero .lj-slide-btn { background: #0b1220; color: #fff; box-shadow: 0 12px 26px -10px rgb(11 18 32 / 0.55); }
-.lj-hero .lj-slide-btn:hover { background: #0142c2; }
-.lj-hero .lj-slide-img img { filter: none; }
+.lj-hero { touch-action: pan-y; }
+.lj-hero .lj-slide {
+  background: radial-gradient(120% 90% at 90% 20%, rgb(255 255 255 / 0.16), transparent 55%), var(--lj-degrade, var(--lj-fundo));
+  color: #fff;
+}
+.lj-hero .lj-slide::after { display: block; }
+.lj-hero .lj-slide::before { inset: -18% 52% -18% -16%; background-size: contain; opacity: 0.16; filter: blur(1px); transform: rotate(-8deg) scale(1.05); }
+.lj-hero .lj-slide-selo { padding: 0; background: none; box-shadow: none; color: #fff; opacity: 0.95; font: 800 0.98rem var(--font-nunito); letter-spacing: 0; }
+.lj-hero .lj-slide h2 { color: #fff; letter-spacing: -0.035em; text-shadow: 0 3px 18px rgb(0 0 0 / 0.22); }
+.lj-hero .lj-slide p:not(.lj-slide-selo) { color: rgb(255 255 255 / 0.92); text-shadow: 0 1px 8px rgb(0 0 0 / 0.18); opacity: 1; }
+.lj-hero .lj-slide-btn { background: #fff; color: var(--lj-escuro, #0b1220); box-shadow: 0 12px 26px -10px rgb(0 0 0 / 0.45); }
+.lj-hero .lj-slide-btn:hover { background: #0b1220; color: #fff; }
+.lj-hero .lj-slide-img img { filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.28)); }
 @media (min-width: 760px) { .lj-hero .lj-slide-img { width: min(100%, 540px); } }
 
 .lj-hero-nav { position: absolute; right: 18px; bottom: 16px; z-index: 3; display: flex; align-items: center; gap: 10px; }
 .lj-hero-nav .lj-pontos { position: static; transform: none; gap: 6px; }
-.lj-hero .lj-hero-nav .lj-pontos button { width: 9px; height: 9px; border: 0; background: rgb(11 18 32 / 0.22); opacity: 1; }
-.lj-hero .lj-hero-nav .lj-pontos button[aria-current="true"] { width: 9px; background: #0b1220; }
+.lj-hero .lj-hero-nav .lj-pontos button { width: 9px; height: 9px; border: 0; background: rgb(255 255 255 / 0.45); opacity: 1; }
+.lj-hero .lj-hero-nav .lj-pontos button[aria-current="true"] { width: 9px; background: #fff; }
 .lj-hero-seta { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #0b1220; box-shadow: 0 6px 16px -6px rgb(11 18 32 / 0.35); transition: transform 0.15s, background 0.15s; }
 .lj-hero-seta:hover { background: #0b1220; color: #fff; }
 .lj-hero-seta:active { transform: scale(0.94); }
@@ -550,16 +552,3 @@ html.ba-travado, html.ba-travado body { overflow: hidden; }
   .lj-hero .lj-slide { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); padding: 36px 28px 64px 60px; gap: 8px; }
   .lj-hero .lj-slide-img { width: 100%; justify-self: end; }
 }
-
-/* carrossel principal com cores vivas (fundo na cor forte do banner, texto branco) */
-.lj-hero .lj-slide { background: var(--lj-degrade, var(--lj-fundo)); color: #fff; }
-.lj-hero .lj-slide::after { display: block; }
-.lj-hero .lj-slide::before { opacity: 0.16; filter: blur(1px); }
-.lj-hero .lj-slide-selo { color: #fff; opacity: 0.95; }
-.lj-hero .lj-slide h2 { color: #fff; text-shadow: 0 3px 18px rgb(0 0 0 / 0.22); }
-.lj-hero .lj-slide p:not(.lj-slide-selo) { color: rgb(255 255 255 / 0.92); text-shadow: 0 1px 8px rgb(0 0 0 / 0.18); }
-.lj-hero .lj-slide-btn { background: #fff; color: var(--lj-escuro, #0b1220); box-shadow: 0 12px 26px -10px rgb(0 0 0 / 0.45); }
-.lj-hero .lj-slide-btn:hover { background: #0b1220; color: #fff; }
-.lj-hero .lj-slide-img img { filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.28)); }
-.lj-hero .lj-hero-nav .lj-pontos button { background: rgb(255 255 255 / 0.45); }
-.lj-hero .lj-hero-nav .lj-pontos button[aria-current="true"] { background: #fff; }

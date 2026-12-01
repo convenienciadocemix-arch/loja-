@@ -205,7 +205,7 @@ h1, h2, h3, h4, .headline { font-family: var(--font-nunito); letter-spacing: -0.
 .tr-ctrl { display: none; }
 @media (max-width: 768px) {
   .tr { min-width: 0; }
-  .tr-lista.tr-lista { position: relative; display: flex !important; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tr-lista.tr-lista { position: relative; display: flex !important; gap: 12px; margin-inline: -16px; padding: 4px 16px 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pinch-zoom; }
   .tr-lista::-webkit-scrollbar { display: none; }
   .tr-lista > li { flex: 0 0 78% !important; display: flex !important; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
   .tr-lista > li > * { width: 100%; }

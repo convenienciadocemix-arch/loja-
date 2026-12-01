@@ -1,6 +1,8 @@
 "use client";
 
 import { Setas } from "@/components/loja/Setas";
+import { useMarca } from "@/components/loja/MarcaContexto";
+import { linkWhatsapp } from "@/lib/marca";
 import { Trilho } from "@/components/loja/Trilho";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { Vitrine } from "@/lib/loja-dados";
@@ -388,6 +390,7 @@ function tituloComDestaque(t: string) {
 
 /** Faixa larga em azul-marinho, com até dois botões e imagem de fundo opcional. */
 function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
+  const zap = useMarca().contato.whatsapp;
   return (
     <section className={`lj-secao lj-faixa-larga${s.imagem ? " com-foto" : ""}${s.imagemCelular ? " com-celular" : ""}`} aria-label={s.titulo.replace(/\*/g, "")}>
       <div className="lj-faixa-txt">
@@ -415,9 +418,17 @@ function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
       </div>
       {s.imagem &&
         (s.imagemCelular ? (
-          <picture className="lj-faixa-quadro">
+          <div className="lj-faixa-quadro">
             <img className="lj-faixa-foto" src={s.imagemCelular} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />
-          </picture>
+            {/* A área "Pedidos pelo WhatsApp" da arte vira um botão de verdade (posição em % da imagem) */}
+            {zap && (
+              <a className="lj-faixa-zap" href={linkWhatsapp(zap, "Olá! Quero fazer um pedido na Doce Mix.")} target="_blank" rel="noopener" aria-label={`Fazer pedido pelo WhatsApp ${zap}`}>
+                <span className="lj-faixa-zap-dica" aria-hidden="true">
+                  Fazer pedido
+                </span>
+              </a>
+            )}
+          </div>
         ) : (
           <img className="lj-faixa-foto" src={s.imagem} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />
         ))}

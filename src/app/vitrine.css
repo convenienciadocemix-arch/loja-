@@ -285,21 +285,18 @@
 .pf-setas svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 640px) { .lj-cat-lista { grid-auto-columns: 112px; } .lj-cat-img { width: 100px; height: 100px; } }
 
-/* faixa com banner próprio do celular: no computador a <picture> não muda nada; no celular o banner aparece
-   inteiro (sem corte e sem degradê), no lugar dos textos, e os botões ficam logo abaixo */
-.lj-faixa-quadro { display: contents; }
-@media all {
-  .lj-faixa-larga.com-celular { display: flex; flex-direction: column; padding: 0; gap: 0; overflow: hidden; }
-  .lj-faixa-larga.com-celular .lj-faixa-quadro { display: block; order: -1; }
-  .lj-faixa-larga.com-celular .lj-faixa-foto { position: static; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; -webkit-mask-image: none; mask-image: none; border-radius: 0; filter: none; }
-  .lj-faixa-larga.com-celular .lj-faixa-txt { max-width: none; padding: 14px 16px 16px; gap: 0; }
-  .lj-faixa-larga.com-celular .lj-faixa-txt > :not(.lj-faixa-ctas) { display: none; }
-  .lj-faixa-larga.com-celular .lj-faixa-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
-  .lj-faixa-larga.com-celular .lj-faixa-btn { justify-content: center; min-height: 46px; padding: 0 12px; }
-}
-
-@media (min-width: 769px) {
-  .lj-faixa-larga.com-celular .lj-faixa-txt { padding: 18px 24px 22px; }
-  .lj-faixa-larga.com-celular .lj-faixa-ctas { display: flex; justify-content: center; gap: 14px; }
-  .lj-faixa-larga.com-celular .lj-faixa-btn { min-width: 220px; min-height: 50px; }
-}
+/* faixa com banner completo (todas as telas): o banner aparece inteiro, sem os botões de baixo; a área
+   "Pedidos pelo WhatsApp" da arte é um botão interativo por cima da imagem */
+.lj-faixa-larga.com-celular { display: block; padding: 0; min-height: 0; overflow: hidden; }
+.lj-faixa-larga.com-celular .lj-faixa-txt { display: none; }
+.lj-faixa-larga.com-celular .lj-faixa-quadro { position: relative; display: block; }
+.lj-faixa-larga.com-celular .lj-faixa-foto { position: static; display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; -webkit-mask-image: none; mask-image: none; border-radius: 0; filter: none; }
+.lj-faixa-zap { position: absolute; left: 2.2%; top: 81.2%; width: 21.4%; height: 13.2%; z-index: 2; border-radius: 999px; outline: none; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; animation: lj-zap-pulso 2.2s ease-out infinite; }
+.lj-faixa-zap:hover, .lj-faixa-zap:focus-visible { transform: scale(1.04); background: rgb(255 255 255 / 0.12); box-shadow: 0 0 0 3px #fff, 0 12px 28px rgb(18 140 74 / 0.55); animation: none; }
+.lj-faixa-zap:active { transform: scale(0.97); }
+.lj-faixa-zap-dica { position: absolute; left: 50%; bottom: calc(100% + 26%); padding: 5px 12px; border-radius: 999px; background: #25d366; color: #fff; font: 900 clamp(0.62rem, 1vw, 0.82rem) var(--font-nunito); white-space: nowrap; transform: translate(-50%, 6px); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25); }
+.lj-faixa-zap:hover .lj-faixa-zap-dica, .lj-faixa-zap:focus-visible .lj-faixa-zap-dica { opacity: 1; transform: translate(-50%, 0); }
+@keyframes lj-zap-pulso { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.7); } 70% { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); } 100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0); } }
+@media (prefers-reduced-motion: reduce) { .lj-faixa-zap { animation: none; } }
+/* área de toque maior que o desenho (dedo no celular), sem mudar o visual */
+.lj-faixa-zap::after { content: ""; position: absolute; inset: -14px -8px; }

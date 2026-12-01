@@ -25,7 +25,7 @@ export function Inicio({ dados }: PropsSecao) {
 
   return (
     <>
-      {semPagamento && <p className="la-faixa erro">Nenhuma forma de pagamento está ativa: ninguém consegue finalizar a compra. Ative uma em Configurações › Formas de pagamento.</p>}
+      {semPagamento && <p className="la-faixa erro">Nenhuma forma de pagamento está ativa: ninguém consegue finalizar a compra. Ative uma em Formas de pagamento.</p>}
       {!dados.config.geral.lojaAberta && <p className="la-faixa">A loja está fechada para compras. Abra em Configurações › Geral.</p>}
       <GlassLojaDashboard dados={dados} />
     </>

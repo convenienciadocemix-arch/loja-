@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import GlassLojaDashboard from "@/components/ui/glass-loja-dashboard";
 import { brl, type Pedido, STATUS_PEDIDO } from "@/lib/loja-tipos";
 import type { PropsSecao } from "./PainelLoja";
 import { Caixa, dataBr, Selo, Vazio } from "./ui";
@@ -19,84 +20,13 @@ function somar(pedidos: Pedido[]) {
 /* ---------- início ---------- */
 
 export function Inicio({ dados }: PropsSecao) {
-  const hoje = dia(new Date());
-  const inicioMes = hoje.slice(0, 8) + "01";
-  const mes = somar(dados.pedidos.filter((p) => p.criado.slice(0, 10) >= inicioMes));
-  const doDia = somar(dados.pedidos.filter((p) => p.criado.slice(0, 10) === hoje));
-  const aFazer = dados.pedidos.filter((p) => ["pendente", "aguardando", "processando"].includes(p.status));
-  const baixo = dados.produtos.filter((p) => p.gerenciarEstoque && (p.estoque ?? 0) <= dados.config.produtos.estoqueBaixo && p.status === "publicado");
   const semPagamento = !Object.values(dados.config.pagamentos).some((x) => x.ativo);
-
-  const passos = [
-    { feito: dados.produtos.some((p) => p.status === "publicado"), texto: "Cadastrar produtos", link: "#novo-produto" },
-    { feito: !!dados.config.geral.endereco, texto: "Preencher o endereço da loja", link: "#config/geral" },
-    { feito: dados.config.pagamentos.pix.ativo && !!dados.config.pagamentos.pix.chave, texto: "Ativar o Pix com a chave da loja", link: "#config/pagamentos" },
-    { feito: dados.config.frete.zonas.length > 0, texto: "Conferir as zonas e valores de frete", link: "#config/entrega" },
-    { feito: !!dados.config.emails.avisarNovoPedido, texto: "Escolher quem é avisado de novos pedidos", link: "#config/emails" },
-  ];
-  const faltam = passos.filter((p) => !p.feito);
 
   return (
     <>
-      <div className="la-titulo">
-        <h1>Início</h1>
-      </div>
       {semPagamento && <p className="la-faixa erro">Nenhuma forma de pagamento está ativa: ninguém consegue finalizar a compra. Ative uma em Configurações › Pagamentos.</p>}
       {!dados.config.geral.lojaAberta && <p className="la-faixa">A loja está fechada para compras. Abra em Configurações › Geral.</p>}
-
-      <div className="la-cartoes">
-        <div className="la-cartao-num"><small>Vendas hoje</small><b>{brl(doDia.bruto)}</b><span>{doDia.n} pedido(s)</span></div>
-        <div className="la-cartao-num"><small>Vendas no mês</small><b>{brl(mes.bruto)}</b><span>{mes.n} pedido(s) · {mes.itens} item(ns)</span></div>
-        <div className="la-cartao-num"><small>Ticket médio no mês</small><b>{brl(mes.ticket)}</b><span>por pedido pago</span></div>
-        <div className="la-cartao-num"><small>Pedidos para cuidar</small><b>{aFazer.length}</b><span>pendentes ou em separação</span></div>
-      </div>
-
-      <div className="la-duas">
-        <Caixa titulo="Pedidos para cuidar" acoes={<a href="#pedidos" className="la-mini-link">Todos os pedidos</a>}>
-          {aFazer.length === 0 ? (
-            <p className="la-ajuda">Nada pendente.</p>
-          ) : (
-            <ul className="la-lista-simples">
-              {aFazer.slice(0, 8).map((p) => (
-                <li key={p.id}>
-                  <a href={`#pedido/${p.id}`}>
-                    <b>#{p.numero}</b> {p.cliente.nome}
-                  </a>
-                  <Selo cor={STATUS_PEDIDO[p.status].cor}>{STATUS_PEDIDO[p.status].nome}</Selo>
-                  <span>{brl(p.total)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Caixa>
-        <div className="la-pilha">
-          {faltam.length > 0 && (
-            <Caixa titulo="Deixe a loja pronta">
-              <ul className="la-passos">
-                {passos.map((p) => (
-                  <li key={p.texto} className={p.feito ? "feito" : ""}>
-                    <a href={p.link}>{p.texto}</a>
-                  </li>
-                ))}
-              </ul>
-            </Caixa>
-          )}
-          <Caixa titulo="Estoque baixo" acoes={<a href="#produtos" className="la-mini-link">Produtos</a>}>
-            {baixo.length === 0 ? (
-              <p className="la-ajuda">Nenhum produto com estoque baixo.</p>
-            ) : (
-              <ul className="la-lista-simples">
-                {baixo.map((p) => (
-                  <li key={p.id}>
-                    <a href={`#produto/${p.id}`}>{p.nome}</a>
-                    <span className="la-alerta">{p.estoque ?? 0} un.</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Caixa>
-        </div>
-      </div>
+      <GlassLojaDashboard dados={dados} />
     </>
   );
 }

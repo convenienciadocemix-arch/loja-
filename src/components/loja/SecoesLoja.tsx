@@ -445,9 +445,11 @@ function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
                 <span className="lj-alvo-dica" aria-hidden="true">
                   {b.dica}
                 </span>
-                <span className="lj-alvo-ind" aria-hidden="true">
+                {/* mãozinha "clicando" (anel no toque), para mostrar que a área é um botão */}
+                <span className="lj-alvo-mao" aria-hidden="true">
+                  <span className="lj-alvo-toque" />
                   <svg viewBox="0 0 24 24">
-                    <path d="M7 17 17 7M9 7h8v8" />
+                    <path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.8 2.8l3.6 3.6C6.7 20.3 8.4 21.2 11.2 21.2H13a8 8 0 0 0 8-8V11a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0v-.5a2 2 0 0 0-3-1.7" />
                   </svg>
                 </span>
               </a>

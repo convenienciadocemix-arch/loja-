@@ -93,8 +93,9 @@ try {
         $itens = array_values(array_filter($c['itens'], fn ($i) => $i['qtd'] > 0 && ($i['erro'] ?? '') !== 'Esgotado'));
         if (!$itens) throw new RuntimeException('O carrinho está vazio ou os produtos esgotaram.');
         if (!empty($b->cupom) && !empty($c['erroCupom'])) throw new RuntimeException($c['erroCupom']);
-        if (!empty($cfg->frete->exigirEndereco) && !$e) throw new RuntimeException('Informe o endereço de entrega.');
-        if ($e && !empty($c['erro'])) throw new RuntimeException($c['erro']);
+        $ehRetirada = $c['frete'] && in_array($c['frete']['metodo'], ids_retirada($cfg), true);
+        if (!empty($cfg->frete->exigirEndereco) && !$e && !$ehRetirada) throw new RuntimeException('Informe o endereço de entrega ou escolha retirar na loja.');
+        if ($e && !empty($c['erro']) && !$ehRetirada) throw new RuntimeException($c['erro']);
         if (!empty($pg['soRetirada']) && $c['frete'] && !preg_match('/retirad/i', $c['frete']['nome']) && $c['frete']['valor'] > 0) throw new RuntimeException('Pagar na retirada vale só para retirada na loja.');
 
         $agora = agora_iso();

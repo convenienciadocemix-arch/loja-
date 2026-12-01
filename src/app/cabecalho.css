@@ -383,3 +383,101 @@ html.ba-travado, html.ba-travado body { overflow: hidden; }
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
   .lc-gaveta, .lc-gaveta.aberta [style*="--i"] { transition: none; animation: none; }
 }
+
+/* ===================================================================================
+   CELULAR ESTILO APLICATIVO (v2): topo em duas linhas, abas com ícone, faixa "retire na loja",
+   menu lateral em cartões e convite para instalar o app
+   =================================================================================== */
+.lc-tab, .lc-retira, .ia-aviso { display: none; }
+@media (max-width: 768px) {
+  .lc-topo { display: none; }
+  .lc .lc-meio-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; padding: 10px 0 12px; }
+  .lc.rolado .lc-meio-in { padding: 8px 0 10px; }
+  .lc-marca { order: 0; flex: none; }
+  .lc-marca-img, .lc.rolado .lc-marca-img { height: 44px; max-width: 44px; }
+  .lc-acoes { order: 1; flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 6px; position: relative; }
+  .lc-busca-wrap { order: 2; flex: 1 1 100%; gap: 8px; }
+
+  /* abas: Atendimento, Entrar/Olá e Carrinho, com ícone e rótulo curto */
+  .lc-atend, .lc-conta { display: block; position: static; }
+  .lc-atend-btn, .lc-conta-btn, .lc-carrinho { display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 66px; height: 50px; padding: 4px 8px; border: 0; border-radius: 14px; background: rgb(255 255 255 / 0.12); color: #fff; transition: background 0.15s, transform 0.12s; }
+  .lc-atend-btn:active, .lc-conta-btn:active, .lc-carrinho:active { transform: scale(0.95); }
+  .lc-atend-btn.aberto, .lc-conta-btn[aria-expanded="true"] { background: #fff; color: var(--manto-2); }
+  .lc-atend-btn > span, .lc-conta-btn > span { display: none; }
+  .lc-atend-btn > svg, .lc-conta-btn > svg { width: 22px; height: 22px; color: currentColor; stroke-width: 1.7; }
+  .lc-tab { display: block; max-width: 76px; overflow: hidden; color: inherit; font: 800 0.66rem/1 var(--font-nunito); font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+  .lc-carrinho { min-width: 54px; }
+  .lc-carrinho:hover, .lc-carrinho.aberto { background: rgb(255 255 255 / 0.2); }
+  .lc-atend-painel, .lc-conta-painel, .lc-cart-painel { position: absolute; top: calc(100% + 8px); right: 0; left: auto; max-width: calc(100vw - 24px); }
+
+  /* menu (esquerda) + busca */
+  .lc-hamb-m { order: -1; display: grid; place-items: center; flex: none; width: 46px; height: 44px; padding: 0; border-radius: 14px; background: rgb(255 255 255 / 0.14); gap: 4px; align-content: center; }
+  .lc-hamb-m span, .lc-hamb-m span:nth-child(2) { width: 20px; height: 2.4px; }
+  .lc-hamb-m span:nth-child(2) { width: 14px; justify-self: start; margin-left: 13px; }
+  .lc-busca { height: 44px; border-radius: 14px; padding: 0 4px 0 14px; }
+
+  /* faixa: compre online e retire na loja */
+  .lc-retira { display: flex; align-items: center; gap: 9px; padding: 9px 16px; background: linear-gradient(90deg, #fff4e3, #ffe5c2); border-bottom: 1px solid #ffd39c; color: #0142c2; font: 700 0.86rem/1.25 var(--font-nunito); text-decoration: none; }
+  .lc-retira b { color: #c25e00; font-weight: 900; }
+  .lc-retira svg { width: 20px; height: 20px; flex: none; color: #ec7400; stroke-width: 1.8; }
+  .lc-retira span { flex: 1; }
+  .lc-retira .lc-retira-seta { width: 16px; height: 16px; color: #0142c2; }
+  .lc.rolado .lc-retira { display: none; }
+
+  /* ---------- menu lateral em cartões ---------- */
+  .lc-gaveta { gap: 10px; overflow-y: auto; overscroll-behavior: contain; }
+  .lg-topo { align-items: center; padding-bottom: 6px; }
+  .lg-topo > div { flex: 1; min-width: 0; }
+  .lg-logo { flex: none; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 4px 12px rgb(1 66 194 / 0.18); }
+  .lg-topo b { font-size: 1.12rem; }
+  .lg-ic { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: #eef4ff; color: var(--manto-2); }
+  .lg-ic svg { width: 21px; height: 21px; stroke-width: 1.6; }
+  .lg-ic-azul { background: var(--manto-2); color: #fff; }
+  .lg-ic-laranja { background: #fe8900; color: #fff; }
+  .lg-ic-verde { background: #e7f8ee; color: #128c4a; }
+  .lg-txt { display: grid; flex: 1; min-width: 0; gap: 1px; }
+  .lg-txt b { color: var(--noite); font: 800 0.98rem/1.2 var(--font-nunito); }
+  .lg-txt small { color: var(--tinta-3); font: 500 0.78rem/1.3 var(--font-inter); }
+  .lg-chev { width: 18px !important; height: 18px !important; flex: none; color: #a9b8d3; }
+  .lg-conta, .lg-retira { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; text-decoration: none; transition: transform 0.12s; }
+  .lg-conta:active, .lg-retira:active { transform: scale(0.98); }
+  .lg-conta { background: linear-gradient(135deg, #eef4ff, #e1ebff); }
+  .lg-retira { background: linear-gradient(135deg, #fff4e3, #ffe6c4); }
+  .lg-retira-mapa { display: grid; justify-items: center; gap: 1px; flex: none; color: #c25e00; font: 800 0.66rem var(--font-nunito); }
+  .lg-retira-mapa svg { width: 20px; height: 20px; }
+  .lg-tit { margin: 8px 0 0; }
+  .lg-cats a, .lg-atalhos a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 4px; border-bottom: 1px solid #eef1f6; color: var(--noite); text-decoration: none; }
+  .lg-cats a:active, .lg-atalhos a:active { background: #f6f8fc; }
+  .lg-cats a .lg-ic svg, .lg-atalhos .lg-ic svg { width: 21px; height: 21px; color: currentColor; transform: none; }
+  .lg-cats a[aria-current="true"] .lg-ic { background: var(--manto-2); color: #fff; }
+  .lg-cats a svg.lg-chev { transition: transform 0.2s; }
+  .lg-atalhos { display: grid; }
+  .lg-atalhos a:last-child { border-bottom: 0; }
+
+  /* ---------- instalar o app ---------- */
+  .ia-cartao { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px 12px; align-items: center; padding: 14px; border-radius: 18px; background: linear-gradient(135deg, #0142c2, #0b4fd1 60%, #3a78f0); color: #fff; }
+  .ia-cartao img { border-radius: 12px; background: #fff; }
+  .ia-cartao b { display: block; font: 900 0.98rem var(--font-nunito); }
+  .ia-cartao small { display: block; color: rgb(255 255 255 / 0.85); font-size: 0.78rem; line-height: 1.3; }
+  .ia-cartao button { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; border-radius: 12px; background: #fe8900; color: #fff; font: 900 0.95rem var(--font-nunito); }
+  .ia-cartao svg, .ia-aviso svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ia-passos { grid-column: 1 / -1; display: grid; gap: 8px; margin: 2px 0 0; padding: 12px 12px 12px 30px; border-radius: 12px; background: rgb(255 255 255 / 0.12); font-size: 0.84rem; line-height: 1.35; }
+  .ia-passos svg { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; }
+
+  .ia-aviso { position: fixed; left: 12px; right: 12px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 59; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 32px; align-items: center; gap: 10px; max-width: 440px; margin: 0 auto; padding: 10px 10px 10px 12px; border-radius: 18px; background: #fff; box-shadow: 0 18px 40px -12px rgb(6 26 74 / 0.45); animation: ia-sobe 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .ia-aviso img { border-radius: 12px; }
+  .ia-aviso-txt b { display: block; color: var(--noite); font: 900 0.92rem var(--font-nunito); }
+  .ia-aviso-txt small { color: var(--tinta-3); font-size: 0.76rem; }
+  .ia-aviso-btn { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: #fe8900; color: #fff; font: 900 0.86rem var(--font-nunito); }
+  .ia-aviso-x { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #f1f4f9; color: var(--tinta-2); }
+  .ia-aviso .ia-passos { background: #f1f4f9; color: var(--tinta); }
+  @keyframes ia-sobe { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- vitrine mais enxuta no celular (menos rolagem) ---------- */
+  .lj-hero .lj-slide { min-height: 0; grid-template-columns: minmax(0, 1fr) 118px; padding: 22px 14px 44px 20px; gap: 10px; }
+  .lj-slide-txt h2 { font-size: 1.32rem !important; line-height: 1.15; }
+  .lj-slide-txt p:not(.lj-slide-selo) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.86rem; }
+  .lj-slide-btn { min-height: 42px !important; padding: 0 18px !important; font-size: 0.9rem !important; }
+  .lj-hero .lj-slide-img { width: 118px; }
+  .lj-laterais .lj-lateral { min-height: 150px; padding: 18px; }
+}

@@ -567,13 +567,27 @@ function calcular($d, array $linhas, array $opc): array
             unset($o);
         }
     }
+    // Retirada na loja: sempre disponível (com ou sem CEP), como primeira opção
+    $retiradas = [];
+    foreach ($cfg->frete->zonas as $z) foreach ($z->metodos as $m) {
+        if (!empty($m->ativo) && $m->tipo === 'retirada' && !achar($opcoes, fn ($x) => $x['id'] === $m->id) && !achar($retiradas, fn ($x) => $x['id'] === $m->id)) {
+            $o = ['id' => $m->id, 'nome' => $m->nome, 'valor' => (int) $m->valor, 'origem' => 'zona'];
+            if (!empty($m->prazo)) $o['prazo'] = $m->prazo;
+            $retiradas[] = $o;
+        }
+    }
+    $opcoes = array_merge($retiradas, $opcoes);
     if (!$erro) {
         foreach (OPCOES_ENTREGA_APP as $app) {
             if (!achar($opcoes, fn ($x) => $x['id'] === $app['id'])) $opcoes[] = $app;
         }
     }
     $freteId = $opc['freteId'] ?? null;
-    $escolhido = achar($opcoes, fn ($o) => $o['id'] === $freteId) ?? ($temCep ? ($opcoes[0] ?? null) : null);
+    $idsRetirada = ids_retirada($cfg);
+    $escolhido = achar($opcoes, fn ($o) => $o['id'] === $freteId)
+        ?? ($temCep ? (achar($opcoes, fn ($o) => !in_array($o['id'], $idsRetirada, true)) ?? ($opcoes[0] ?? null)) : achar($opcoes, fn ($o) => in_array($o['id'], $idsRetirada, true)));
+    // Retirada escolhida: o CEP de fora da área não impede o pedido
+    if ($escolhido && in_array($escolhido['id'], $idsRetirada, true)) $erro = null;
     $frete = $escolhido ? ['metodo' => $escolhido['id'], 'nome' => $escolhido['nome'], 'valor' => $escolhido['valor']] : null;
 
     // Desconto do Pix
@@ -589,6 +603,14 @@ function calcular($d, array $linhas, array $opc): array
     $r += ['freteGratis' => $freteGratis, 'opcoesFrete' => $opcoes, 'frete' => $frete, 'total' => max(0, $total), 'temSobConsulta' => $temSobConsulta, 'pesoKg' => $pesoKg];
     if ($erro) $r['erro'] = $erro;
     return $r;
+}
+
+/** Ids dos métodos de retirada na loja (configurados nas zonas de frete do painel). */
+function ids_retirada($cfg): array
+{
+    $ids = [];
+    foreach ($cfg->frete->zonas as $z) foreach ($z->metodos as $m) if (($m->tipo ?? '') === 'retirada') $ids[] = $m->id;
+    return $ids;
 }
 
 function linhas_do_corpo($b): array

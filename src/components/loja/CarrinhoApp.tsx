@@ -399,7 +399,7 @@ export function CarrinhoApp() {
       return;
     }
     if (v?.config.exigirEndereco && !calc?.frete) {
-      setErroEnvio(calc?.erro ?? "Informe seu CEP ou escolha uma forma de entrega (Correios, transportadora, 99 Entregas ou Uber Entregas) antes de finalizar.");
+      setErroEnvio(calc?.erro ?? "Escolha retirar na loja, informe seu CEP para entrega ou escolha a entrega por aplicativo antes de finalizar.");
       return;
     }
     setEnviando(true);
@@ -474,6 +474,9 @@ export function CarrinhoApp() {
   }, [v]);
 
   const pgSelecionado = v?.config.pagamentos.find((x) => x.id === pagamento);
+  // Retirada na loja: endereço opcional
+  const ehRetirada = /retir/i.test(calc?.frete?.nome ?? "");
+  const exigeEndereco = !!v?.config.exigirEndereco && !ehRetirada;
   const opcoesTransportadora = useMemo(
     () => (calc?.opcoesFrete ?? []).filter((o) => o.origem !== "app-entrega"),
     [calc?.opcoesFrete],
@@ -868,7 +871,7 @@ export function CarrinhoApp() {
                 <div className="cr-frete-res">
                   {cidadeCep && <p className="cr-frete-cidade">Entrega para: {cidadeCep}</p>}
                   {calculandoFrete ? (
-                    <p className="cr-frete-carregando">Calculando frete (Correios e Frenet)…</p>
+                    <p className="cr-frete-carregando">Calculando as opções de entrega…</p>
                   ) : (
                     <>
                       {opcoesTransportadora.length > 0 ? (
@@ -886,7 +889,7 @@ export function CarrinhoApp() {
                         </p>
                       ) : (
                         <p className="cr-frete-dica">
-                          Digite seu CEP para calcular Correios e transportadoras, ou escolha chamar a entrega por aplicativo abaixo.
+                          Retire grátis na loja ou digite seu CEP para ver a entrega em Francisco Morato e região.
                         </p>
                       )}
 
@@ -1097,7 +1100,7 @@ export function CarrinhoApp() {
                       type="text"
                       inputMode="numeric"
                       maxLength={9}
-                      required={v?.config.exigirEndereco}
+                      required={exigeEndereco}
                       value={cl.cep}
                       onChange={(e) => {
                         const f = formatarCep(e.target.value);
@@ -1119,7 +1122,7 @@ export function CarrinhoApp() {
                     <span>Número</span>
                     <input
                       type="text"
-                      required={v?.config.exigirEndereco}
+                      required={exigeEndereco}
                       value={cl.numero}
                       onChange={(e) => setCl({ ...cl, numero: e.target.value })}
                     />
@@ -1129,7 +1132,7 @@ export function CarrinhoApp() {
                   <span>Rua / Avenida</span>
                   <input
                     type="text"
-                    required={v?.config.exigirEndereco}
+                    required={exigeEndereco}
                     value={cl.rua}
                     onChange={(e) => setCl({ ...cl, rua: e.target.value })}
                   />
@@ -1148,7 +1151,7 @@ export function CarrinhoApp() {
                     <span>Bairro</span>
                     <input
                       type="text"
-                      required={v?.config.exigirEndereco}
+                      required={exigeEndereco}
                       value={cl.bairro}
                       onChange={(e) => setCl({ ...cl, bairro: e.target.value })}
                     />
@@ -1158,7 +1161,7 @@ export function CarrinhoApp() {
                     <input
                       type="text"
                       maxLength={2}
-                      required={v?.config.exigirEndereco}
+                      required={exigeEndereco}
                       value={cl.uf}
                       onChange={(e) => setCl({ ...cl, uf: e.target.value.toUpperCase() })}
                       placeholder="SP"
@@ -1169,14 +1172,14 @@ export function CarrinhoApp() {
                   <span>Cidade</span>
                   <input
                     type="text"
-                    required={v?.config.exigirEndereco}
+                    required={exigeEndereco}
                     value={cl.cidade}
                     onChange={(e) => setCl({ ...cl, cidade: e.target.value })}
                   />
                 </label>
 
                 {calculandoFrete ? (
-                  <p className="cr-frete-carregando">Calculando frete (Correios e Frenet)…</p>
+                  <p className="cr-frete-carregando">Calculando as opções de entrega…</p>
                 ) : (
                   <>
                     {opcoesTransportadora.length > 0 ? (

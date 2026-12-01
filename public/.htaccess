@@ -49,6 +49,14 @@ AddDefaultCharset UTF-8
 
 ErrorDocument 404 /404.html
 
+# Service worker do app: sempre a versão mais nova
+<Files "sw.js">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+    Header set Service-Worker-Allowed "/"
+  </IfModule>
+</Files>
+
 # Arquivos internos: só o PHP lê
 <FilesMatch "^(_base\.php|loja-inicial\.json)$">
   Require all denied
@@ -67,8 +75,13 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # Cache: arquivos versionados do build (_next/static) por 1 ano; imagens por 30 dias; HTML sempre revalidado
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType application/manifest+json "access plus 1 day"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/jpeg "access plus 30 days"

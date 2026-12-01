@@ -24,7 +24,9 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE.url),
     title: { default: m.nome, template: `%s | ${m.nome}` },
     description: m.descricao,
-    icons: { icon: faviconDe(m), apple: faviconDe(m) },
+    icons: { icon: faviconDe(m), apple: "/app/apple-touch-icon.png" },
+    manifest: "/manifest.webmanifest",
+    appleWebApp: { capable: true, title: "Doce Mix", statusBarStyle: "default" },
     openGraph: { type: "website", locale: "pt_BR", siteName: m.nome, images: [previa] },
     twitter: { card: "summary_large_image", ...(x ? { site: `@${x}` } : {}), images: [previa] },
     robots: { index: true, follow: true, "max-image-preview": "large" },
@@ -32,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#0b4fd1" };
+export const viewport: Viewport = { themeColor: "#0b4fd1", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const marca = await lerMarca();

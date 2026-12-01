@@ -3,17 +3,19 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BarraApp } from "@/components/loja/BarraApp";
+import { AvisoInstalar, CartaoInstalar } from "@/components/loja/InstalarApp";
 import type { ItemMiniCarrinho } from "@/lib/carrinho-cliente";
 import type { Vitrine } from "@/lib/loja-dados";
 import { brl } from "@/lib/loja-tipos";
 import { useRadioAoVivo } from "@/lib/radio";
 import { linkTelefone, linkWhatsapp, redesDaMarca } from "@/lib/marca";
+import { linkMapa } from "@/lib/seo";
 import { urlCategoria, urlProduto } from "@/lib/urls";
 import { useMarca } from "./MarcaContexto";
 
-function Icone({ d }: { d: string }) {
+function Icone({ d, className }: { d: string; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
       <path d={d} />
     </svg>
   );
@@ -32,7 +34,26 @@ const I = {
   menu: "M4 6h16M4 12h16M4 18h16",
   lupa: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
   seta: "M6 9l6 6 6-6",
+  loja: "M4 9.5 5.5 4h13L20 9.5M4 9.5h16v10.5H4zM4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-5h4v5",
+  info: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.6v.4",
+  sacola: "M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8",
+  mapa: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  todos: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
 };
+
+/** Ícone de cada categoria (por nome), no mesmo traço fino dos demais. */
+const ICONE_CATEGORIA: Record<string, string> = {
+  sorvetes: "M8 10a4 4 0 0 1 8 0M7 10h10l-5 11zM9.6 6.4a2.4 2.4 0 0 1 4.8 0",
+  doces: "M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0M8 12 4 8.8v6.4zM16 12l4-3.2v6.4z",
+  balas: "M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12M12 15v6M9.2 8.6a3 3 0 0 1 5.6 1.4",
+  bebidas: "M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 13h8",
+  chocolates: "M6 3h12v18H6zM6 9h12M6 15h12M12 3v18",
+  salgadinhos: "M6 4h12l-1 3 1 13H6l1-13zM9 12c1 1 2 1 3 0s2-1 3 0",
+  pastilhas: "M3.5 12a4 4 0 0 1 4-4h9a4 4 0 0 1 0 8h-9a4 4 0 0 1-4-4zM12 8v8",
+  chicletes: "M4.5 8.5 16 4.2l3.5 11.3L8 19.8zM8.6 7l3.6 11.4",
+  mercearia: "M4 9h16l-1.5 10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM8 9l3-5M16 9l-3-5M9.5 13v3.5M14.5 13v3.5",
+};
+const iconeCategoria = (slug: string) => ICONE_CATEGORIA[slug] ?? I.todos;
 
 
 type Props = {
@@ -327,6 +348,7 @@ export function Cabecalho({
                 }}
               >
                 <Icone d={I.chat} />
+                <em className="lc-tab">Atendimento</em>
                 <span>
                   <small>Central de</small>
                   <b>
@@ -427,6 +449,7 @@ export function Cabecalho({
                 }}
               >
                 <Icone d={I.usuario} />
+                <em className="lc-tab">{clienteNome ? clienteNome.split(" ")[0] : "Entrar"}</em>
                 <span>
                   <small>{clienteNome ? "Olá," : "Bem-vindo(a)"}</small>
                   <b>
@@ -589,6 +612,15 @@ export function Cabecalho({
         </div>
       </div>
 
+      {/* Celular: compre online e retire na loja (sempre à vista) */}
+      <Link href="/como-comprar/" className="lc-retira">
+        <Icone d={I.loja} />
+        <span>
+          Compre online e <b>retire na loja grátis</b>
+        </span>
+        <Icone d="m9 6 6 6-6 6" className="lc-retira-seta" />
+      </Link>
+
       {/* Menu / Faixa de categorias */}
       <div id="lc-faixa-categorias" className="lc-menu">
         <div className="max-w-site lc-menu-in">
@@ -676,14 +708,40 @@ export function Cabecalho({
     {gaveta && <button type="button" className="lc-gaveta-veu" aria-label="Fechar menu" onClick={() => setGaveta(false)} />}
     <aside id="lc-gaveta" className={`lc-gaveta${gaveta ? " aberta" : ""}`} aria-label="Menu da loja" aria-hidden={!gaveta} inert={!gaveta}>
       <div className="lg-topo">
+        <img className="lg-logo" src={marca.logo.imagem || "/marca/logo.png"} alt="" width={44} height={44} />
         <div>
-          <small>{saudacao}{clienteNome ? `, ${clienteNome}` : ""}</small>
+          <small>{saudacao}{clienteNome ? `, ${clienteNome.split(" ")[0]}` : ""}</small>
           <b>O que você procura hoje?</b>
         </div>
         <button type="button" className="lg-fechar" aria-label="Fechar menu" onClick={() => setGaveta(false)}>
           <Icone d="M6 6l12 12M18 6 6 18" />
         </button>
       </div>
+
+      <Link href="/conta/" className="lg-conta" onClick={() => setGaveta(false)} style={{ "--i": 0 } as React.CSSProperties}>
+        <span className="lg-ic lg-ic-azul">
+          <Icone d={I.usuario} />
+        </span>
+        <span className="lg-txt">
+          <b>{clienteNome ? `Olá, ${clienteNome.split(" ")[0]}` : "Entrar ou cadastrar"}</b>
+          <small>{clienteNome ? "Minha conta, pedidos e favoritos" : "Acompanhe seus pedidos e compre mais rápido"}</small>
+        </span>
+        <Icone d="m9 6 6 6-6 6" className="lg-chev" />
+      </Link>
+
+      <a className="lg-retira" href={marca.contato.endereco ? linkMapa(marca.contato.endereco) : "/como-comprar/"} target="_blank" rel="noopener" style={{ "--i": 1 } as React.CSSProperties}>
+        <span className="lg-ic lg-ic-laranja">
+          <Icone d={I.loja} />
+        </span>
+        <span className="lg-txt">
+          <b>Compre online e retire na loja</b>
+          <small>Grátis · {marca.contato.endereco ? marca.contato.endereco.split(" - ")[0] : "na loja"}</small>
+        </span>
+        <span className="lg-retira-mapa">
+          <Icone d={I.mapa} />
+          Mapa
+        </span>
+      </a>
 
       {radioLigado && (
       <button
@@ -720,8 +778,14 @@ export function Cabecalho({
         {categorias.map((c, i) => (
           <li key={c.id} style={{ "--i": i + 1 } as React.CSSProperties}>
             <a href={urlCategoria(c.slug || c.id)} aria-current={cat === c.id ? "true" : undefined} onClick={() => setGaveta(false)}>
-              {c.nome}
-              <Icone d="m9 6 6 6-6 6" />
+              <span className="lg-ic">
+                <Icone d={iconeCategoria(c.slug || c.id)} />
+              </span>
+              <span className="lg-txt">
+                <b>{c.nome}</b>
+                <small>{v ? v.produtos.filter((p) => p.categorias.includes(c.id)).length : 0} produtos</small>
+              </span>
+              <Icone d="m9 6 6 6-6 6" className="lg-chev" />
             </a>
           </li>
         ))}
@@ -733,13 +797,40 @@ export function Cabecalho({
         {temMaisVendidos && <a href="/mais-vendidos/" onClick={() => setGaveta(false)}>Mais vendidos</a>}
       </div>
 
-      <nav className="lg-links" aria-label="Links da loja" style={{ "--i": categorias.length + 2 } as React.CSSProperties}>
-        <Link href="/rastrear/" onClick={() => setGaveta(false)}>Acompanhar pedido</Link>
-        <Link href="/fale-conosco/" onClick={() => setGaveta(false)}>Fale conosco</Link>
+      <p className="lg-tit">Ajuda</p>
+      <nav className="lg-atalhos" aria-label="Ajuda" style={{ "--i": categorias.length + 2 } as React.CSSProperties}>
+        <Link href="/rastrear/" onClick={() => setGaveta(false)}>
+          <span className="lg-ic"><Icone d={I.caminhao} /></span>
+          <span className="lg-txt"><b>Acompanhar pedido</b></span>
+          <Icone d="m9 6 6 6-6 6" className="lg-chev" />
+        </Link>
+        {marca.contato.whatsapp && (
+          <a href={linkWhatsapp(marca.contato.whatsapp, "Olá! Vim pelo app da Doce Mix.")} target="_blank" rel="noopener">
+            <span className="lg-ic lg-ic-verde"><Icone d={I.ajuda} /></span>
+            <span className="lg-txt"><b>Falar no WhatsApp</b><small>{marca.contato.whatsapp}</small></span>
+            <Icone d="m9 6 6 6-6 6" className="lg-chev" />
+          </a>
+        )}
+        <Link href="/como-comprar/" onClick={() => setGaveta(false)}>
+          <span className="lg-ic"><Icone d={I.sacola} /></span>
+          <span className="lg-txt"><b>Como comprar</b></span>
+          <Icone d="m9 6 6 6-6 6" className="lg-chev" />
+        </Link>
+        <Link href="/fale-conosco/" onClick={() => setGaveta(false)}>
+          <span className="lg-ic"><Icone d={I.chat} /></span>
+          <span className="lg-txt"><b>Fale conosco</b></span>
+          <Icone d="m9 6 6 6-6 6" className="lg-chev" />
+        </Link>
         {linksTopo.map((l) => (
-          <a key={l.nome + l.link} href={l.link}>{l.nome}</a>
+          <a key={l.nome + l.link} href={l.link} onClick={() => setGaveta(false)}>
+            <span className="lg-ic"><Icone d={I.info} /></span>
+            <span className="lg-txt"><b>{l.nome}</b></span>
+            <Icone d="m9 6 6 6-6 6" className="lg-chev" />
+          </a>
         ))}
       </nav>
+
+      <CartaoInstalar />
 
       <ul className="lg-redes" style={{ "--i": categorias.length + 3 } as React.CSSProperties}>
         {redes.map((r) => (
@@ -756,6 +847,7 @@ export function Cabecalho({
       </ul>
     </aside>
 
+    <AvisoInstalar />
     <BarraApp
       categorias={categorias.map((c) => {
         const deles = v!.produtos.filter((p) => p.categorias.includes(c.id));

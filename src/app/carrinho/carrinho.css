@@ -238,3 +238,13 @@
   .cr-acoes-fim { flex-direction: column-reverse; align-items: stretch; }
   .cr-btn-finalizar, .cr-btn-cont { width: 100%; justify-content: center; }
 }
+
+/* incentivo de entrega grátis */
+.cr-gratis { display: grid; gap: 8px; margin: 10px 0 4px; padding: 12px 14px; border-radius: 14px; background: #fff6ea; border: 1px solid #ffd9a8; color: #6b3a00; font-size: 0.88rem; }
+.cr-gratis p { margin: 0; line-height: 1.4; }
+.cr-gratis b { color: #c25e00; }
+.cr-gratis.ok { background: #eafaf1; border-color: #b8ebcd; color: #145c32; }
+.cr-gratis.ok b { color: #128c4a; }
+.cr-gratis-barra { display: block; height: 7px; border-radius: 999px; background: rgb(0 0 0 / 0.08); overflow: hidden; }
+.cr-gratis-barra i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #fe8900, #ffb347); transition: width 0.4s ease; }
+.cr-gratis.ok .cr-gratis-barra i { background: linear-gradient(90deg, #1aa251, #25d366); }

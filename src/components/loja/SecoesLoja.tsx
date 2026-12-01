@@ -3,6 +3,7 @@
 import { Setas } from "@/components/loja/Setas";
 import { useMarca } from "@/components/loja/MarcaContexto";
 import { linkWhatsapp } from "@/lib/marca";
+import { linkMapa } from "@/lib/seo";
 import { Trilho } from "@/components/loja/Trilho";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { Vitrine } from "@/lib/loja-dados";
@@ -390,7 +391,17 @@ function tituloComDestaque(t: string) {
 
 /** Faixa larga em azul-marinho, com até dois botões e imagem de fundo opcional. */
 function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
-  const zap = useMarca().contato.whatsapp;
+  const marca = useMarca();
+  const zap = marca.contato.whatsapp;
+  const insta = marca.redes.instagram;
+  const end = marca.contato.endereco;
+  const pos = (x0: number, y0: number, x1: number, y1: number) =>
+    ({ left: `${(x0 / 1983) * 100}%`, top: `${(y0 / 793) * 100}%`, width: `${((x1 - x0) / 1983) * 100}%`, height: `${((y1 - y0) / 793) * 100}%` }) as React.CSSProperties;
+  const botoesArte = [
+    end && { id: "visitar", href: linkMapa(end), rotulo: `Ver no mapa: ${end}`, dica: "Ver no mapa", pos: pos(57, 52, 412, 116) },
+    zap && { id: "zap", href: linkWhatsapp(zap, "Olá! Quero fazer um pedido na Doce Mix."), rotulo: `Fazer pedido pelo WhatsApp ${zap}`, dica: "Fazer pedido", pos: pos(46, 642, 470, 752) },
+    insta && { id: "insta", href: insta, rotulo: "Seguir a Doce Mix no Instagram", dica: "Seguir no Instagram", pos: pos(1442, 630, 1958, 760) },
+  ].filter(Boolean) as { id: string; href: string; rotulo: string; dica: string; pos: React.CSSProperties }[];
   return (
     <section className={`lj-secao lj-faixa-larga${s.imagem ? " com-foto" : ""}${s.imagemCelular ? " com-celular" : ""}`} aria-label={s.titulo.replace(/\*/g, "")}>
       <div className="lj-faixa-txt">
@@ -420,14 +431,19 @@ function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
         (s.imagemCelular ? (
           <div className="lj-faixa-quadro">
             <img className="lj-faixa-foto" src={s.imagemCelular} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />
-            {/* A área "Pedidos pelo WhatsApp" da arte vira um botão de verdade (posição em % da imagem) */}
-            {zap && (
-              <a className="lj-faixa-zap" href={linkWhatsapp(zap, "Olá! Quero fazer um pedido na Doce Mix.")} target="_blank" rel="noopener" aria-label={`Fazer pedido pelo WhatsApp ${zap}`}>
-                <span className="lj-faixa-zap-dica" aria-hidden="true">
-                  Fazer pedido
+            {/* Áreas da arte que viram botões de verdade (posição em % da imagem 1983×793) */}
+            {botoesArte.map((b) => (
+              <a key={b.id} className={`lj-faixa-alvo lj-alvo-${b.id}`} href={b.href} target="_blank" rel="noopener" aria-label={b.rotulo} style={b.pos}>
+                <span className="lj-alvo-dica" aria-hidden="true">
+                  {b.dica}
+                </span>
+                <span className="lj-alvo-ind" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
                 </span>
               </a>
-            )}
+            ))}
           </div>
         ) : (
           <img className="lj-faixa-foto" src={s.imagem} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />

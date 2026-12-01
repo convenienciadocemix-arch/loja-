@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EVENTO_CARRINHO, lerCarrinhoLocal, salvarCarrinhoLocal } from "@/lib/carrinho-cliente";
 import type { Vitrine } from "@/lib/loja-dados";
 import { brl, emPromocao, type LinhaCarrinho, precoAtual } from "@/lib/loja-tipos";
@@ -38,6 +38,16 @@ export function CompraProduto({ p, lojaAberta, pixDesconto }: { p: ProdutoV; loj
   const [esc, setEsc] = useState<Record<string, string>>({});
   const [linhas, setLinhas] = useState<LinhaCarrinho[]>([]);
   const [qtd, setQtd] = useState(1);
+  // Barra de compra fixa (celular): aparece quando a caixa de compra sai da tela
+  const caixa = useRef<HTMLDivElement>(null);
+  const [fora, setFora] = useState(false);
+  useEffect(() => {
+    const el = caixa.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const ob = new IntersectionObserver(([e]) => setFora(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
+    ob.observe(el);
+    return () => ob.disconnect();
+  }, []);
 
   useEffect(() => {
     const sinc = () => setLinhas(lerCarrinhoLocal());
@@ -74,7 +84,8 @@ export function CompraProduto({ p, lojaAberta, pixDesconto }: { p: ProdutoV; loj
   };
 
   return (
-    <div className="pp-compra">
+    <>
+    <div className="pp-compra" ref={caixa}>
       {preco === null ? (
         <p className="pp-preco-consulta">Preço sob consulta</p>
       ) : (
@@ -133,5 +144,29 @@ export function CompraProduto({ p, lojaAberta, pixDesconto }: { p: ProdutoV; loj
       )}
       {!lojaAberta && <p className="pp-aviso">A loja está fechada para novos pedidos no momento.</p>}
     </div>
+
+    {fora && p.tipo !== "externo" && !semEstoque && (
+      <div className="pp-fixa" role="region" aria-label="Comprar este produto">
+        <span className="pp-fixa-txt">
+          <small>{p.nome}</small>
+          <b>{preco === null ? "Sob consulta" : brl(preco)}</b>
+        </span>
+        {linha ? (
+          <Link href="/carrinho/" className="pp-fixa-btn">
+            Finalizar ({linha.qtd})
+          </Link>
+        ) : (
+          <button
+            type="button"
+            className="pp-fixa-btn"
+            disabled={!lojaAberta}
+            onClick={() => (precisaEscolher ? caixa.current?.scrollIntoView({ behavior: "smooth", block: "center" }) : gravar(qtd))}
+          >
+            {precisaEscolher ? "Escolher opções" : preco === null ? "Pedir orçamento" : "Adicionar"}
+          </button>
+        )}
+      </div>
+    )}
+    </>
   );
 }

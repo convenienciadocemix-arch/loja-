@@ -823,6 +823,32 @@ export function CarrinhoApp() {
               <strong>{brl(subtotal)}</strong>
             </div>
 
+            {/* Incentivo: quanto falta para a entrega grátis (regra configurada no painel) */}
+            {(() => {
+              const minimo = v?.config.freteGratisMinimo;
+              if (!minimo || subtotal <= 0) return null;
+              const falta = minimo - subtotal;
+              return (
+                <div className={`cr-gratis${falta <= 0 ? " ok" : ""}`}>
+                  <p>
+                    {falta > 0 ? (
+                      <>
+                        Faltam <b>{brl(falta)}</b> para a <b>entrega grátis</b> em Francisco Morato.
+                      </>
+                    ) : (
+                      <>
+                        <b>Você ganhou entrega grátis</b> em Francisco Morato.
+                      </>
+                    )}{" "}
+                    Retirada na loja é sempre grátis.
+                  </p>
+                  <span className="cr-gratis-barra" aria-hidden="true">
+                    <i style={{ width: `${Math.min(100, Math.round((subtotal / minimo) * 100))}%` }} />
+                  </span>
+                </div>
+              );
+            })()}
+
             {/* Calcule o frete */}
             <div className="cr-faixa">
               <div className="cr-linha-campo">

@@ -291,12 +291,19 @@
 .lj-faixa-larga.com-celular .lj-faixa-txt { display: none; }
 .lj-faixa-larga.com-celular .lj-faixa-quadro { position: relative; display: block; }
 .lj-faixa-larga.com-celular .lj-faixa-foto { position: static; display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; -webkit-mask-image: none; mask-image: none; border-radius: 0; filter: none; }
-.lj-faixa-zap { position: absolute; left: 2.2%; top: 81.2%; width: 21.4%; height: 13.2%; z-index: 2; border-radius: 999px; outline: none; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; animation: lj-zap-pulso 2.2s ease-out infinite; }
-.lj-faixa-zap:hover, .lj-faixa-zap:focus-visible { transform: scale(1.04); background: rgb(255 255 255 / 0.12); box-shadow: 0 0 0 3px #fff, 0 12px 28px rgb(18 140 74 / 0.55); animation: none; }
-.lj-faixa-zap:active { transform: scale(0.97); }
-.lj-faixa-zap-dica { position: absolute; left: 50%; bottom: calc(100% + 26%); padding: 5px 12px; border-radius: 999px; background: #25d366; color: #fff; font: 900 clamp(0.62rem, 1vw, 0.82rem) var(--font-nunito); white-space: nowrap; transform: translate(-50%, 6px); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25); }
-.lj-faixa-zap:hover .lj-faixa-zap-dica, .lj-faixa-zap:focus-visible .lj-faixa-zap-dica { opacity: 1; transform: translate(-50%, 0); }
-@keyframes lj-zap-pulso { 0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.7); } 70% { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); } 100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0); } }
-@media (prefers-reduced-motion: reduce) { .lj-faixa-zap { animation: none; } }
-/* área de toque maior que o desenho (dedo no celular), sem mudar o visual */
-.lj-faixa-zap::after { content: ""; position: absolute; inset: -14px -8px; }
+/* botões sobre a arte: invisíveis por cima do desenho, com um indicativo discreto (círculo branco com seta e um
+   anel suave) no canto; ao passar o mouse/foco, anel branco e etiqueta */
+.lj-faixa-alvo { position: absolute; z-index: 2; border-radius: 999px; outline: none; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+.lj-faixa-alvo::after { content: ""; position: absolute; inset: -14px -8px; } /* área de toque maior que o desenho */
+.lj-faixa-alvo:hover, .lj-faixa-alvo:focus-visible { transform: scale(1.03); background: rgb(255 255 255 / 0.1); box-shadow: 0 0 0 3px #fff, 0 12px 28px rgb(0 0 0 / 0.35); }
+.lj-faixa-alvo:active { transform: scale(0.97); }
+.lj-alvo-ind { position: absolute; top: -7px; right: -5px; display: grid; place-items: center; width: clamp(16px, 1.7vw, 24px); height: clamp(16px, 1.7vw, 24px); border-radius: 50%; background: #fff; color: #0142c2; box-shadow: 0 3px 10px rgb(0 0 0 / 0.3); }
+.lj-alvo-ind::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fff; animation: lj-alvo-anel 2.4s ease-out infinite; }
+.lj-alvo-ind svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.lj-alvo-zap .lj-alvo-ind { color: #128c4a; }
+.lj-alvo-insta .lj-alvo-ind { color: #d62976; }
+.lj-alvo-dica { position: absolute; left: 50%; bottom: calc(100% + 8px); padding: 5px 12px; border-radius: 999px; background: #fff; color: #0142c2; font: 900 clamp(0.62rem, 1vw, 0.82rem) var(--font-nunito); white-space: nowrap; transform: translate(-50%, 6px); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25); }
+.lj-alvo-visitar .lj-alvo-dica { top: calc(100% + 8px); bottom: auto; }
+.lj-faixa-alvo:hover .lj-alvo-dica, .lj-faixa-alvo:focus-visible .lj-alvo-dica { opacity: 1; transform: translate(-50%, 0); }
+@keyframes lj-alvo-anel { 0% { transform: scale(1); opacity: 0.9; } 80%, 100% { transform: scale(2.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lj-alvo-ind::before { animation: none; } }

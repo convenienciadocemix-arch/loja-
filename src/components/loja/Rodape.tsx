@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
 import type { Vitrine } from "@/lib/loja-dados";
 import { buscarLoja } from "@/lib/loja-viva";
@@ -143,11 +144,41 @@ export function Rodape({ v }: { v?: Vitrine | null }) {
   const categorias = dados ? dados.categorias.filter((c) => dados.produtos.some((p) => p.categorias.includes(c.id))) : [];
   const marca = useMarca();
   const c = marca.contato;
+  const rota = (usePathname() ?? "/").replace(/\/?$/, "/");
   const redes = redesDaMarca(marca);
   const zaps = [c.whatsapp, c.whatsapp2].filter(Boolean);
 
   return (
     <>
+    {/* Chamada para comprar (todas as páginas, menos carrinho e conta) */}
+    {!/^\/(carrinho|conta|admin)\//.test(rota) && (
+      <section className="cta-compra max-w-site" aria-label="Comprar na Doce Mix">
+        <div className="cta-compra-txt">
+          <small>Bateu vontade?</small>
+          <b>Escolha agora, pague com Pix e retire grátis na loja</b>
+        </div>
+        <div className="cta-compra-acoes">
+          <Link href="/produtos/" className="cta-compra-pri">
+            Comprar agora
+          </Link>
+          {c.whatsapp && (
+            <a href={linkWhatsapp(c.whatsapp, "Olá! Quero fazer um pedido na Doce Mix.")} target="_blank" rel="noopener" className="cta-compra-zap">
+              Pedir pelo WhatsApp
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+    {/* Computador: pedido rápido pelo WhatsApp (no celular há a aba Atendimento) */}
+    {c.whatsapp && (
+      <a className="zap-flutua" href={linkWhatsapp(c.whatsapp, "Olá! Quero fazer um pedido na Doce Mix.")} target="_blank" rel="noopener" aria-label="Fazer pedido pelo WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20l1.2-3.7A8.2 8.2 0 1 1 8 19z" />
+          <path d="M9.2 9.3c0 3 2.5 5.5 5.5 5.5l1-1.4-2-1-.9.9a4 4 0 0 1-2.1-2.1l.9-.9-1-2z" />
+        </svg>
+        <span>Fazer pedido</span>
+      </a>
+    )}
     <MarcasCarrossel />
     <footer className="lr">
       {marca.rodape.newsletter && <Newsletter />}

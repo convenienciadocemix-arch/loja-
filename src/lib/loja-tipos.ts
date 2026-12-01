@@ -298,7 +298,7 @@ export type Secao = Base &
     | { tipo: "banners"; banners: BannerPromo[] }
     | { tipo: "abas"; titulo: string; categorias: string[]; limite: number; banner: BannerPromo | null }
     | { tipo: "oferta"; titulo: string; texto: string; termina: string; produtos: string[] }
-    | { tipo: "faixa"; selo: string; titulo: string; texto: string; botao: string; link: string; botao2?: string; link2?: string; imagem: string; cor: CorBloco }
+    | { tipo: "faixa"; selo: string; titulo: string; texto: string; botao: string; link: string; botao2?: string; link2?: string; imagem: string; /** Banner próprio para o celular (aparece inteiro, no lugar dos textos). */ imagemCelular?: string; cor: CorBloco }
     | { tipo: "beneficios"; itens: Beneficio[] }
     | { tipo: "mais-vendidos"; titulo: string; limite: number }
     | { tipo: "depoimentos"; titulo: string; itens: Depoimento[] }

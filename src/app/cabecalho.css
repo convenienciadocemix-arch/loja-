@@ -302,7 +302,7 @@
 
   .ba-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 2px 0 16px; padding: 0; list-style: none; }
   .ba-cats a { display: grid; gap: 1px; padding: 10px; border-radius: 16px; background: var(--nevoa); color: var(--tinta); text-decoration: none; }
-  .ba-cat-foto { display: block; aspect-ratio: 4 / 3; margin-bottom: 7px; border-radius: 12px; background: #fff; overflow: hidden; }
+  .ba-cat-foto { display: block; aspect-ratio: 4 / 3; margin-bottom: 7px; border-radius: 12px; background: #dae6fb; overflow: hidden; }
   .ba-cat-foto img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
   .ba-cats b { font: 800 0.95rem var(--font-nunito); color: var(--noite); }
   .ba-cats small { font-size: 0.76rem; color: var(--tinta-3); }

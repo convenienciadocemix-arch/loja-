@@ -4,10 +4,10 @@
 @media (min-width: 900px) { .pp { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: start; } }
 
 .pp-galeria { display: grid; gap: 10px; min-width: 0; }
-.pp-foto { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--linha); border-radius: 22px; background: radial-gradient(70% 70% at 50% 45%, #fff 0%, transparent 70%), linear-gradient(160deg, #eef4ff, #e3ecfb); }
+.pp-foto { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--linha); border-radius: 22px; background: linear-gradient(160deg, #eaf1ff, #dae6fb); }
 .pp-foto img { width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 16px 18px rgb(1 66 194 / 0.2)); }
 .pp-miniaturas { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
-.pp-miniaturas button { display: grid; place-items: center; width: 72px; height: 72px; padding: 4px; border: 2px solid var(--linha); border-radius: 14px; background: #fff; }
+.pp-miniaturas button { display: grid; place-items: center; width: 72px; height: 72px; padding: 4px; border: 2px solid var(--linha); border-radius: 14px; background: #eaf1ff; }
 .pp-miniaturas button[aria-pressed="true"] { border-color: var(--manto); }
 .pp-miniaturas img { width: 100%; height: 100%; object-fit: contain; }
 @media (min-width: 900px) { .pp-galeria { position: sticky; top: 150px; } }

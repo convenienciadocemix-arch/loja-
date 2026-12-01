@@ -176,7 +176,8 @@
       "botao2": "Fale conosco",
       "link2": "/fale-conosco/",
       "imagem": "/marca/banner-principal.webp",
-      "cor": "navy"
+      "cor": "navy",
+      "imagemCelular": "/marca/banner-celular.webp"
     },
     {
       "id": "beneficios",

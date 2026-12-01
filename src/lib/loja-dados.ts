@@ -184,7 +184,11 @@ export async function lerMarca(): Promise<Marca> {
   return (await lerLoja()).config.marca;
 }
 
-export const vitrinePublica = async () => vitrine(await lerLoja());
+/** "70 g", "41,5 g", "2 litros": número e unidade nunca separados em linhas diferentes (espaço sem quebra). */
+const PESO = /(\d)\s+(kg|g|mg|ml|mL|l|L|litros?|un|unid)(?![\p{L}\d])/gu;
+export const pesoSemQuebra = (texto: string) => texto.replace(PESO, (_t, n: string, u: string) => n + String.fromCharCode(160) + u);
+
+export const vitrinePublica = async () => JSON.parse(pesoSemQuebra(JSON.stringify(vitrine(await lerLoja())))) as ReturnType<typeof vitrine>;
 
 /* ---------- o que a loja pública pode ver ---------- */
 

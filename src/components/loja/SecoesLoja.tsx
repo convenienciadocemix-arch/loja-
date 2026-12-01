@@ -389,7 +389,7 @@ function tituloComDestaque(t: string) {
 /** Faixa larga em azul-marinho, com até dois botões e imagem de fundo opcional. */
 function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
   return (
-    <section className={`lj-secao lj-faixa-larga${s.imagem ? " com-foto" : ""}`} aria-label={s.titulo.replace(/\*/g, "")}>
+    <section className={`lj-secao lj-faixa-larga${s.imagem ? " com-foto" : ""}${s.imagemCelular ? " com-celular" : ""}`} aria-label={s.titulo.replace(/\*/g, "")}>
       <div className="lj-faixa-txt">
         {s.selo && (
           <span className="lj-kicker">
@@ -413,7 +413,15 @@ function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
           )}
         </div>
       </div>
-      {s.imagem && <img className="lj-faixa-foto" src={s.imagem} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />}
+      {s.imagem &&
+        (s.imagemCelular ? (
+          <picture className="lj-faixa-quadro">
+            <source media="(max-width: 768px)" srcSet={s.imagemCelular} />
+            <img className="lj-faixa-foto" src={s.imagem} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />
+          </picture>
+        ) : (
+          <img className="lj-faixa-foto" src={s.imagem} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />
+        ))}
     </section>
   );
 }

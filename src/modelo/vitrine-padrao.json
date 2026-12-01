@@ -20,7 +20,7 @@
           "titulo": "Chegou Fofura em 6 sabores!",
           "texto": "Queijo, presunto, churrasco, cebola, requeijão e mix, em 47 g e 90 g. A partir de R$ 3,59.",
           "botao": "Ver Fofura",
-          "link": "/produtos?busca=Fofura",
+          "link": "/produtos/?busca=Fofura",
           "imagem": "/produtos/fofura/fofura-mix-90g.webp",
           "cor": "creme"
         },
@@ -30,7 +30,7 @@
           "titulo": "Salgadinhos 70 g por R$ 2,30",
           "texto": "Cebola, queijo e presunto. E o Bacon 70 g por R$ 4,00.",
           "botao": "Ver Roma Lovers",
-          "link": "/produtos?busca=Roma Lovers",
+          "link": "/produtos/?busca=Roma Lovers",
           "imagem": "/produtos/romanato/roma-lovers-queijo-70g.webp",
           "cor": "vinho"
         },
@@ -40,7 +40,7 @@
           "titulo": "Gelinho a R$ 1,00 em 7 sabores",
           "texto": "Uva, maracujá, limão, tutti-frutti, abacaxi, menta e groselha.",
           "botao": "Ver gelinhos",
-          "link": "/produtos?busca=Gelinho",
+          "link": "/produtos/?busca=Gelinho",
           "imagem": "/produtos/gelinho/gelinhos-todos.png",
           "cor": "creme"
         },
@@ -50,7 +50,7 @@
           "titulo": "Aqui tem sabor em todos os momentos!",
           "texto": "Sorvetes, doces, balas, bebidas, chocolates, salgadinhos, pastilhas, chicletes e mercearia no Jardim São João.",
           "botao": "Ver produtos",
-          "link": "/produtos",
+          "link": "/produtos/",
           "imagem": "/banners/produtos-doce-mix.webp",
           "cor": "nevoa"
         },
@@ -60,7 +60,7 @@
           "titulo": "Açaí, picolés e sorvete de massa por quilo",
           "texto": "Açaí no copo, picolés de fruta e sorvete de massa em vários sabores.",
           "botao": "Ver sorvetes",
-          "link": "/categoria/sorvetes",
+          "link": "/categoria/sorvetes/",
           "imagem": "/produtos/conveniencia/acai-frooty-500ml.webp",
           "cor": "nevoa"
         },
@@ -70,7 +70,7 @@
           "titulo": "Caixas de bombom Nestlé, Lacta e Garoto",
           "texto": "O presente certo para qualquer ocasião.",
           "botao": "Ver bombons",
-          "link": "/produtos?busca=bombom",
+          "link": "/produtos/?busca=bombom",
           "imagem": "/produtos/conveniencia/bombom-lacta-favoritos-250g.webp",
           "cor": "vinho"
         }
@@ -81,7 +81,7 @@
           "selo": "Fofura Queijo",
           "titulo": "Fofura Queijo a partir de R$ 3,59",
           "botao": "Comprar",
-          "link": "/produto/fofura-queijo-47g",
+          "link": "/produto/fofura-queijo-47g/",
           "imagem": "/produtos/fofura/fofura-queijo-90g.webp",
           "cor": "ouro"
         },
@@ -90,7 +90,7 @@
           "selo": "Bem gelada",
           "titulo": "Coca-Cola 2 litros por R$ 11,99",
           "botao": "Comprar",
-          "link": "/produto/coca-cola-2l",
+          "link": "/produto/coca-cola-2l/",
           "imagem": "/produtos/conveniencia/coca-cola-2l.webp",
           "cor": "azul"
         }
@@ -104,9 +104,9 @@
       "titulo": "Compre online e *retire na loja*",
       "texto": "Escolha no site, pague com Pix e retire pronto na Av. Jorge Amado, 475 — sem fila e sem frete. Ou receba em casa em Morato e região.",
       "botao": "Comprar agora",
-      "link": "/produtos",
+      "link": "/produtos/",
       "botao2": "Como comprar",
-      "link2": "/como-comprar",
+      "link2": "/como-comprar/",
       "imagem": "/banners/produtos-doce-mix.webp",
       "cor": "navy"
     },
@@ -128,7 +128,7 @@
           "selo": "Torcida",
           "titulo": "10 sabores por R$ 3,50",
           "botao": "Comprar",
-          "link": "/produtos?busca=Torcida",
+          "link": "/produtos/?busca=Torcida",
           "imagem": "/produtos/torcida/torcida-pimenta-mexicana-35g.webp",
           "cor": "navy"
         },
@@ -137,7 +137,7 @@
           "selo": "Pipocas",
           "titulo": "Pipoca doce, salgada e de chocolate",
           "botao": "Comprar",
-          "link": "/produtos?busca=pipoca",
+          "link": "/produtos/?busca=pipoca",
           "imagem": "/produtos/conveniencia/pipoca-yoki-chocolate-100g.webp",
           "cor": "azul"
         },
@@ -146,7 +146,7 @@
           "selo": "Roma Lovers",
           "titulo": "Bacon 70 g por R$ 4,00",
           "botao": "Comprar",
-          "link": "/produto/roma-lovers-bacon-70g",
+          "link": "/produto/roma-lovers-bacon-70g/",
           "imagem": "/produtos/romanato/romanato-bacon-70g.webp",
           "cor": "creme"
         }
@@ -164,7 +164,7 @@
         "selo": "Mais pedido",
         "titulo": "Açaí Frooty cremoso 500 ml",
         "botao": "Pedir agora",
-        "link": "/produto/acai-frooty-500ml",
+        "link": "/produto/acai-frooty-500ml/",
         "imagem": "/produtos/conveniencia/acai-frooty-500ml.webp",
         "cor": "nevoa"
       }
@@ -186,9 +186,9 @@
       "titulo": "Av. Jorge Amado, 475 · *Jardim São João*",
       "texto": "Francisco Morato - SP · CEP 07934-360. Atendimento das 9h às 13h (fechado para almoço) e a partir das 15h, delivery pelo app 99 e pedidos pelo WhatsApp (11) 94778-0740.",
       "botao": "Quem somos",
-      "link": "/quem-somos",
+      "link": "/quem-somos/",
       "botao2": "Fale conosco",
-      "link2": "/fale-conosco",
+      "link2": "/fale-conosco/",
       "imagem": "/marca/banner-principal.webp",
       "cor": "navy"
     },
@@ -234,7 +234,7 @@
         "selo": "Doces de infância",
         "titulo": "Gibi, pé de moleque, suspiro e maria mole",
         "botao": "Ver doces",
-        "link": "/categoria/doces",
+        "link": "/categoria/doces/",
         "imagem": "/produtos/conveniencia/gibi-doce-de-amendoim.webp",
         "cor": "ouro"
       }
@@ -276,7 +276,7 @@
       "selo": "Fofura",
       "titulo": "Todos os sabores Fofura",
       "botao": "Ver Fofura",
-      "link": "/produtos?busca=Fofura",
+      "link": "/produtos/?busca=Fofura",
       "imagem": "/produtos/fofura/fofura-cebola-90g.webp",
       "cor": "creme"
     },
@@ -285,7 +285,7 @@
       "selo": "Chocolates",
       "titulo": "Chokito, Prestígio e Suflair",
       "botao": "Ver chocolates",
-      "link": "/categoria/chocolates",
+      "link": "/categoria/chocolates/",
       "imagem": "/produtos/conveniencia/chokito-32g.webp",
       "cor": "ouro"
     }

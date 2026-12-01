@@ -10,7 +10,8 @@
     "marca": "node scripts/marca.mjs",
     "exportar": "node scripts/exportar.mjs",
     "novo-cliente": "node scripts/novo-cliente.mjs",
-    "publicar": "npm run build && node scripts/publicar-hostinger.mjs"
+    "publicar": "npm run build && node scripts/validar-seo.mjs && node scripts/publicar-hostinger.mjs",
+    "validar-seo": "node scripts/validar-seo.mjs"
   },
   "dependencies": {
     "next": "16.4.5",

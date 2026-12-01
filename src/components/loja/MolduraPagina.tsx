@@ -63,9 +63,9 @@ export function MolduraPagina({ children, inicial }: { children: ReactNode | ((v
         removerDoCarrinho={removerDoCarrinho}
         buscar={(texto) => {
           const q = texto.trim();
-          router.push(q ? `/produtos?busca=${encodeURIComponent(q)}` : "/produtos");
+          router.push(q ? `/produtos/?busca=${encodeURIComponent(q)}` : "/produtos/");
         }}
-        abrirCarrinho={() => router.push("/carrinho")}
+        abrirCarrinho={() => router.push("/carrinho/")}
       />
 
       <main className="lj-sub-main">

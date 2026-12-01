@@ -405,7 +405,7 @@ function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
           )}
         </div>
       </div>
-      {s.imagem && <img className="lj-faixa-foto" src={s.imagem} alt="" loading="lazy" />}
+      {s.imagem && <img className="lj-faixa-foto" src={s.imagem} alt={s.titulo.replace(/\*/g, "")} loading="lazy" />}
     </section>
   );
 }

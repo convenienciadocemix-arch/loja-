@@ -31,8 +31,8 @@
   "topo": {
     "textoRedes": "Siga a Doce Mix",
     "links": [
-      { "nome": "Quem somos", "link": "/quem-somos" },
-      { "nome": "Fale conosco", "link": "/fale-conosco" }
+      { "nome": "Quem somos", "link": "/quem-somos/" },
+      { "nome": "Fale conosco", "link": "/fale-conosco/" }
     ]
   },
   "rodape": {

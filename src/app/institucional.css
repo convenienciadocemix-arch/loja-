@@ -90,3 +90,12 @@ a.pi-contato:hover { border-color: #b9d2f3; transform: translateY(-2px); box-sha
 .pi-equipe b { display: block; font: 900 1.02rem var(--font-nunito); color: var(--tinta); }
 .pi-equipe small { display: block; font-size: 0.8rem; font-weight: 800; color: var(--manto); }
 .pi-equipe p { margin: 6px 0 0; font-size: 0.93rem; line-height: 1.55; }
+
+/* 404: busca e atalhos de categoria */
+.nf-busca { display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px; margin: 18px 0 6px; }
+.nf-busca input { flex: 1 1 240px; min-width: 0; height: 48px; padding: 0 16px; border: 2px solid var(--linha); border-radius: 999px; background: #fff; }
+.nf-busca input:focus { outline: none; border-color: var(--manto-2); }
+.nf-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; padding: 0; list-style: none; }
+.nf-cats a { display: inline-block; padding: 7px 14px; border: 1px solid var(--linha); border-radius: 999px; background: #fff; color: var(--manto-2); font: 800 0.88rem var(--font-nunito); text-decoration: none; }
+.nf-cats a:hover { border-color: var(--manto-2); background: var(--nevoa); }
+.nf-busca input { color: var(--tinta); } .nf-busca input::placeholder { color: #7a8191; }

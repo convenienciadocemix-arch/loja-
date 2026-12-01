@@ -8,7 +8,7 @@ import "../conta/conta.css";
 export const metadata: Metadata = {
   title: "Rastrear Pedido",
   description: "Consulte o andamento do seu pedido na base dos Correios ou identifique a transportadora automaticamente pelo código de rastreio.",
-  alternates: { canonical: "/rastrear" },
+  alternates: { canonical: "/rastrear/" },
 };
 
 export default function RastrearPage() {

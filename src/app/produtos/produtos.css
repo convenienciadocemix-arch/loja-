@@ -41,8 +41,8 @@
 /* card de entrega */
 .pd-entrega { position: relative; display: grid; gap: 12px; padding: 0 20px 20px; border-radius: 22px; color: #fff; overflow: hidden; background: radial-gradient(260px 200px at 50% 22%, rgb(255 255 255 / 0.16), transparent 70%), linear-gradient(180deg, #0242b3 0%, #0349bb 45%, #0142c2 100%); box-shadow: 0 22px 44px -22px rgb(1 52 160 / 0.95); }
 .pd-entrega::after { content: ""; position: absolute; inset: auto -40px -60px auto; width: 180px; height: 180px; border-radius: 50%; background: rgb(254 137 0 / 0.18); pointer-events: none; }
-.pd-entrega-foto { position: relative; margin: 0 -20px; }
-.pd-entrega-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pd-entrega-foto { position: relative; margin: 18px 0 0; }
+.pd-entrega-foto img { display: block; width: 78%; height: auto; margin: 0 auto; filter: drop-shadow(0 16px 18px rgb(0 0 0 / 0.35)); animation: pd-flutua 5s ease-in-out infinite; }
 .pd-entrega-foto figcaption { position: absolute; right: 6px; bottom: 4px; padding: 1px 6px; border-radius: 6px; background: rgb(0 0 0 / 0.45); color: rgb(255 255 255 / 0.85); font-size: 0.6rem; }
 .pd-entrega-foto figcaption a { color: inherit; }
 .pd-entrega-selo { position: absolute; top: 14px; left: 14px; z-index: 1; padding: 6px 12px; border-radius: 999px; background: #fe8900; color: #0142c2; font: 900 0.78rem var(--font-nunito), Nunito, sans-serif; letter-spacing: 0.02em; box-shadow: 0 6px 14px rgb(0 0 0 / 0.2); transform: rotate(-4deg); }

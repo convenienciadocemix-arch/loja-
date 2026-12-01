@@ -37,7 +37,8 @@ type Props = {
 
 /** Navegação inferior estilo aplicativo, só no celular: Início, Categorias, Atendimento, Carrinho e Conta. */
 export function BarraApp({ categorias, clienteNome, temOferta, temMaisVendidos }: Props) {
-  const rota = usePathname();
+  // Sempre com barra final (o site exportado usa /pagina/), para comparar com os links
+  const rota = (usePathname() ?? "/").replace(/\/?$/, "/");
   const [painel, setPainel] = useState<Painel>(null);
   const marca = useMarca();
   const c = marca.contato;
@@ -59,11 +60,11 @@ export function BarraApp({ categorias, clienteNome, temOferta, temMaisVendidos }
     painel ??
     (rota === "/"
       ? "inicio"
-      : rota.startsWith("/categoria") || rota.startsWith("/produto") || rota === "/ofertas" || rota === "/mais-vendidos"
+      : rota.startsWith("/categoria") || rota.startsWith("/produto") || rota === "/ofertas/" || rota === "/mais-vendidos/"
         ? "categorias"
-        : rota.startsWith("/conta") || rota.startsWith("/rastrear")
+        : rota.startsWith("/conta/") || rota.startsWith("/rastrear/")
             ? "conta"
-            : rota === "/fale-conosco"
+            : rota === "/fale-conosco/"
               ? "atendimento"
               : "");
 
@@ -85,11 +86,11 @@ export function BarraApp({ categorias, clienteNome, temOferta, temMaisVendidos }
           <span className="ba-ic"><Ic d={D.atendimento} /></span>
           Atendimento
         </button>
-        <Link href="/carrinho" className={rota === "/carrinho" ? "ativo" : undefined} onClick={() => setPainel(null)}>
+        <Link href="/carrinho/" className={rota === "/carrinho/" ? "ativo" : undefined} onClick={() => setPainel(null)}>
           <span className="ba-ic"><Ic d={D.carrinho} /></span>
           Carrinho
         </Link>
-        <Link href="/conta" className={ativa === "conta" ? "ativo" : undefined} onClick={() => setPainel(null)}>
+        <Link href="/conta/" className={ativa === "conta" ? "ativo" : undefined} onClick={() => setPainel(null)}>
           <span className="ba-ic"><Ic d={D.usuario} /></span>
           {clienteNome ? "Conta" : "Entrar"}
         </Link>
@@ -115,10 +116,10 @@ export function BarraApp({ categorias, clienteNome, temOferta, temMaisVendidos }
           ))}
         </ul>
         <ul className="ba-lista">
-          <li><Link href="/produtos">Todos os produtos<Ic d={D.seta} /></Link></li>
-          {temOferta && <li><Link href="/ofertas">Ofertas<Ic d={D.seta} /></Link></li>}
-          {temMaisVendidos && <li><Link href="/mais-vendidos">Mais vendidos<Ic d={D.seta} /></Link></li>}
-          <li><Link href="/rastrear">Rastrear pedido<Ic d={D.seta} /></Link></li>
+          <li><Link href="/produtos/">Todos os produtos<Ic d={D.seta} /></Link></li>
+          {temOferta && <li><Link href="/ofertas/">Ofertas<Ic d={D.seta} /></Link></li>}
+          {temMaisVendidos && <li><Link href="/mais-vendidos/">Mais vendidos<Ic d={D.seta} /></Link></li>}
+          <li><Link href="/rastrear/">Rastrear pedido<Ic d={D.seta} /></Link></li>
         </ul>
       </section>
 
@@ -135,8 +136,8 @@ export function BarraApp({ categorias, clienteNome, temOferta, temMaisVendidos }
           ))}
           {c.telefone && <li><a href={linkTelefone(c.telefone)}><span>Telefone<small>{c.telefone}</small></span><Ic d={D.seta} /></a></li>}
           {c.email && <li><a href={`mailto:${c.email}`}><span>E-mail<small>{c.email}</small></span><Ic d={D.seta} /></a></li>}
-          <li><Link href="/fale-conosco"><span>Fale conosco<small>Mande sua mensagem pelo formulário</small></span><Ic d={D.seta} /></Link></li>
-          <li><Link href="/como-comprar"><span>Como comprar<small>Passo a passo, pagamento e entrega</small></span><Ic d={D.seta} /></Link></li>
+          <li><Link href="/fale-conosco/"><span>Fale conosco<small>Mande sua mensagem pelo formulário</small></span><Ic d={D.seta} /></Link></li>
+          <li><Link href="/como-comprar/"><span>Como comprar<small>Passo a passo, pagamento e entrega</small></span><Ic d={D.seta} /></Link></li>
         </ul>
       </section>
     </>

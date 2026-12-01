@@ -91,7 +91,7 @@ export function detectarTransportadora(bruto: string): TransportadoraInfo {
       codigoLimpo: codigo,
       ehCorreios: false,
       ehPedidoLoja: true,
-      urlOficial: "/conta?aba=pedidos",
+      urlOficial: "/conta/?aba=pedidos",
       urlAgregador: agregador,
       descricao: "Número de pedido da loja.",
     };

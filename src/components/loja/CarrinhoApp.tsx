@@ -542,7 +542,7 @@ export function CarrinhoApp() {
 
         <div className="cr-topo-dir">
           {passo !== "pronto" && (
-            <Link href="/produtos" className="cr-btn-cont-topo">
+            <Link href="/produtos/" className="cr-btn-cont-topo">
               ← Continuar comprando
             </Link>
           )}
@@ -627,10 +627,10 @@ export function CarrinhoApp() {
                 ? "Combinar pagamento pelo WhatsApp"
                 : "Enviar comprovante pelo WhatsApp"}
             </a>
-            <Link href={`/rastrear?codigo=${resultado.pedido.numero}`} className="ct-btn ouro">
+            <Link href={`/rastrear/?codigo=${resultado.pedido.numero}`} className="ct-btn ouro">
               Rastrear pedido #{resultado.pedido.numero}
             </Link>
-            <Link href="/conta?aba=pedidos" className="ct-btn claro">
+            <Link href="/conta/?aba=pedidos" className="ct-btn claro">
               Meus pedidos
             </Link>
           </div>
@@ -645,7 +645,7 @@ export function CarrinhoApp() {
             </span>
             <h2>Não existem produtos no carrinho</h2>
             <p>Escolha seus produtos para começar o pedido.</p>
-            <Link href="/produtos" className="ct-btn ouro">
+            <Link href="/produtos/" className="ct-btn ouro">
               ← Continuar comprando
             </Link>
           </section>
@@ -738,11 +738,11 @@ export function CarrinhoApp() {
                 return (
                   <li key={item.produtoId + (item.variacaoId ?? "")} className="cr-item">
                     <div className="cr-prod">
-                      <Link href={prod ? urlProduto(prod.slug) : "/produtos"} className="cr-thumb">
+                      <Link href={prod ? urlProduto(prod.slug) : "/produtos/"} className="cr-thumb">
                         {item.imagem ? <img src={item.imagem} alt={item.nome} /> : null}
                       </Link>
                       <div className="cr-prod-info">
-                        <Link href={prod ? urlProduto(prod.slug) : "/produtos"} className="cr-prod-nome">
+                        <Link href={prod ? urlProduto(prod.slug) : "/produtos/"} className="cr-prod-nome">
                           {item.nome}
                         </Link>
                         <div className="cr-prod-meta">

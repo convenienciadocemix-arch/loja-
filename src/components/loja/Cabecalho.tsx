@@ -187,7 +187,7 @@ export function Cabecalho({
       <div className="lc-topo">
         <div className="max-w-site lc-topo-in">
           <nav aria-label="Links rápidos" className="lc-links">
-            <Link href="/rastrear">
+            <Link href="/rastrear/">
               <Icone d={I.pedido} />
               Acompanhar pedido
             </Link>
@@ -196,7 +196,7 @@ export function Cabecalho({
                 {l.nome}
               </a>
             ))}
-            <Link href="/fale-conosco">Fale conosco</Link>
+            <Link href="/fale-conosco/">Fale conosco</Link>
           </nav>
           {redes.length > 0 && (
           <div className="lc-redes">
@@ -229,7 +229,7 @@ export function Cabecalho({
           <div className="max-w-site lc-meio-in">
             <Link href="/" className="lc-marca" aria-label={`${marca.nome}, início`}>
               {marca.logo.tipo === "imagem" && marca.logo.imagem ? (
-                <img className="lc-marca-img" src={marca.logo.imagem} alt={marca.nome} style={{ "--logo-h": `${marca.logo.altura || 44}px` } as React.CSSProperties} />
+                <img className="lc-marca-img" src={marca.logo.imagem} alt={marca.nome} width={marca.logo.altura || 44} height={marca.logo.altura || 44} fetchPriority="high" style={{ "--logo-h": `${marca.logo.altura || 44}px` } as React.CSSProperties} />
               ) : (
                 <span className="lc-marca-txt">
                   {marca.logo.texto}
@@ -387,7 +387,7 @@ export function Cabecalho({
                   )}
                   {!c.telefone && !c.whatsapp && !c.whatsapp2 && !c.email && (
                     <div className="lc-atend-bloco">
-                      <Link className="lc-atend-linha" href="/fale-conosco" onClick={fecharAtend}>
+                      <Link className="lc-atend-linha" href="/fale-conosco/" onClick={fecharAtend}>
                         Fale conosco
                       </Link>
                     </div>
@@ -457,19 +457,19 @@ export function Cabecalho({
                     </p>
                   </div>
                   <nav className="lc-conta-menu" aria-label="Atalhos da conta">
-                    <Link href="/conta" onClick={fecharConta}>
+                    <Link href="/conta/" onClick={fecharConta}>
                       <Icone d={I.usuario} />
                       <span>Minha Conta</span>
                     </Link>
-                    <Link href="/conta?aba=pedidos" onClick={fecharConta}>
+                    <Link href="/conta/?aba=pedidos" onClick={fecharConta}>
                       <Icone d={I.pedido} />
                       <span>Meus Pedidos</span>
                     </Link>
-                    <Link href="/conta?aba=desejos" onClick={fecharConta}>
+                    <Link href="/conta/?aba=desejos" onClick={fecharConta}>
                       <Icone d={I.coracao} />
                       <span>Desejos</span>
                     </Link>
-                    <Link href="/rastrear" onClick={fecharConta}>
+                    <Link href="/rastrear/" onClick={fecharConta}>
                       <Icone d={I.caminhao} />
                       <span>Rastrear Pedido</span>
                     </Link>
@@ -500,7 +500,7 @@ export function Cabecalho({
               }}
             >
               <Link
-                href="/carrinho"
+                href="/carrinho/"
                 className={`lc-acao lc-carrinho${cartHover ? " aberto" : ""}`}
                 onClick={() => setCartHover(false)}
                 aria-label={`Meu carrinho: ${qtd} ${qtd === 1 ? "item" : "itens"}, ${brl(total)}`}
@@ -520,7 +520,7 @@ export function Cabecalho({
                   {itensCarrinho.length === 0 ? (
                     <div className="lc-cart-vazio">
                       <p>Seu carrinho está vazio.</p>
-                      <Link href="/produtos" className="lc-cart-cta" onClick={() => setCartHover(false)}>
+                      <Link href="/produtos/" className="lc-cart-cta" onClick={() => setCartHover(false)}>
                         Ver produtos
                       </Link>
                     </div>
@@ -575,7 +575,7 @@ export function Cabecalho({
                           Total: <strong>{brl(total)}</strong>
                         </span>
                       </div>
-                      <Link href="/carrinho" className="lc-cart-cta" onClick={() => setCartHover(false)}>
+                      <Link href="/carrinho/" className="lc-cart-cta" onClick={() => setCartHover(false)}>
                         Ir para o carrinho
                       </Link>
                     </>
@@ -607,7 +607,7 @@ export function Cabecalho({
             {menu && (
               <ul id="lc-cats" className="lc-cats">
                 <li>
-                  <a href="/produtos" aria-current={!cat ? "true" : undefined} onClick={() => { setMenu(false); setCatsAbertas(false); }}>
+                  <a href="/produtos/" aria-current={!cat ? "true" : undefined} onClick={() => { setMenu(false); setCatsAbertas(false); }}>
                     Todos os produtos
                   </a>
                 </li>
@@ -624,19 +624,19 @@ export function Cabecalho({
           </div>
           <nav className="lc-nav" aria-label="Seções da loja">
             <a href="/" onClick={() => setCatsAbertas(false)}>Início</a>
-            <a href="/produtos" onClick={() => setCatsAbertas(false)}>Produtos</a>
+            <a href="/produtos/" onClick={() => setCatsAbertas(false)}>Produtos</a>
             {categorias.slice(0, 3).map((c) => (
               <a key={c.id} href={urlCategoria(c.slug || c.id)} onClick={() => setCatsAbertas(false)}>
                 {c.nome}
               </a>
             ))}
             {temOferta && (
-              <a href="/ofertas" onClick={() => setCatsAbertas(false)}>
+              <a href="/ofertas/" onClick={() => setCatsAbertas(false)}>
                 Ofertas
               </a>
             )}
             {temMaisVendidos && (
-              <a href="/mais-vendidos" onClick={() => setCatsAbertas(false)}>
+              <a href="/mais-vendidos/" onClick={() => setCatsAbertas(false)}>
                 Mais vendidos
               </a>
             )}
@@ -726,14 +726,14 @@ export function Cabecalho({
       </ul>
 
       <div className="lg-chips" style={{ "--i": categorias.length + 1 } as React.CSSProperties}>
-        <a href="/produtos" onClick={() => setGaveta(false)}>Todos</a>
-        {temOferta && <a href="/ofertas" onClick={() => setGaveta(false)}>Ofertas</a>}
-        {temMaisVendidos && <a href="/mais-vendidos" onClick={() => setGaveta(false)}>Mais vendidos</a>}
+        <a href="/produtos/" onClick={() => setGaveta(false)}>Todos</a>
+        {temOferta && <a href="/ofertas/" onClick={() => setGaveta(false)}>Ofertas</a>}
+        {temMaisVendidos && <a href="/mais-vendidos/" onClick={() => setGaveta(false)}>Mais vendidos</a>}
       </div>
 
       <nav className="lg-links" aria-label="Links da loja" style={{ "--i": categorias.length + 2 } as React.CSSProperties}>
-        <Link href="/rastrear" onClick={() => setGaveta(false)}>Acompanhar pedido</Link>
-        <Link href="/fale-conosco" onClick={() => setGaveta(false)}>Fale conosco</Link>
+        <Link href="/rastrear/" onClick={() => setGaveta(false)}>Acompanhar pedido</Link>
+        <Link href="/fale-conosco/" onClick={() => setGaveta(false)}>Fale conosco</Link>
         {marca.topo.links.map((l) => (
           <a key={l.nome + l.link} href={l.link}>{l.nome}</a>
         ))}

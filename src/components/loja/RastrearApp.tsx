@@ -244,7 +244,7 @@ export function RastrearApp() {
               >
                 Precisa de ajuda? Falar no WhatsApp
               </a>
-              <Link href="/conta?aba=pedidos" className="ct-btn sm claro">
+              <Link href="/conta/?aba=pedidos" className="ct-btn sm claro">
                 Ver meus pedidos
               </Link>
             </div>

@@ -10,7 +10,7 @@ import { vitrinePublica } from "@/lib/loja-dados";
 export const metadata: Metadata = {
   title: "Cancelamentos",
   description: "Como cancelar um pedido na loja e como funciona o reembolso.",
-  alternates: { canonical: "/cancelamentos" },
+  alternates: { canonical: "/cancelamentos/" },
 };
 
 
@@ -19,12 +19,12 @@ export default async function PaginaCancelamentos() {
     <PaginaInstitucional inicial={await vitrinePublica()} kicker="Cancelamentos" titulo="Cancelamentos" resumo="Precisa cancelar um pedido? Veja como fazer em cada etapa e quando o valor é devolvido." atualizado="28 de novembro de 2026">
       <h2>Antes do envio</h2>
       <p>
-        Enquanto o pedido ainda não foi enviado, é só pedir o cancelamento pelo WhatsApp ou pelo <a href="/fale-conosco">Fale conosco</a>, informando o número do pedido. Se o pagamento já tiver sido feito, devolvemos o <strong>valor integral</strong>.
+        Enquanto o pedido ainda não foi enviado, é só pedir o cancelamento pelo WhatsApp ou pelo <a href="/fale-conosco/">Fale conosco</a>, informando o número do pedido. Se o pagamento já tiver sido feito, devolvemos o <strong>valor integral</strong>.
       </p>
 
       <h2>Depois do envio</h2>
       <p>
-        Se o pedido já saiu para entrega, ele não pode mais ser interrompido. Quando receber, você pode usar o seu <a href="/devolucoes">direito de arrependimento</a> em até 7 dias e receber o valor de volta, inclusive o frete.
+        Se o pedido já saiu para entrega, ele não pode mais ser interrompido. Quando receber, você pode usar o seu <a href="/devolucoes/">direito de arrependimento</a> em até 7 dias e receber o valor de volta, inclusive o frete.
       </p>
 
       <h2>Pedidos sem pagamento</h2>
@@ -40,7 +40,7 @@ export default async function PaginaCancelamentos() {
       </ul>
 
       <div className="pi-destaque">
-        <p>Você acompanha a situação do pedido a qualquer momento em <a href="/rastrear">Acompanhar pedido</a>.</p>
+        <p>Você acompanha a situação do pedido a qualquer momento em <a href="/rastrear/">Acompanhar pedido</a>.</p>
       </div>
     </PaginaInstitucional>
   );

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Carrinho",
   description: "Revise os itens do seu carrinho, calcule o frete, aplique cupons de desconto e finalize sua compra com segurança.",
   robots: { index: false, follow: true },
-  alternates: { canonical: "/carrinho" },
+  alternates: { canonical: "/carrinho/" },
 };
 
 export default function PaginaCarrinho() {

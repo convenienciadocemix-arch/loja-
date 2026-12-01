@@ -8,9 +8,9 @@ import { ProdutosApp } from "@/components/loja/ProdutosApp";
 import { vitrinePublica } from "@/lib/loja-dados";
 
 export const metadata: Metadata = {
-  title: "Mais vendidos",
+  title: "Mais vendidos da Doce Mix",
   description: "Os produtos mais procurados da loja.",
-  alternates: { canonical: "/mais-vendidos" },
+  alternates: { canonical: "/mais-vendidos/" },
 };
 
 export default async function Pagina() {

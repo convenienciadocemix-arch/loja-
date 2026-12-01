@@ -10,7 +10,7 @@ import { vitrinePublica } from "@/lib/loja-dados";
 export const metadata: Metadata = {
   title: "Ofertas",
   description: "Produtos da loja com preço promocional e desconto por tempo limitado.",
-  alternates: { canonical: "/ofertas" },
+  alternates: { canonical: "/ofertas/" },
 };
 
 export default async function Pagina() {

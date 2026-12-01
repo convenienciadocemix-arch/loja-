@@ -6,6 +6,7 @@ import type { Vitrine } from "@/lib/loja-dados";
 import { buscarLoja } from "@/lib/loja-viva";
 import { linkTelefone, linkWhatsapp, redesDaMarca, textoLegal } from "@/lib/marca";
 import { INSTITUCIONAL } from "@/lib/redes";
+import { linkMapa } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { MarcasCarrossel } from "./MarcasCarrossel";
 import { useMarca } from "./MarcaContexto";
@@ -205,13 +206,18 @@ export function Rodape({ v }: { v?: Vitrine | null }) {
             {c.endereco && (
               <div>
                 <dt>Endereço</dt>
-                <dd>{c.endereco}</dd>
+                <dd>
+                  <address style={{ fontStyle: "normal" }}>{c.endereco}</address>
+                  <a href={linkMapa(c.endereco)} target="_blank" rel="noopener" className="lr-tag">
+                    Como chegar
+                  </a>
+                </dd>
               </div>
             )}
           </dl>
           {!c.telefone && !zaps.length && !c.email && (
             <p>
-              <Link href="/fale-conosco">Fale conosco</Link>
+              <Link href="/fale-conosco/">Fale conosco</Link>
             </p>
           )}
         </div>
@@ -225,7 +231,7 @@ export function Rodape({ v }: { v?: Vitrine | null }) {
               </li>
             ))}
             <li>
-              <Link href="/produtos" className="lr-todos">
+              <Link href="/produtos/" className="lr-todos">
                 Ver todos os produtos
               </Link>
             </li>

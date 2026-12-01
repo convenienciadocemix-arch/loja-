@@ -22,6 +22,8 @@ export type Variacao = {
 };
 
 export type Produto = {
+  /** Marca do fabricante (SEO e feed do Google), quando conhecida. */
+  marca?: string;
   id: string;
   slug: string;
   nome: string;

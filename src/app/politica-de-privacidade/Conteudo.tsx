@@ -65,7 +65,7 @@ export function Conteudo({ v }: { v: Vitrine }) {
             WhatsApp
           </a>
         )}
-        {!contato.email && !contato.whatsapp && <a href="/fale-conosco">Fale conosco</a>}.
+        {!contato.email && !contato.whatsapp && <a href="/fale-conosco/">Fale conosco</a>}.
       </p>
 
       <h2>Segurança</h2>

@@ -5,6 +5,7 @@ import "../../vitrine.css";
 import "../../conta/conta.css";
 import "../../produtos/produtos.css";
 import { ProdutosApp } from "@/components/loja/ProdutosApp";
+import { SEO_CATEGORIAS } from "@/lib/catalogo-inicial";
 import { vitrinePublica } from "@/lib/loja-dados";
 import { jsonLd, trilhaJsonLd } from "@/lib/seo";
 import { textoCategoria, urlCategoria } from "@/lib/urls";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = await carregar((await params).slug);
   if (!r) return { title: "Categoria", robots: { index: false } };
   return {
-    title: r.c.nome,
+    title: SEO_CATEGORIAS[r.c.nome]?.titulo ?? `${r.c.nome} em Francisco Morato`,
     description: textoCategoria(r.c.nome, r.c.descricao, r.qtd),
     alternates: { canonical: urlCategoria(r.c.slug || r.c.id) },
   };
@@ -45,7 +46,7 @@ export default async function PaginaCategoria({ params }: Params) {
   const url = urlCategoria(c.slug || c.id);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(trilhaJsonLd([{ nome: "Início", url: "/" }, { nome: "Produtos", url: "/produtos" }, { nome: c.nome, url }]))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(trilhaJsonLd([{ nome: "Início", url: "/" }, { nome: "Produtos", url: "/produtos/" }, { nome: c.nome, url }]))} />
       <ProdutosApp inicial={v} categoria={c.slug || c.id} />
     </>
   );

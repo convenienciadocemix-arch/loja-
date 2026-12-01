@@ -78,7 +78,7 @@ export function LojaApp({ inicial }: { inicial?: Vitrine }) {
     });
     // Acompanhar pedido, busca (vai para /produtos) ou abrir carrinho
     const q = new URLSearchParams(location.search);
-    if (q.get("busca")) location.replace(`/produtos?busca=${encodeURIComponent(q.get("busca")!)}`);
+    if (q.get("busca")) location.replace(`/produtos/?busca=${encodeURIComponent(q.get("busca")!)}`);
     if (q.get("carrinho") === "1") setAberto(true);
     if (q.get("pedido") && q.get("chave"))
       fetch(`/api/loja/pedido?n=${q.get("pedido")}&chave=${encodeURIComponent(q.get("chave")!)}`)
@@ -169,7 +169,7 @@ export function LojaApp({ inicial }: { inicial?: Vitrine }) {
     <>
     {cabecalho}
     <main id="topo" className="max-w-site lj-pagina lj">
-      <h1 className="sr-only">{marca.nome}</h1>
+      <h1 className="sr-only">{marca.nome}: doces, sorvetes, chocolates, salgadinhos e bebidas no Jardim São João, Francisco Morato</h1>
       {acompanhar && <Acompanhar r={acompanhar} fechar={() => setAcompanhar(null)} />}
       {v.config.avisoLoja && <p className="lj-faixa">{v.config.avisoLoja}</p>}
       {!v.config.lojaAberta && <p className="lj-faixa lj-fechada">A loja está fechada para novos pedidos no momento. Você ainda pode ver os produtos e falar com a equipe pelo WhatsApp.</p>}
@@ -293,7 +293,7 @@ export function Cartao({ p, v, linhas, mudar, abrir }: { p: ProdutoV; v: Vitrine
           ) : linha ? (
             <span className="lj-no-carrinho">
               <Stepper qtd={linha.qtd} mudar={por} rotulo={p.nome} />
-              <Link href="/carrinho" className="lj-ver">
+              <Link href="/carrinho/" className="lj-ver">
                 Ver carrinho
               </Link>
             </span>

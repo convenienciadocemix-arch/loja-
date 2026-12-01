@@ -10,7 +10,7 @@ import { vitrinePublica } from "@/lib/loja-dados";
 export const metadata: Metadata = {
   title: "Como comprar",
   description: "Passo a passo para comprar na loja: carrinho, frete pelo CEP, pagamento com Pix e acompanhamento do pedido.",
-  alternates: { canonical: "/como-comprar" },
+  alternates: { canonical: "/como-comprar/" },
 };
 
 
@@ -20,19 +20,19 @@ export default async function PaginaComoComprar() {
       <ol className="pi-passos">
         <li>
           <b>Escolha os produtos</b>
-          <p>Navegue pela página inicial ou por <a href="/produtos">todos os produtos</a>, usando os filtros de categoria e preço. Toque em “Adicionar” para colocar no carrinho.</p>
+          <p>Navegue pela página inicial ou por <a href="/produtos/">todos os produtos</a>, usando os filtros de categoria e preço. Toque em “Adicionar” para colocar no carrinho.</p>
         </li>
         <li>
           <b>Confira o carrinho e o frete</b>
-          <p>No <a href="/carrinho">carrinho</a>, ajuste as quantidades e digite seu CEP. As opções de entrega aparecem com preço e prazo.</p>
+          <p>No <a href="/carrinho/">carrinho</a>, ajuste as quantidades e digite seu CEP. As opções de entrega aparecem com preço e prazo.</p>
         </li>
         <li>
           <b>Informe seus dados</b>
-          <p>Preencha nome, e-mail, telefone e endereço de entrega. Não é preciso criar conta, mas com uma <a href="/conta">conta</a> você acompanha todos os pedidos.</p>
+          <p>Preencha nome, e-mail, telefone e endereço de entrega. Não é preciso criar conta, mas com uma <a href="/conta/">conta</a> você acompanha todos os pedidos.</p>
         </li>
         <li>
           <b>Pague e acompanhe</b>
-          <p>Escolha a forma de pagamento e finalize. Depois, acompanhe pelo <a href="/rastrear">rastreio de pedido</a> com o número e o seu e-mail.</p>
+          <p>Escolha a forma de pagamento e finalize. Depois, acompanhe pelo <a href="/rastrear/">rastreio de pedido</a> com o número e o seu e-mail.</p>
         </li>
       </ol>
 

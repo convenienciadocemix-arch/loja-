@@ -10,7 +10,7 @@ import { Conteudo } from "./Conteudo";
 export const metadata: Metadata = {
   title: "Política de privacidade",
   description: "Como a loja coleta, usa e protege os seus dados pessoais, conforme a LGPD.",
-  alternates: { canonical: "/politica-de-privacidade" },
+  alternates: { canonical: "/politica-de-privacidade/" },
 };
 
 export default async function PaginaPrivacidade() {

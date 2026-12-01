@@ -10,7 +10,7 @@ import { vitrinePublica } from "@/lib/loja-dados";
 export const metadata: Metadata = {
   title: "Política de trocas",
   description: "Como trocar um produto da loja: prazos, condições e passo a passo.",
-  alternates: { canonical: "/politica-de-trocas" },
+  alternates: { canonical: "/politica-de-trocas/" },
 };
 
 
@@ -38,7 +38,7 @@ export default async function PaginaTrocas() {
       <ol className="pi-passos">
         <li>
           <b>Fale com a gente</b>
-          <p>Mande uma mensagem pelo WhatsApp ou pelo <a href="/fale-conosco">Fale conosco</a> com o número do pedido e o motivo.</p>
+          <p>Mande uma mensagem pelo WhatsApp ou pelo <a href="/fale-conosco/">Fale conosco</a> com o número do pedido e o motivo.</p>
         </li>
         <li>
           <b>Envie fotos, se houver defeito</b>
@@ -55,7 +55,7 @@ export default async function PaginaTrocas() {
       </ol>
 
       <div className="pi-destaque ouro">
-        <p>Mudou de ideia e não quer mais o produto? Veja a página de <a href="/devolucoes">devoluções</a>: você tem 7 dias para desistir da compra.</p>
+        <p>Mudou de ideia e não quer mais o produto? Veja a página de <a href="/devolucoes/">devoluções</a>: você tem 7 dias para desistir da compra.</p>
       </div>
     </PaginaInstitucional>
   );

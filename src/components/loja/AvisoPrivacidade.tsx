@@ -38,7 +38,7 @@ export function AvisoPrivacidade() {
         <button type="button" onClick={entendi}>
           Entendi
         </button>
-        <a href="/politica-de-privacidade#cookies">Política de privacidade</a>
+        <a href="/politica-de-privacidade/#cookies">Política de privacidade</a>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { CATEGORIAS, PRODUTOS as INICIAIS } from "@/lib/catalogo-inicial";
+import { CATEGORIAS, PRODUTOS as INICIAIS, SEO_CATEGORIAS } from "@/lib/catalogo-inicial";
 import { MARCA_PADRAO, type Marca } from "@/lib/marca";
 import VITRINE_PADRAO from "@/modelo/vitrine-padrao.json";
 import {
@@ -137,7 +137,7 @@ function catalogoExemplo(): Pick<DadosLoja, "produtos" | "categorias"> {
   const agora = new Date().toISOString();
   const usadas = new Set(INICIAIS.map((p) => p.categoria));
   const nomes = [...CATEGORIAS.filter((c) => usadas.has(c)), ...[...usadas].filter((c) => !CATEGORIAS.includes(c))];
-  const categorias = nomes.map((nome, i) => ({ id: slugify(nome), nome, slug: slugify(nome), descricao: "", ordem: i }));
+  const categorias = nomes.map((nome, i) => ({ id: slugify(nome), nome, slug: slugify(nome), descricao: SEO_CATEGORIAS[nome]?.texto ?? "", ordem: i }));
   // Código fixo por produto (do endereço), para o carrinho reconhecer os produtos antes da primeira gravação
   const produtos: Produto[] = INICIAIS.map((p, i) => ({
     id: createHash("sha256").update(p.slug).digest("hex").slice(0, 12),
@@ -145,6 +145,7 @@ function catalogoExemplo(): Pick<DadosLoja, "produtos" | "categorias"> {
     nome: p.nome,
     descricao: p.descricao,
     descricaoCurta: "",
+    ...(p.marca ? { marca: p.marca } : {}),
     status: "publicado",
     tipo: "simples",
     preco: p.preco,
@@ -221,6 +222,7 @@ export function vitrine(d: DadosLoja) {
       vendas: p.vendas,
       criado: p.criado,
       peso: p.peso,
+      marca: p.marca,
     }));
   const pg = cfg.pagamentos;
   const minimosGratis = cfg.frete.zonas

@@ -8,9 +8,9 @@ import { ProdutosApp } from "@/components/loja/ProdutosApp";
 import { vitrinePublica } from "@/lib/loja-dados";
 
 export const metadata: Metadata = {
-  title: "Produtos",
-  description: "Todos os produtos da loja, com filtros por categoria, preço e disponibilidade.",
-  alternates: { canonical: "/produtos" },
+  title: "Todos os produtos: doces, salgadinhos, chocolates e bebidas",
+  description: "Veja todos os produtos da Conveniência Doce Mix: sorvetes, doces, balas, chocolates, salgadinhos, bebidas e mercearia. Retire no Jardim São João, Francisco Morato.",
+  alternates: { canonical: "/produtos/" },
 };
 
 /** Todos os produtos. A busca (?busca=) e o atalho antigo ?cat= são lidos no navegador. */

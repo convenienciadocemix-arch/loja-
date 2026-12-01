@@ -6,7 +6,8 @@ import { CompraProduto, GaleriaProduto } from "@/components/loja/CompraProduto";
 import { MolduraPagina } from "@/components/loja/MolduraPagina";
 import { Trilho } from "@/components/loja/Trilho";
 import type { Vitrine } from "@/lib/loja-dados";
-import { brl, precoAtual } from "@/lib/loja-tipos";
+import { brl, emPromocao, precoAtual } from "@/lib/loja-tipos";
+import { jsonLd, produtoJsonLd } from "@/lib/seo";
 import { urlCategoria, urlProduto } from "@/lib/urls";
 
 /** Slug da página: o do build ou, na página-modelo "_" (produtos criados depois no painel), o do endereço. */
@@ -38,7 +39,7 @@ function Conteudo({ v, slug, carregando }: { v: Vitrine; slug: string; carregand
       <section style={{ padding: "60px 0", textAlign: "center" }}>
         <h1>Produto não encontrado</h1>
         <p>
-          Ele pode ter saído da loja. <Link href="/produtos">Ver todos os produtos</Link>
+          Ele pode ter saído da loja. <Link href="/produtos/">Ver todos os produtos</Link>
         </p>
       </section>
     );
@@ -46,9 +47,11 @@ function Conteudo({ v, slug, carregando }: { v: Vitrine; slug: string; carregand
   const relacionados = v.produtos.filter((x) => x.id !== p.id && x.categorias.some((c) => p.categorias.includes(c))).slice(0, 4);
   const outros = relacionados.length ? relacionados : v.produtos.filter((x) => x.id !== p.id).slice(0, 4);
   const paragrafos = (p.descricao || p.descricaoCurta || "").split(/\n{2,}|\r?\n/).map((x) => x.trim()).filter(Boolean);
-  const trilha = [{ nome: "Início", url: "/" }, { nome: "Produtos", url: "/produtos" }, ...(cat ? [{ nome: cat.nome, url: urlCategoria(cat.slug || cat.id) }] : []), { nome: p.nome, url: urlProduto(p.slug) }];
+  const trilha = [{ nome: "Início", url: "/" }, { nome: "Produtos", url: "/produtos/" }, ...(cat ? [{ nome: cat.nome, url: urlCategoria(cat.slug || cat.id) }] : []), { nome: p.nome, url: urlProduto(p.slug) }];
   return (
     <>
+      {/* Product/Offer com o preço e o estoque atuais da loja */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(produtoJsonLd(p, cat?.nome, precoAtual(p), emPromocao(p)))} />
       <nav className="pd-trilha" aria-label="Você está em">
         {trilha.map((t, i) =>
           i < trilha.length - 1 ? (
@@ -84,7 +87,7 @@ function Conteudo({ v, slug, carregando }: { v: Vitrine; slug: string; carregand
               <b>Retirada na loja</b> sem custo, quando disponível para o seu CEP.
             </li>
             <li>
-              <b>7 dias para desistir</b> da compra. Veja a <Link href="/devolucoes">política de devoluções</Link>.
+              <b>7 dias para desistir</b> da compra. Veja a <Link href="/devolucoes/">política de devoluções</Link>.
             </li>
           </ul>
         </div>

@@ -555,7 +555,7 @@ export function ContaApp() {
               : "Entre na sua conta ou faça seu cadastro para acompanhar pedidos e agilizar suas próximas compras."}
           </p>
         </div>
-        <Link href="/rastrear" className="ct-btn ouro">
+        <Link href="/rastrear/" className="ct-btn ouro">
           Rastrear pedido
         </Link>
       </div>
@@ -831,7 +831,7 @@ export function ContaApp() {
               <span>Desejos</span>
               <small>{desejos.length}</small>
             </button>
-            <Link href="/rastrear">Rastrear Pedido</Link>
+            <Link href="/rastrear/">Rastrear Pedido</Link>
             <button type="button" className="ct-sair" onClick={sair}>
               Sair da conta
             </button>
@@ -852,7 +852,7 @@ export function ContaApp() {
                 {itensCarrinho.length === 0 ? (
                   <div className="ct-vazio">
                     <p>Seu carrinho está vazio no momento. Explore os produtos da loja.</p>
-                    <Link href="/produtos" className="ct-btn ouro">
+                    <Link href="/produtos/" className="ct-btn ouro">
                       Continuar comprando
                     </Link>
                   </div>
@@ -886,10 +886,10 @@ export function ContaApp() {
                         <strong>{brl(subtotalCarrinho)}</strong>
                       </div>
                       <div className="ct-carrinho-acoes">
-                        <Link href="/produtos" className="ct-btn claro">
+                        <Link href="/produtos/" className="ct-btn claro">
                           ← Continuar comprando
                         </Link>
-                        <Link href="/carrinho" className="ct-btn ouro">
+                        <Link href="/carrinho/" className="ct-btn ouro">
                           Ir para o carrinho / Finalizar compra →
                         </Link>
                       </div>
@@ -1003,10 +1003,10 @@ export function ContaApp() {
                   <div className="ct-vazio">
                     <p>Você ainda não fez pedidos com este e-mail. Se já tem um código de rastreio, pode consultá-lo diretamente.</p>
                     <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                      <Link href="/produtos" className="ct-btn">
+                      <Link href="/produtos/" className="ct-btn">
                         Ver produtos da loja
                       </Link>
-                      <Link href="/rastrear" className="ct-btn claro">
+                      <Link href="/rastrear/" className="ct-btn claro">
                         Rastrear por código
                       </Link>
                     </div>
@@ -1050,7 +1050,7 @@ export function ContaApp() {
                           </div>
                           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                             <Link
-                              href={`/rastrear?codigo=${encodeURIComponent(p.rastreio?.codigo || String(p.numero))}`}
+                              href={`/rastrear/?codigo=${encodeURIComponent(p.rastreio?.codigo || String(p.numero))}`}
                               className="ct-btn sm ouro"
                             >
                               Rastrear entrega
@@ -1074,7 +1074,7 @@ export function ContaApp() {
                 {desejos.length === 0 ? (
                   <div className="ct-vazio">
                     <p>Sua lista de desejos ainda está vazia. Toque no coração dos produtos para guardar os favoritos aqui.</p>
-                    <Link href="/produtos" className="ct-btn">
+                    <Link href="/produtos/" className="ct-btn">
                       Explorar a loja
                     </Link>
                   </div>

@@ -116,10 +116,10 @@ export function CompraProduto({ p, lojaAberta, pixDesconto }: { p: ProdutoV; loj
             <b>No carrinho:</b>
           </p>
           <Stepper qtd={linha.qtd} mudar={gravar} rotulo={p.nome} />
-          <Link href="/carrinho" className="pp-btn ouro">
+          <Link href="/carrinho/" className="pp-btn ouro">
             Finalizar compra
           </Link>
-          <Link href="/produtos" className="pp-btn claro">
+          <Link href="/produtos/" className="pp-btn claro">
             Continuar comprando
           </Link>
         </div>

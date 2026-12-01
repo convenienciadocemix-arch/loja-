@@ -380,7 +380,7 @@ function vitrine($d): array
     foreach ($d->produtos as $p) {
         if (($p->status ?? '') !== 'publicado') continue;
         if (!empty($cfg->produtos->ocultarEsgotados) && ($p->situacao ?? '') === 'esgotado') continue;
-        $x = copiar($p, ['id', 'slug', 'nome', 'descricao', 'descricaoCurta', 'tipo', 'preco', 'precoPromo', 'promoDe', 'promoAte', 'gerenciarEstoque', 'estoque', 'situacao', 'permitirEncomenda', 'limitePorPedido', 'vendidoIndividualmente', 'categorias', 'tags', 'imagens', 'destaque', 'linkExterno', 'textoBotao', 'ordem', 'vendas', 'criado', 'peso']);
+        $x = copiar($p, ['id', 'slug', 'nome', 'descricao', 'descricaoCurta', 'tipo', 'preco', 'precoPromo', 'promoDe', 'promoAte', 'gerenciarEstoque', 'estoque', 'situacao', 'permitirEncomenda', 'limitePorPedido', 'vendidoIndividualmente', 'categorias', 'tags', 'imagens', 'destaque', 'marca', 'linkExterno', 'textoBotao', 'ordem', 'vendas', 'criado', 'peso']);
         if (($cfg->produtos->mostrarEstoque ?? '') === 'nunca') unset($x['estoque']);
         $x['atributos'] = array_values(array_filter($p->atributos ?? [], fn ($a) => !empty($a->usarEmVariacoes)));
         $x['variacoes'] = array_values(array_filter($p->variacoes ?? [], fn ($v) => !empty($v->ativa)));

@@ -10,7 +10,7 @@ import { vitrinePublica } from "@/lib/loja-dados";
 export const metadata: Metadata = {
   title: "Devoluções",
   description: "Direito de arrependimento e devolução de produtos comprados na loja.",
-  alternates: { canonical: "/devolucoes" },
+  alternates: { canonical: "/devolucoes/" },
 };
 
 
@@ -36,7 +36,7 @@ export default async function PaginaDevolucoes() {
       <ol className="pi-passos">
         <li>
           <b>Avise a equipe</b>
-          <p>Fale pelo WhatsApp ou pelo <a href="/fale-conosco">Fale conosco</a> dentro do prazo, com o número do pedido.</p>
+          <p>Fale pelo WhatsApp ou pelo <a href="/fale-conosco/">Fale conosco</a> dentro do prazo, com o número do pedido.</p>
         </li>
         <li>
           <b>Receba as instruções</b>

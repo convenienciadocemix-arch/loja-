@@ -151,7 +151,7 @@ function Catalogo({ v, recorte }: { v: Vitrine; recorte: Recorte }) {
           <b>Produtos</b>
         ) : (
           <>
-            <a href="/produtos">Produtos</a>
+            <a href="/produtos/">Produtos</a>
             <span aria-hidden="true">›</span>
             <b>{recorte.titulo}</b>
           </>
@@ -360,7 +360,7 @@ function Catalogo({ v, recorte }: { v: Vitrine; recorte: Recorte }) {
                   <Fileira key={c.id} titulo={c.nome} link={urlCategoria(c.slug || c.id)} qtd={itens.length}>
                     {itens.map((p) => (
                       <li key={p.id}>
-                        <Cartao p={p} v={v} linhas={linhas} mudar={mudar} abrir={() => location.assign("/carrinho")} />
+                        <Cartao p={p} v={v} linhas={linhas} mudar={mudar} abrir={() => location.assign("/carrinho/")} />
                       </li>
                     ))}
                   </Fileira>
@@ -370,7 +370,7 @@ function Catalogo({ v, recorte }: { v: Vitrine; recorte: Recorte }) {
             <Trilho className="lj-grade pd-grade">
               {lista.map((p) => (
                 <li key={p.id} className="flex">
-                  <Cartao p={p} v={v} linhas={linhas} mudar={mudar} abrir={() => location.assign("/carrinho")} />
+                  <Cartao p={p} v={v} linhas={linhas} mudar={mudar} abrir={() => location.assign("/carrinho/")} />
                 </li>
               ))}
             </Trilho>
@@ -396,13 +396,7 @@ function CartaoEntrega() {
     <div className="pd-entrega">
       <span className="pd-entrega-selo">Jd. São João</span>
       <figure className="pd-entrega-foto">
-        <img src="/banners/moto-entrega.webp" alt="Moto de entrega Honda CG 150 Titan" loading="lazy" />
-        <figcaption>
-          Foto: Mariordo (Mario Roberto Duran Ortiz),{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Moto_Honda_Flex_Titan_CG_150_Mix_Fuel_Injection_06_2009_Itu.jpg" target="_blank" rel="noopener">
-            CC BY-SA 3.0
-          </a>
-        </figcaption>
+        <img src="/banners/entregador-delivery.webp" alt="Entregador da Doce Mix de moto com a caixa de delivery" width={861} height={1017} loading="lazy" />
       </figure>
       <b className="pd-entrega-titulo">
         Entregamos em <em>Morato e região</em>
@@ -417,7 +411,7 @@ function CartaoEntrega() {
           </li>
         ))}
       </ul>
-      <a className="pd-entrega-btn" href="/carrinho">
+      <a className="pd-entrega-btn" href="/carrinho/">
         Calcular meu frete
       </a>
     </div>

@@ -19,6 +19,8 @@ export type Produto = {
   categoria: string;
   imagem: string;
   destaque?: boolean;
+  /** Marca do fabricante, só quando conhecida (nome do produto ou linha do fabricante). */
+  marca?: string;
 };
 
 /** As categorias da loja, na ordem do menu. */
@@ -40,10 +42,37 @@ const categoriaDa = (p: Produto) => (p.slug.startsWith("mentos-") || p.slug.star
 
 const TODOS: Produto[] = [
   ...PRODUTOS_CONVENIENCIA,
-  ...PRODUTOS_FOFURA,
-  ...PRODUTOS_TORCIDA,
-  ...PRODUTOS_ROMANATO,
-  ...PRODUTOS_KELECK,
+  ...PRODUTOS_FOFURA.map((p) => ({ ...p, marca: "Fofura" })),
+  ...PRODUTOS_TORCIDA.map((p) => ({ ...p, marca: "Torcida" })),
+  ...PRODUTOS_ROMANATO.map((p) => ({ ...p, marca: "Romanato" })),
+  ...PRODUTOS_KELECK.map((p) => ({ ...p, marca: "Keleck" })),
 ];
 
-export const PRODUTOS: Produto[] = TODOS.map((p) => ({ ...p, categoria: categoriaDa(p) }));
+/** Marca pelo nome do produto (só marcas escritas no próprio nome; sem marca quando não dá para afirmar). */
+const MARCAS: [RegExp, string][] = [
+  [/coca-cola/i, "Coca-Cola"], [/pepsi/i, "Pepsi"], [/nestlé|chokito|prestígio|suflair|kitkat|charge|nescau/i, "Nestlé"],
+  [/lacta/i, "Lacta"], [/garoto/i, "Garoto"], [/mentos/i, "Mentos"], [/trident/i, "Trident"], [/bubbaloo/i, "Bubbaloo"],
+  [/halls/i, "Halls"], [/fruttare/i, "Kibon"], [/frooty/i, "Frooty"], [/split/i, "Split"], [/gibi|paçoquita/i, "Santa Helena"],
+  [/7 belo/i, "Arcor"], [/pop kiss/i, "Florestal"], [/lampião/i, "Lampião"], [/ruffles/i, "Ruffles"], [/doritos/i, "Doritos"],
+  [/nissin|cup noodles/i, "Nissin"], [/trento/i, "Trento"], [/piraquê/i, "Piraquê"], [/marilan/i, "Marilan"], [/treloso/i, "Treloso"],
+  [/triunfo/i, "Triunfo"], [/pantera/i, "Pantera"], [/amavita/i, "Amavita"], [/mikão/i, "Mikão"], [/karintó/i, "Karintó"], [/yoki/i, "Yoki"],
+];
+const marcaDa = (p: Produto) => p.marca ?? MARCAS.find(([r]) => r.test(p.nome))?.[1];
+
+export const PRODUTOS: Produto[] = TODOS.map((p) => ({ ...p, categoria: categoriaDa(p), marca: marcaDa(p) }));
+
+/**
+ * SEO das categorias: título da página (aba do navegador e Google) e texto de abertura (descrição da categoria,
+ * editável no painel). Escrito para quem procura a loja em Francisco Morato, sem repetir palavra-chave.
+ */
+export const SEO_CATEGORIAS: Record<string, { titulo: string; texto: string }> = {
+  Sorvetes: { titulo: "Sorvetes, picolés e gelinho em Francisco Morato", texto: "Picolés de fruta, sorvete de massa vendido por quilo e gelinhos em vários sabores. Retire gelado na loja do Jardim São João, em Francisco Morato, ou peça pelo WhatsApp." },
+  Doces: { titulo: "Doces e doces caseiros em Francisco Morato", texto: "Paçoquita, Gibi, pé de moleque, suspiro, maria mole e doce de leite: os doces de sempre, para comprar por unidade ou em pacote na Conveniência Doce Mix." },
+  Balas: { titulo: "Balas e pirulitos em Francisco Morato", texto: "Balas Halls e pirulitos vendidos por unidade, para levar no bolso ou montar a mesa da festa. Retire na loja da Av. Jorge Amado, 475." },
+  Bebidas: { titulo: "Bebidas e refrigerantes gelados em Francisco Morato", texto: "Coca-Cola, Pepsi e outras bebidas para acompanhar o lanche. Retire na loja no Jardim São João ou peça pelo WhatsApp." },
+  Chocolates: { titulo: "Chocolates e caixas de bombom em Francisco Morato", texto: "Chocolates Nestlé, KitKat, Chokito, Prestígio, Suflair e caixas de bombom Nestlé, Lacta e Garoto para presentear ou comer na hora." },
+  Salgadinhos: { titulo: "Salgadinhos, batatas e pipocas em Francisco Morato", texto: "Fofura, Torcida, Ruffles, Doritos, Roma Lovers, a linha completa Keleck e pipocas doces e salgadas, em vários sabores e tamanhos." },
+  Pastilhas: { titulo: "Pastilhas Mentos e Garoto", texto: "Pastilhas Mentos e Garoto em rolo, nos sabores menta, hortelã, frutas e extra forte." },
+  Chicletes: { titulo: "Chicletes Trident, Bubbaloo e Mentos", texto: "Chicletes Trident sem açúcar, Bubbaloo recheado por unidade e chicletes Mentos em vários sabores." },
+  Mercearia: { titulo: "Mercearia: biscoitos, miojo e açaí em Francisco Morato", texto: "Bolachas recheadas, maizena, água e sal, wafers, miojo e copos de açaí para o dia a dia, na Conveniência Doce Mix do Jardim São João." },
+};

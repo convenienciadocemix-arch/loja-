@@ -1,5 +1,6 @@
 "use client";
 
+import { Setas } from "@/components/loja/Setas";
 import { Trilho } from "@/components/loja/Trilho";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { Vitrine } from "@/lib/loja-dados";
@@ -51,11 +52,14 @@ function planejarBanners(secoes: Secao[]): Map<string, React.CSSProperties> {
 
 const PlanoBanners = createContext<Map<string, React.CSSProperties>>(new Map());
 /** Cor do banner: a planejada para a página ou, fora da vitrine (ex.: página Produtos), a escolhida no painel. */
-function useEstilo(b: { id: string; cor: CorBloco }): React.CSSProperties {
+/** Imagem do banner como fundo translúcido (o próprio produto, ampliado por trás da cor). */
+export const fotoFundo = (imagem?: string) => (imagem ? ({ "--lj-foto": `url("${imagem.replace(/"/g, "%22")}")` } as React.CSSProperties) : {});
+
+function useEstilo(b: { id: string; cor: CorBloco; imagem?: string }): React.CSSProperties {
   const planejado = useContext(PlanoBanners).get(b.id);
-  if (planejado) return planejado;
+  if (planejado) return { ...planejado, ...fotoFundo(b.imagem) };
   const t = TONS_PAINEL[b.cor] ?? TONS_PAINEL.navy;
-  return { "--lj-fundo": t.fundo, "--lj-degrade": t.degrade, "--lj-texto": "#ffffff", "--lj-escuro": t.escuro } as React.CSSProperties;
+  return { "--lj-fundo": t.fundo, "--lj-degrade": t.degrade, "--lj-texto": "#ffffff", "--lj-escuro": t.escuro, ...fotoFundo(b.imagem) } as React.CSSProperties;
 }
 
 function Icone({ d, className }: { d: string; className?: string }) {
@@ -124,7 +128,7 @@ function Hero({ s }: { s: Extract<Secao, { tipo: "hero" }> }) {
         <section className="lj-hero" aria-roledescription="carrossel" aria-label="Destaques da loja" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} onFocus={() => setPausa(true)} onBlur={() => setPausa(false)}>
           <div className="lj-hero-trilho" style={{ transform: `translateX(-${i * 100}%)` }}>
             {s.slides.map((sl, k) => (
-              <div key={sl.id} className="lj-slide" style={plano.get(sl.id)} aria-hidden={k !== i} inert={k !== i} role="group" aria-roledescription="slide" aria-label={`${k + 1} de ${n}`}>
+              <div key={sl.id} className="lj-slide" style={{ ...plano.get(sl.id), ...fotoFundo(sl.imagem) }} aria-hidden={k !== i} inert={k !== i} role="group" aria-roledescription="slide" aria-label={`${k + 1} de ${n}`}>
                 <div className="lj-slide-txt">
                   {sl.selo && <p className="lj-slide-selo">{sl.selo}</p>}
                   <h2>{sl.titulo}</h2>
@@ -155,7 +159,7 @@ function Hero({ s }: { s: Extract<Secao, { tipo: "hero" }> }) {
       {laterais.length > 0 && (
         <div className="lj-laterais">
           {laterais.map((b) => (
-            <a key={b.id} href={linkAmigavel(b.link)} className="lj-lateral" style={plano.get(b.id)}>
+            <a key={b.id} href={linkAmigavel(b.link)} className="lj-lateral" style={{ ...plano.get(b.id), ...fotoFundo(b.imagem) }}>
               <span className="lj-lateral-txt">
                 {b.selo && <em>{b.selo}</em>}
                 <b>{b.titulo}</b>
@@ -171,14 +175,18 @@ function Hero({ s }: { s: Extract<Secao, { tipo: "hero" }> }) {
 }
 
 function Categorias({ s, v }: { s: Extract<Secao, { tipo: "categorias" }>; v: Vitrine }) {
+  const listaCats = useRef<HTMLUListElement>(null);
   const cats = (s.categorias.length ? s.categorias.map((id) => v.categorias.find((c) => c.id === id)).filter(Boolean) : v.categorias).filter((c) => v.produtos.some((p) => p.categorias.includes(c!.id))) as Vitrine["categorias"];
   if (!cats.length) return null;
   return (
     <section className="lj-secao" aria-labelledby={`t-${s.id}`}>
-      <h2 id={`t-${s.id}`} className="lj-titulo">
-        {s.titulo}
-      </h2>
-      <ul className="lj-cat-lista">
+      <div className="lj-cat-topo">
+        <h2 id={`t-${s.id}`} className="lj-titulo">
+          {s.titulo}
+        </h2>
+        <Setas alvo={listaCats} rotulo="categorias" />
+      </div>
+      <ul className="lj-cat-lista" ref={listaCats}>
         {cats.map((c) => {
           const img = s.imagens[c.id] || c.imagem || v.produtos.find((p) => p.categorias.includes(c.id) && p.imagens[0])?.imagens[0];
           const qtd = v.produtos.filter((p) => p.categorias.includes(c.id)).length;

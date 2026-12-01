@@ -97,20 +97,6 @@
       ]
     },
     {
-      "id": "retire",
-      "tipo": "faixa",
-      "ativo": true,
-      "selo": "Compre online",
-      "titulo": "Compre online e *retire na loja*",
-      "texto": "Escolha no site, pague com Pix e retire pronto na Av. Jorge Amado, 475 — sem fila e sem frete. Ou receba em casa em Morato e região.",
-      "botao": "Comprar agora",
-      "link": "/produtos/",
-      "botao2": "Como comprar",
-      "link2": "/como-comprar/",
-      "imagem": "/banners/produtos-doce-mix.webp",
-      "cor": "navy"
-    },
-    {
       "id": "categorias",
       "tipo": "categorias",
       "ativo": true,

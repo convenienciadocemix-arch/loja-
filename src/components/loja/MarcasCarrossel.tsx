@@ -9,6 +9,8 @@ const MARCAS = [
   { id: "nestle", nome: "Nestlé" },
   { id: "lacta", nome: "Lacta" },
   { id: "garoto", nome: "Garoto" },
+  { id: "bubbaloo", nome: "Bubbaloo" },
+  { id: "marilan", nome: "Marilan" },
   { id: "keleck", nome: "Keleck" },
   { id: "romanato", nome: "Romanato" },
   { id: "ruffles", nome: "Ruffles" },
@@ -22,7 +24,7 @@ const MARCAS = [
 
 /**
  * Faixa de logos das marcas, rodando sem parar, logo acima do cadastro do rodapé (em todas as páginas).
- * As logos ficam em cinza; ao clicar, a logo fica colorida (clique de novo para voltar ao cinza).
+ * As logos ficam em cinza; ao passar o mouse (ou clicar, no celular) aparece a cor original da logo.
  */
 export function MarcasCarrossel() {
   const [coloridas, setColoridas] = useState<Set<string>>(new Set());

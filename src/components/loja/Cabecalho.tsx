@@ -73,6 +73,8 @@ export function Cabecalho({
   const [clienteNome, setClienteNome] = useState<string | null>(null);
   const [clienteFoto, setClienteFoto] = useState<string | null>(null);
   const marca = useMarca();
+  // "Fale conosco" já tem link fixo: não repete o da marca
+  const linksTopo = marca.topo.links.filter((l) => !/fale-conosco/.test(l.link));
   const c = marca.contato;
   const redes = redesDaMarca(marca);
   const radioLigado = marca.radio.ativo && !!marca.radio.stream;
@@ -191,7 +193,7 @@ export function Cabecalho({
               <Icone d={I.pedido} />
               Acompanhar pedido
             </Link>
-            {marca.topo.links.map((l) => (
+            {linksTopo.map((l) => (
               <a key={l.nome + l.link} href={l.link} {...(/^https?:/.test(l.link) ? { target: "_blank", rel: "noopener" } : {})}>
                 {l.nome}
               </a>
@@ -734,7 +736,7 @@ export function Cabecalho({
       <nav className="lg-links" aria-label="Links da loja" style={{ "--i": categorias.length + 2 } as React.CSSProperties}>
         <Link href="/rastrear/" onClick={() => setGaveta(false)}>Acompanhar pedido</Link>
         <Link href="/fale-conosco/" onClick={() => setGaveta(false)}>Fale conosco</Link>
-        {marca.topo.links.map((l) => (
+        {linksTopo.map((l) => (
           <a key={l.nome + l.link} href={l.link}>{l.nome}</a>
         ))}
       </nav>

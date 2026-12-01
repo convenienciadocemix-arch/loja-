@@ -244,8 +244,9 @@
 .lj-hero .lj-pontos button { width: 14px; height: 14px; border: 2px solid #fff; background: transparent; opacity: 0.85; }
 .lj-hero .lj-pontos button[aria-current="true"] { width: 30px; background: #fff; border-color: #fff; opacity: 1; }
 
-/* foto suave por trás da cor (o modo "luminosity" pega só a luz da foto e mantém a cor do banner) */
-.lj-slide::before, .lj-lateral::before, .lj-banner::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--lj-foto, none) center / cover no-repeat; opacity: 0.3; mix-blend-mode: luminosity; pointer-events: none; }
+/* o próprio produto do banner, grande, inclinado e translúcido por trás do texto */
+.lj-slide::before, .lj-lateral::before, .lj-banner::before { content: ""; position: absolute; z-index: 0; inset: -20% 35% -20% -15%; background: var(--lj-foto, none) center / contain no-repeat; opacity: 0.14; filter: saturate(1.1) blur(0.5px); transform: rotate(-12deg); pointer-events: none; }
+.lj-banner::before { inset: -25% 30% -25% -20%; opacity: 0.16; }
 
 /* brilho de luz no canto dos banners (dá profundidade ao degradê) */
 .lj-slide::after, .lj-lateral::after { content: ""; position: absolute; z-index: 0; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0) 68%); pointer-events: none; }

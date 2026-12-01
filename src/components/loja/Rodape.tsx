@@ -147,8 +147,9 @@ export function Rodape({ v }: { v?: Vitrine | null }) {
   const zaps = [c.whatsapp, c.whatsapp2].filter(Boolean);
 
   return (
+    <>
+    <MarcasCarrossel />
     <footer className="lr">
-      <MarcasCarrossel />
       {marca.rodape.newsletter && <Newsletter />}
 
       <div className="max-w-site lr-colunas">
@@ -331,5 +332,6 @@ export function Rodape({ v }: { v?: Vitrine | null }) {
         </div>
       </div>
     </footer>
+    </>
   );
 }

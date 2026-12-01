@@ -114,7 +114,12 @@
 
 /* faixa larga: azul-marinho, título com destaque amarelo e até dois botões */
 .lj-faixa-larga { --lj-escuro: #061a4a; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 28px; min-height: 300px; padding: clamp(24px, 5vw, 52px); border-radius: 24px; background: #061a4a; color: #fff; overflow: hidden; isolation: isolate; }
-.lj-faixa-larga > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+/* imagem da faixa: inteira, alinhada à direita (embaixo do texto no celular) */
+.lj-faixa-foto { display: block; width: 100%; max-height: 360px; object-fit: contain; border-radius: 18px; filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.35)); }
+@media (min-width: 900px) {
+  .lj-faixa-larga.com-foto { grid-template-columns: minmax(0, 1fr) minmax(0, 48%); }
+  .lj-faixa-foto { justify-self: end; }
+}
 .lj-faixa-larga::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(640px 380px at 85% 15%, rgb(58 120 240 / 0.45), transparent 65%), radial-gradient(520px 280px at 8% 115%, rgb(236 116 0 / 0.2), transparent 60%), linear-gradient(100deg, rgb(6 26 74 / 0.97) 30%, rgb(6 26 74 / 0.78) 60%, rgb(10 42 110 / 0.6)); }
 .lj-faixa-txt { position: relative; display: grid; gap: 16px; justify-items: start; align-content: center; max-width: 640px; }
 .lj-faixa-txt h2 { margin: 0; font: 900 clamp(1.9rem, 5vw, 3.3rem)/1.05 var(--font-nunito), Nunito, sans-serif; letter-spacing: -0.01em; color: #fff; text-wrap: balance; }

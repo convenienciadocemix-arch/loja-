@@ -48,7 +48,7 @@
           "id": "s1",
           "selo": "Conveniência Doce Mix",
           "titulo": "Aqui tem sabor em todos os momentos!",
-          "texto": "Sorvetes, doces, balas, bebidas, chocolates, salgadinhos, chicletes, pipocas e mercearia no Jardim São João.",
+          "texto": "Sorvetes, doces, balas, bebidas, chocolates, salgadinhos, pastilhas, chicletes e mercearia no Jardim São João.",
           "botao": "Ver produtos",
           "link": "/produtos",
           "imagem": "/banners/produtos-doce-mix.webp",
@@ -97,6 +97,20 @@
       ]
     },
     {
+      "id": "retire",
+      "tipo": "faixa",
+      "ativo": true,
+      "selo": "Compre online",
+      "titulo": "Compre online e *retire na loja*",
+      "texto": "Escolha no site, pague com Pix e retire pronto na Av. Jorge Amado, 475 — sem fila e sem frete. Ou receba em casa em Morato e região.",
+      "botao": "Comprar agora",
+      "link": "/produtos",
+      "botao2": "Como comprar",
+      "link2": "/como-comprar",
+      "imagem": "/banners/produtos-doce-mix.webp",
+      "cor": "navy"
+    },
+    {
       "id": "categorias",
       "tipo": "categorias",
       "ativo": true,
@@ -123,7 +137,7 @@
           "selo": "Pipocas",
           "titulo": "Pipoca doce, salgada e de chocolate",
           "botao": "Comprar",
-          "link": "/categoria/pipocas",
+          "link": "/produtos?busca=pipoca",
           "imagem": "/produtos/conveniencia/pipoca-yoki-chocolate-100g.webp",
           "cor": "azul"
         },
@@ -175,7 +189,7 @@
       "link": "/quem-somos",
       "botao2": "Fale conosco",
       "link2": "/fale-conosco",
-      "imagem": "",
+      "imagem": "/marca/banner-principal.webp",
       "cor": "navy"
     },
     {
@@ -249,7 +263,7 @@
     {
       "id": "whatsapp",
       "tipo": "whatsapp",
-      "ativo": true,
+      "ativo": false,
       "titulo": "Receba as promoções da Doce Mix",
       "texto": "Ofertas de doces, sorvetes e açaí direto no seu WhatsApp.",
       "botao": "Quero receber",

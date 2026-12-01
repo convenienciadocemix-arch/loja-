@@ -1,7 +1,7 @@
 "use client";
 
 import { Trilho } from "@/components/loja/Trilho";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EVENTO_CARRINHO, lerCarrinhoLocal, salvarCarrinhoLocal } from "@/lib/carrinho-cliente";
 import type { Vitrine } from "@/lib/loja-dados";
 import { emPromocao, type LinhaCarrinho, precoAtual } from "@/lib/loja-tipos";
@@ -128,6 +128,7 @@ function Catalogo({ v, recorte }: { v: Vitrine; recorte: Recorte }) {
   }, [v, cats, busca, faixa, promo, disponivel, ordem]);
 
   const temFiltro = cats.length > 0 || busca.trim() !== "" || faixa.min !== null || faixa.max !== null || promo || disponivel;
+  const emFileiras = !temFiltro && !recorte.cat && !recorte.promo && !recorte.ordem;
   const limpar = () => {
     setCats([]);
     setBusca("");
@@ -349,6 +350,22 @@ function Catalogo({ v, recorte }: { v: Vitrine; recorte: Recorte }) {
                 Limpar filtros
               </button>
             </div>
+          ) : emFileiras ? (
+            // Sem filtros: uma fileira por categoria, com rolagem horizontal (página bem mais curta)
+            <div className="pf-fileiras">
+              {v.categorias
+                .map((c) => ({ c, itens: lista.filter((p) => p.categorias.includes(c.id)) }))
+                .filter((x) => x.itens.length)
+                .map(({ c, itens }) => (
+                  <Fileira key={c.id} titulo={c.nome} link={urlCategoria(c.slug || c.id)} qtd={itens.length}>
+                    {itens.map((p) => (
+                      <li key={p.id}>
+                        <Cartao p={p} v={v} linhas={linhas} mudar={mudar} abrir={() => location.assign("/carrinho")} />
+                      </li>
+                    ))}
+                  </Fileira>
+                ))}
+            </div>
           ) : (
             <Trilho className="lj-grade pd-grade">
               {lista.map((p) => (
@@ -378,9 +395,17 @@ function CartaoEntrega() {
   return (
     <div className="pd-entrega">
       <span className="pd-entrega-selo">Jd. São João</span>
-      <img src="/banners/produtos-doce-mix.webp" alt="Produtos da Conveniência Doce Mix: Coca-Cola, Fofura, Torcida, bombons, açaí e chocolates" loading="lazy" />
+      <figure className="pd-entrega-foto">
+        <img src="/banners/moto-entrega.webp" alt="Moto de entrega Honda CG 150 Titan" loading="lazy" />
+        <figcaption>
+          Foto: Mariordo (Mario Roberto Duran Ortiz),{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Moto_Honda_Flex_Titan_CG_150_Mix_Fuel_Injection_06_2009_Itu.jpg" target="_blank" rel="noopener">
+            CC BY-SA 3.0
+          </a>
+        </figcaption>
+      </figure>
       <b className="pd-entrega-titulo">
-        Entregamos em <em>Francisco Morato</em>
+        Entregamos em <em>Morato e região</em>
       </b>
       <ul>
         {VANTAGENS_ENTREGA.map((t) => (
@@ -396,5 +421,41 @@ function CartaoEntrega() {
         Calcular meu frete
       </a>
     </div>
+  );
+}
+
+/** Fileira de produtos de uma categoria: rolagem horizontal com setas no canto superior direito. */
+function Fileira({ titulo, link, qtd, children }: { titulo: string; link: string; qtd: number; children: ReactNode }) {
+  const ref = useRef<HTMLUListElement>(null);
+  const [pos, setPos] = useState({ ini: true, fim: false });
+  const medir = useCallback(() => {
+    const el = ref.current;
+    if (el) setPos({ ini: el.scrollLeft <= 4, fim: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+  }, []);
+  useEffect(() => {
+    medir();
+    addEventListener("resize", medir);
+    return () => removeEventListener("resize", medir);
+  }, [medir]);
+  const rolar = (dir: 1 | -1) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.9, behavior: "smooth" });
+  return (
+    <section className="pf" aria-label={titulo}>
+      <div className="pf-topo">
+        <h2>
+          <a href={link}>{titulo}</a> <small>{qtd} {qtd === 1 ? "produto" : "produtos"}</small>
+        </h2>
+        <div className="pf-setas">
+          <button type="button" aria-label={`Voltar em ${titulo}`} disabled={pos.ini} onClick={() => rolar(-1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" aria-label={`Avançar em ${titulo}`} disabled={pos.fim} onClick={() => rolar(1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+      <ul className="pf-lista" ref={ref} onScroll={medir}>
+        {children}
+      </ul>
+    </section>
   );
 }

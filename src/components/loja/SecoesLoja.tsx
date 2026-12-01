@@ -381,8 +381,7 @@ function tituloComDestaque(t: string) {
 /** Faixa larga em azul-marinho, com até dois botões e imagem de fundo opcional. */
 function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
   return (
-    <section className="lj-secao lj-faixa-larga" aria-label={s.titulo.replace(/\*/g, "")}>
-      {s.imagem && <img src={s.imagem} alt="" loading="lazy" />}
+    <section className={`lj-secao lj-faixa-larga${s.imagem ? " com-foto" : ""}`} aria-label={s.titulo.replace(/\*/g, "")}>
       <div className="lj-faixa-txt">
         {s.selo && (
           <span className="lj-kicker">
@@ -406,6 +405,7 @@ function Faixa({ s }: { s: Extract<Secao, { tipo: "faixa" }> }) {
           )}
         </div>
       </div>
+      {s.imagem && <img className="lj-faixa-foto" src={s.imagem} alt="" loading="lazy" />}
     </section>
   );
 }

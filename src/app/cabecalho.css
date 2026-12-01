@@ -73,7 +73,7 @@
 .lc-atend-btn b { display: inline-flex; align-items: center; gap: 4px; }
 .lc-atend-btn b svg { width: 13.5px; height: 13.5px; stroke-width: 2.3; transition: transform 0.18s; }
 .lc-atend-btn.aberto b svg { transform: rotate(180deg); }
-.lc-atend-painel { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; width: 238px; max-width: calc(100vw - 32px); padding: 13px 15px; border-radius: 10px; background: #fff; border: 1px solid var(--linha); box-shadow: 0 14px 32px rgb(11 38 104 / 0.22); color: var(--tinta); }
+.lc-atend-painel { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; width: 280px; overflow: hidden; overflow-wrap: anywhere; max-width: calc(100vw - 32px); padding: 13px 15px; border-radius: 10px; background: #fff; border: 1px solid var(--linha); box-shadow: 0 14px 32px rgb(11 38 104 / 0.22); color: var(--tinta); }
 .lc-atend-painel::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .lc-atend-bloco { padding: 9px 0; border-top: 1px solid var(--linha); }
 .lc-atend-bloco:first-child { padding-top: 0; border-top: 0; }
@@ -82,9 +82,9 @@
 .lc-atend-tit svg { width: 15px; height: 15px; color: var(--manto-2); stroke-width: 1.9; }
 .lc-atend-tit-sm { font-size: 0.82rem; margin-bottom: 4px; }
 .lc-atend-lista { display: grid; gap: 5px; }
-.lc-atend-linha { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; color: var(--tinta-2); font-size: 0.82rem; text-decoration: none; white-space: nowrap; }
+.lc-atend-linha { display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; min-width: 0; color: var(--tinta-2); font-size: 0.82rem; text-decoration: none; }
 .lc-atend-linha:hover { color: var(--manto-2); }
-.lc-atend-tag { padding: 1px 6px; border: 1px solid var(--manto-2); border-radius: 4px; color: var(--manto-2); font: 800 0.66rem var(--font-nunito); font-style: normal; line-height: 1.35; }
+.lc-atend-tag { max-width: 100%; white-space: normal; padding: 1px 6px; border: 1px solid var(--manto-2); border-radius: 4px; color: var(--manto-2); font: 800 0.66rem var(--font-nunito); font-style: normal; line-height: 1.35; }
 .lc-atend-hor { margin: 0; color: var(--tinta-2); font-size: 0.78rem; line-height: 1.4; }
 
 /* Bem-vindo(a) / Entrar ou Cadastrar (aba + janelinha) */

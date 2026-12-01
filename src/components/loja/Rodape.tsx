@@ -7,6 +7,7 @@ import { buscarLoja } from "@/lib/loja-viva";
 import { linkTelefone, linkWhatsapp, redesDaMarca, textoLegal } from "@/lib/marca";
 import { INSTITUCIONAL } from "@/lib/redes";
 import { SITE } from "@/lib/site";
+import { MarcasCarrossel } from "./MarcasCarrossel";
 import { useMarca } from "./MarcaContexto";
 import { urlCategoria } from "@/lib/urls";
 
@@ -146,6 +147,7 @@ export function Rodape({ v }: { v?: Vitrine | null }) {
 
   return (
     <footer className="lr">
+      <MarcasCarrossel />
       {marca.rodape.newsletter && <Newsletter />}
 
       <div className="max-w-site lr-colunas">

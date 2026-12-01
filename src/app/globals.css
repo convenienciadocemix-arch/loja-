@@ -153,6 +153,19 @@ h1, h2, h3, h4, .headline { font-family: var(--font-nunito); letter-spacing: -0.
   .lr-col ul a, .lr-col .lr-redes a, .lr-news-form button { transition: none; transform: none !important; }
 }
 
+/* faixa de logos das marcas: largura total, conteúdo no limite do site, 80 px de altura */
+.mc { background: #fff; border-bottom: 1px solid var(--linha); }
+.mc-janela { height: 80px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.mc-trilha { display: flex; align-items: center; gap: 0; width: max-content; height: 100%; margin: 0; padding: 0; list-style: none; animation: mc-gira 45s linear infinite; }
+.mc:hover .mc-trilha, .mc:focus-within .mc-trilha { animation-play-state: paused; }
+.mc-trilha li { flex: none; padding-right: 44px; }
+.mc-trilha button { display: grid; place-items: center; height: 52px; padding: 4px 6px; border: 0; border-radius: 10px; background: none; cursor: pointer; }
+.mc-trilha img { display: block; height: 44px; width: auto; max-width: 150px; object-fit: contain; filter: grayscale(1) opacity(0.55); transition: filter 0.25s ease, transform 0.25s ease; }
+.mc-trilha button:hover img { filter: grayscale(1) opacity(0.85); }
+.mc-trilha button.colorida img { filter: none; transform: scale(1.06); }
+@keyframes mc-gira { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .mc-trilha { animation: none; } .mc-janela { overflow-x: auto; } }
+
 /* ---------- botões e etiquetas ---------- */
 .pill-btn { display: inline-flex; align-items: center; gap: 0.5rem; border: 0; border-radius: 999px; padding: 0.55rem 1rem; font: 800 0.875rem var(--font-nunito); white-space: nowrap; background: #0b4fd1; color: #fff; text-decoration: none; transition: background 0.15s ease, transform 0.12s ease; }
 .pill-btn:hover { background: #0142c2; }

@@ -21,8 +21,8 @@ export type Produto = {
   destaque?: boolean;
 };
 
-/** As 10 categorias da loja, na ordem do menu. */
-export const CATEGORIAS = ["Sorvetes", "Doces", "Balas", "Bebidas", "Chocolates", "Salgadinhos", "Pastilhas", "Chicletes", "Mercearia", "Pipocas"];
+/** As categorias da loja, na ordem do menu. */
+export const CATEGORIAS = ["Sorvetes", "Doces", "Balas", "Bebidas", "Chocolates", "Salgadinhos", "Pastilhas", "Chicletes", "Mercearia"];
 
 /** Categoria de origem de cada linha de produtos → categoria da loja. */
 const PARA: Record<string, string> = {
@@ -33,10 +33,10 @@ const PARA: Record<string, string> = {
   Bebidas: "Bebidas",
   Fofura: "Salgadinhos", Torcida: "Salgadinhos", "Roma Lovers": "Salgadinhos", Salgadinhos: "Salgadinhos", "Snacks de trigo": "Salgadinhos",
   Batatas: "Salgadinhos", Pururucas: "Salgadinhos", "Snacks proteicos": "Salgadinhos", Amendoins: "Salgadinhos", "Castanhas e tortilhas": "Salgadinhos",
-  Chicletes: "Chicletes", Pipocas: "Pipocas",
-  Biscoitos: "Mercearia", Lámen: "Mercearia",
+  Chicletes: "Chicletes", Pipocas: "Salgadinhos",
+  Biscoitos: "Mercearia", Lámen: "Mercearia", Mercearia: "Mercearia", Balas: "Balas", Doces: "Doces", Pastilhas: "Pastilhas",
 };
-const categoriaDa = (p: Produto) => (p.slug.startsWith("mentos-") ? "Pastilhas" : PARA[p.categoria] ?? "Mercearia");
+const categoriaDa = (p: Produto) => (p.slug.startsWith("mentos-") || p.slug.startsWith("pastilha-") ? "Pastilhas" : PARA[p.categoria] ?? "Mercearia");
 
 const TODOS: Produto[] = [
   ...PRODUTOS_CONVENIENCIA,

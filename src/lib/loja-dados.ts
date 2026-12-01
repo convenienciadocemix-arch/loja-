@@ -3,6 +3,7 @@ import { CATEGORIAS, PRODUTOS as INICIAIS, SEO_CATEGORIAS } from "@/lib/catalogo
 import { MARCA_PADRAO, type Marca } from "@/lib/marca";
 import VITRINE_PADRAO from "@/modelo/vitrine-padrao.json";
 import { financeiroPadrao } from "@/lib/financeiro";
+import { fiscalPadrao } from "@/lib/fiscal-mei";
 import { gatewaysPadrao, gatewayPronto, idGatewayPublico } from "@/lib/gateways-pagamento";
 import {
   type BannerPromo,
@@ -173,7 +174,7 @@ function catalogoExemplo(): Pick<DadosLoja, "produtos" | "categorias"> {
 }
 
 export function dadosIniciais(): DadosLoja {
-  return { ...catalogoExemplo(), tags: [], pedidos: [], cupons: [], financeiro: financeiroPadrao(), config: configPadrao() };
+  return { ...catalogoExemplo(), tags: [], pedidos: [], cupons: [], financeiro: financeiroPadrao(), fiscal: fiscalPadrao(), config: configPadrao() };
 }
 
 /* ---------- leitura (geração estática) ---------- */

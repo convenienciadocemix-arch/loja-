@@ -251,6 +251,8 @@ export type DadosLoja = {
   config: ConfigLoja;
   /** Gestão financeira (despesas e equipe). Começa vazio — nada é inventado pelo sistema. */
   financeiro?: import("@/lib/financeiro").Financeiro;
+  /** CNPJ/MEI, DAS e notas fiscais do painel. */
+  fiscal?: import("@/lib/fiscal-mei").FiscalLoja;
   /** E-mails cadastrados no rodapé para receber novidades (e o cupom de boas-vindas). */
   inscritos?: { email: string; em: string }[];
   /** Ajustes de dados já aplicados (cada um roda uma vez só). */

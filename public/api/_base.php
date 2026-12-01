@@ -233,6 +233,30 @@ function ler_loja()
         $d->financeiro->despesas = array_values((array) ($d->financeiro->despesas ?? []));
         $d->financeiro->equipe = array_values((array) ($d->financeiro->equipe ?? []));
     }
+    // Fiscal / MEI / notas
+    if (!isset($d->fiscal) || !is_object($d->fiscal)) {
+        $d->fiscal = (object) [
+            'config' => (object) [
+                'cnpj' => '',
+                'empresa' => null,
+                'inscricaoMunicipal' => '',
+                'inscricaoEstadual' => 'ISENTO',
+                'regime' => 'mei',
+                'dasMensal' => 8090,
+                'dasDiaVencimento' => 20,
+                'emissorToken' => '',
+                'emissorAmbiente' => 'homologacao',
+                'proximoNumeroNfse' => 1,
+                'observacoes' => '',
+            ],
+            'notas' => [],
+        ];
+    } else {
+        if (!isset($d->fiscal->config) || !is_object($d->fiscal->config)) {
+            $d->fiscal->config = (object) ['cnpj' => '', 'empresa' => null, 'regime' => 'mei', 'dasMensal' => 8090, 'dasDiaVencimento' => 20, 'emissorToken' => '', 'emissorAmbiente' => 'homologacao', 'proximoNumeroNfse' => 1, 'observacoes' => '', 'inscricaoMunicipal' => '', 'inscricaoEstadual' => 'ISENTO'];
+        }
+        $d->fiscal->notas = array_values((array) ($d->fiscal->notas ?? []));
+    }
     // "Ofertas da semana" sem data: termina em 7 dias
     foreach ($d->config->aparencia->secoes as $s) {
         if (($s->tipo ?? '') === 'oferta' && empty($s->termina)) $s->termina = gmdate('Y-m-d', time() + 7 * 86400);

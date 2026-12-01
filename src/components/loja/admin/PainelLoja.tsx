@@ -8,6 +8,7 @@ import { Configuracoes } from "./Configuracoes";
 import { Cupons } from "./Cupons";
 import { Financeiro } from "./Financeiro";
 import { MarcaAdmin } from "./MarcaAdmin";
+import { MeiFiscal } from "./MeiFiscal";
 import { Pedidos } from "./Pedidos";
 import { Produtos } from "./Produtos";
 import { API, enviar, useRota } from "./ui";
@@ -21,6 +22,7 @@ const MENU = [
   { id: "clientes", nome: "Clientes", d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" },
   { id: "cupons", nome: "Cupons", d: "M20 12V8H4v4a2 2 0 0 1 0 4v4h16v-4a2 2 0 0 1 0-4zM10 8v12" },
   { id: "financeiro", nome: "Financeiro", d: "M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" },
+  { id: "mei", nome: "Meu CNPJ", d: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8M8 9h2" },
   { id: "aparencia", nome: "Aparência da loja", d: "M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.9-.7-1.4-.7-2.2 0-.9.7-1.4 1.6-1.4H17a4 4 0 0 0 4-4c0-4.4-4-8.8-9-8.8zM7.5 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM10.5 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM15 8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" },
   { id: "marca", nome: "Marca e rodapé", d: "M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01" },
   { id: "relatorios", nome: "Relatórios", d: "M3 3v18h18M7 15l4-4 3 3 5-6" },
@@ -86,7 +88,9 @@ export function PainelLoja() {
         ? "cupons"
         : ["despesa", "funcionario"].includes(secao)
           ? "financeiro"
-          : secao;
+          : secao === "nota"
+            ? "mei"
+            : secao;
   const pendentes = dados.pedidos.filter((p) => p.status === "pendente" || p.status === "aguardando" || p.status === "processando").length;
   const props = { dados, agir, ir, rota };
 
@@ -142,6 +146,13 @@ export function PainelLoja() {
               <a href="#financeiro/crescimento" aria-current={rota[1] === "crescimento" ? "page" : undefined}>Planejamento</a>
             </div>
           )}
+          {ativo === "mei" && (
+            <div className="la-sub">
+              <a href="#mei" aria-current={secao === "mei" && !rota[1] ? "page" : undefined}>Meu CNPJ / MEI</a>
+              <a href="#mei/das" aria-current={rota[1] === "das" ? "page" : undefined}>DAS e obrigações</a>
+              <a href="#mei/notas" aria-current={rota[1] === "notas" || rota[1] === "nota" ? "page" : undefined}>Notas fiscais</a>
+            </div>
+          )}
         </nav>
         {menu && <button type="button" className="la-veu" aria-label="Fechar menu" onClick={() => setMenu(false)} />}
 
@@ -152,6 +163,7 @@ export function PainelLoja() {
           {secao === "clientes" && <Clientes {...props} />}
           {(secao === "cupons" || secao === "cupom") && <Cupons {...props} />}
           {["financeiro", "despesa", "funcionario"].includes(secao) && <Financeiro {...props} />}
+          {secao === "mei" && <MeiFiscal {...props} />}
           {secao === "relatorios" && <Relatorios {...props} />}
           {secao === "aparencia" && <Aparencia key={dados.config.aparencia.secoes.map((x) => x.id).join()} {...props} />}
           {secao === "marca" && <MarcaAdmin key={JSON.stringify(dados.config.marca)} {...props} />}

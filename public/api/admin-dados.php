@@ -234,6 +234,152 @@ try {
                 if (!isset($d->financeiro)) return true;
                 $d->financeiro->equipe = array_values(array_filter($d->financeiro->equipe ?? [], fn ($x) => $x->id !== ($b->id ?? '')));
                 return true;
+
+            case 'consultar-cnpj':
+                $cnpj = preg_replace('/\D/', '', (string) ($b->cnpj ?? ''));
+                if (strlen($cnpj) !== 14) throw new RuntimeException('Informe um CNPJ com 14 dígitos.');
+                $url = 'https://brasilapi.com.br/api/cnpj/v1/' . $cnpj;
+                $ch = curl_init($url);
+                curl_setopt_array($ch, [
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_TIMEOUT => 20,
+                    CURLOPT_HTTPHEADER => ['Accept: application/json', 'User-Agent: LojaDoceriaPainel/1.0'],
+                ]);
+                $raw = curl_exec($ch);
+                $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                $err = curl_error($ch);
+                curl_close($ch);
+                if ($raw === false) throw new RuntimeException('Falha ao consultar CNPJ: ' . ($err ?: 'rede'));
+                $j = json_decode($raw, true);
+                if ($code === 404 || !is_array($j)) throw new RuntimeException('CNPJ não encontrado na Receita Federal.');
+                if ($code >= 400) throw new RuntimeException((string) ($j['message'] ?? 'Não foi possível consultar o CNPJ.'));
+                $sec = [];
+                foreach ((array) ($j['cnaes_secundarios'] ?? []) as $c) {
+                    $sec[] = ['codigo' => (string) ($c['codigo'] ?? ''), 'descricao' => (string) ($c['descricao'] ?? '')];
+                }
+                $meiRaw = $j['opcao_pelo_mei'] ?? null;
+                $mei = $meiRaw === true || strtoupper((string) $meiRaw) === 'SIM'
+                    || str_contains(mb_strtolower((string) ($j['natureza_juridica'] ?? '')), 'mei')
+                    || str_contains(mb_strtoupper((string) ($j['descricao_porte'] ?? $j['porte'] ?? '')), 'MEI');
+                $log = trim(implode(' ', array_filter([(string) ($j['descricao_tipo_de_logradouro'] ?? ''), (string) ($j['logradouro'] ?? '')])));
+                $fmt = substr($cnpj, 0, 2) . '.' . substr($cnpj, 2, 3) . '.' . substr($cnpj, 5, 3) . '/' . substr($cnpj, 8, 4) . '-' . substr($cnpj, 12, 2);
+                $empresa = [
+                    'cnpj' => $fmt,
+                    'razaoSocial' => (string) ($j['razao_social'] ?? $j['nome'] ?? ''),
+                    'nomeFantasia' => (string) ($j['nome_fantasia'] ?? ''),
+                    'situacao' => (string) ($j['descricao_situacao_cadastral'] ?? $j['situacao_cadastral'] ?? ''),
+                    'dataSituacao' => (string) ($j['data_situacao_cadastral'] ?? ''),
+                    'dataAbertura' => (string) ($j['data_inicio_atividade'] ?? ''),
+                    'naturezaJuridica' => (string) ($j['natureza_juridica'] ?? $j['descricao_natureza_juridica'] ?? ''),
+                    'porte' => (string) ($j['descricao_porte'] ?? $j['porte'] ?? ''),
+                    'capitalSocial' => (string) ($j['capital_social'] ?? ''),
+                    'mei' => $mei,
+                    'dataOpcaoMei' => (string) ($j['data_opcao_pelo_mei'] ?? ''),
+                    'dataExclusaoMei' => (string) ($j['data_exclusao_do_mei'] ?? ''),
+                    'cnae' => (string) ($j['cnae_fiscal'] ?? ''),
+                    'cnaeDescricao' => (string) ($j['cnae_fiscal_descricao'] ?? ''),
+                    'cnaesSecundarios' => $sec,
+                    'endereco' => [
+                        'logradouro' => $log,
+                        'numero' => (string) ($j['numero'] ?? ''),
+                        'complemento' => (string) ($j['complemento'] ?? ''),
+                        'bairro' => (string) ($j['bairro'] ?? ''),
+                        'cep' => (string) ($j['cep'] ?? ''),
+                        'municipio' => (string) ($j['municipio'] ?? ''),
+                        'uf' => (string) ($j['uf'] ?? ''),
+                    ],
+                    'telefone' => (string) ($j['ddd_telefone_1'] ?? $j['telefone'] ?? ''),
+                    'email' => (string) ($j['email'] ?? ''),
+                    'consultadoEm' => $agora,
+                ];
+                // Já grava no fiscal para o painel refletir na hora
+                if (!isset($d->fiscal) || !is_object($d->fiscal)) {
+                    $d->fiscal = (object) ['config' => (object) [], 'notas' => []];
+                }
+                if (!isset($d->fiscal->config) || !is_object($d->fiscal->config)) $d->fiscal->config = (object) [];
+                $d->fiscal->config->cnpj = $fmt;
+                $d->fiscal->config->empresa = json_decode(json_encode($empresa, JSON_OPCOES));
+                if ($mei) $d->fiscal->config->regime = 'mei';
+                return $empresa;
+
+            case 'salvar-fiscal-config':
+                if (!is_object($b->config ?? null) && !is_array($b->config ?? null)) throw new RuntimeException('Configuração fiscal inválida.');
+                if (!isset($d->fiscal) || !is_object($d->fiscal)) $d->fiscal = (object) ['config' => (object) [], 'notas' => []];
+                $d->fiscal->config = json_decode(json_encode($b->config, JSON_OPCOES));
+                $d->fiscal->notas = array_values((array) ($d->fiscal->notas ?? []));
+                return true;
+
+            case 'salvar-nota-fiscal':
+                if (!isset($d->fiscal) || !is_object($d->fiscal)) $d->fiscal = (object) ['config' => (object) ['proximoNumeroNfse' => 1], 'notas' => []];
+                $x = clonar($b->nota);
+                if (trim((string) ($x->clienteNome ?? '')) === '') throw new RuntimeException('Informe o nome do cliente.');
+                if ((int) ($x->valor ?? 0) <= 0) throw new RuntimeException('Informe o valor da nota.');
+                $x->alterado = $agora;
+                $emitir = !empty($b->emitir);
+                $token = trim((string) ($d->fiscal->config->emissorToken ?? ''));
+                if ($emitir && $token !== '') {
+                    $baseFocus = (($d->fiscal->config->emissorAmbiente ?? '') === 'producao')
+                        ? 'https://api.focusnfe.com.br'
+                        : 'https://homologacao.focusnfe.com.br';
+                    $ref = 'loja-' . ($x->id ?: novo_id());
+                    $corpoNf = [
+                        'data_emissao' => gmdate('Y-m-d'),
+                        'natureza_operacao' => 'Prestação de serviço',
+                        'prestador' => ['cnpj' => preg_replace('/\D/', '', (string) ($d->fiscal->config->cnpj ?? ''))],
+                        'tomador' => [
+                            'cpf' => preg_replace('/\D/', '', (string) ($x->clienteDoc ?? '')),
+                            'razao_social' => (string) $x->clienteNome,
+                        ],
+                        'servico' => [
+                            'discriminacao' => (string) ($x->descricao ?? 'Serviços'),
+                            'valor_servicos' => round(((int) $x->valor) / 100, 2),
+                            'iss_retido' => 'false',
+                        ],
+                    ];
+                    $ch = curl_init($baseFocus . '/v2/nfse?ref=' . rawurlencode($ref));
+                    curl_setopt_array($ch, [
+                        CURLOPT_RETURNTRANSFER => true,
+                        CURLOPT_POST => true,
+                        CURLOPT_USERPWD => $token . ':',
+                        CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+                        CURLOPT_POSTFIELDS => json_encode($corpoNf, JSON_OPCOES),
+                        CURLOPT_TIMEOUT => 30,
+                    ]);
+                    $raw = curl_exec($ch);
+                    $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                    curl_close($ch);
+                    $resp = json_decode((string) $raw, true);
+                    if ($code >= 200 && $code < 300) {
+                        $x->status = 'emitida';
+                        $x->emitidaEm = $agora;
+                        $x->protocolo = (string) ($resp['ref'] ?? $ref);
+                        $x->urlPdf = (string) ($resp['caminho_danfse'] ?? $resp['url'] ?? '');
+                        $x->erro = null;
+                    } else {
+                        $x->status = 'erro';
+                        $x->erro = (string) ($resp['mensagem'] ?? $resp['message'] ?? 'Falha na emissão pela API. Emita no NFS-e Nacional e cole o PDF.');
+                    }
+                } elseif ($emitir) {
+                    $x->status = 'emitida';
+                    $x->emitidaEm = $agora;
+                }
+                foreach ($d->fiscal->notas as $i => $ant) {
+                    if ($ant->id === ($x->id ?? null) && ($x->id ?? '') !== '') {
+                        $d->fiscal->notas[$i] = juntar($ant, $x);
+                        return $ant->id;
+                    }
+                }
+                $x->id = novo_id();
+                $x->criado = $agora;
+                if (empty($x->numero)) $x->numero = (string) ((int) ($d->fiscal->config->proximoNumeroNfse ?? 1));
+                $d->fiscal->config->proximoNumeroNfse = max((int) ($d->fiscal->config->proximoNumeroNfse ?? 1), (int) $x->numero) + 1;
+                array_unshift($d->fiscal->notas, $x);
+                return $x->id;
+
+            case 'excluir-nota-fiscal':
+                if (!isset($d->fiscal)) return true;
+                $d->fiscal->notas = array_values(array_filter($d->fiscal->notas ?? [], fn ($x) => $x->id !== ($b->id ?? '')));
+                return true;
         }
         throw new RuntimeException('Ação desconhecida.');
     });
